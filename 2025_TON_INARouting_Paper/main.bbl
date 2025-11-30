@@ -1,0 +1,204 @@
+\begin{thebibliography}{10}
+
+\bibitem{zhou2023comprehensive}
+Ce~Zhou, Qian Li, Chen Li, Jun Yu, Yixin Liu, Guangjing Wang, Kai Zhang, Cheng
+  Ji, Qiben Yan, Lifang He, et~al.
+\newblock A comprehensive survey on pretrained foundation models: A history
+  from bert to chatgpt.
+\newblock {\em arXiv preprint arXiv:2302.09419}, 2023.
+
+\bibitem{zhao2023survey}
+Wayne~Xin Zhao, Kun Zhou, Junyi Li, Tianyi Tang, Xiaolei Wang, Yupeng Hou,
+  Yingqian Min, Beichen Zhang, Junjie Zhang, Zican Dong, et~al.
+\newblock A survey of large language models.
+\newblock {\em arXiv preprint arXiv:2303.18223}, 2023.
+
+\bibitem{wang2023parameterefficienttuninglargescalemultimodal}
+Haixin Wang, Xinlong Yang, Jianlong Chang, Dian Jin, Jinan Sun, Shikun Zhang,
+  Xiao Luo, and Qi~Tian.
+\newblock Parameter-efficient tuning of large-scale multimodal foundation
+  model, 2023.
+
+\bibitem{verbraeken2020survey}
+Joost Verbraeken, Matthijs Wolting, Jonathan Katzy, Jeroen Kloppenburg, Tim
+  Verbelen, and Jan~S Rellermeyer.
+\newblock A survey on distributed machine learning.
+\newblock {\em Acm computing surveys (csur)}, 53(2):1--33, 2020.
+
+\bibitem{rasley2020deepspeed}
+Jeff Rasley, Samyam Rajbhandari, Olatunji Ruwase, and Yuxiong He.
+\newblock Deepspeed: System optimizations enable training deep learning models
+  with over 100 billion parameters.
+\newblock In {\em Proceedings of the 26th ACM SIGKDD International Conference
+  on Knowledge Discovery \& Data Mining}, pages 3505--3506, 2020.
+
+\bibitem{mayer2020scalable}
+Ruben Mayer and Hans-Arno Jacobsen.
+\newblock Scalable deep learning on distributed infrastructures: Challenges,
+  techniques, and tools.
+\newblock {\em ACM Computing Surveys (CSUR)}, 53(1):1--37, 2020.
+
+\bibitem{shoeybi2019megatron}
+Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper,
+  and Bryan Catanzaro.
+\newblock Megatron-lm: Training multi-billion parameter language models using
+  model parallelism.
+\newblock {\em arXiv preprint arXiv:1909.08053}, 2019.
+
+\bibitem{jiang2024megascale}
+Ziheng Jiang, Haibin Lin, Yinmin Zhong, Qi~Huang, Yangrui Chen, Zhi Zhang,
+  Yanghua Peng, Xiang Li, Cong Xie, Shibiao Nong, et~al.
+\newblock $\{$MegaScale$\}$: Scaling large language model training to more than
+  10,000 $\{$GPUs$\}$.
+\newblock In {\em 21st USENIX Symposium on Networked Systems Design and
+  Implementation (NSDI 24)}, pages 745--760, 2024.
+
+\bibitem{li2013parameter}
+Mu~Li, Li~Zhou, Zichao Yang, Aaron Li, Fei Xia, David~G Andersen, and Alexander
+  Smola.
+\newblock Parameter server for distributed machine learning.
+\newblock In {\em Big learning NIPS workshop}, volume~6, 2013.
+
+\bibitem{li2014scaling}
+Mu~Li, David~G Andersen, Jun~Woo Park, Alexander~J Smola, Amr Ahmed, Vanja
+  Josifovski, James Long, Eugene~J Shekita, and Bor-Yiing Su.
+\newblock Scaling distributed machine learning with the parameter server.
+\newblock In {\em 11th USENIX Symposium on operating systems design and
+  implementation (OSDI 14)}, pages 583--598, 2014.
+
+\bibitem{sapio2019scaling}
+Amedeo Sapio, Marco Canini, Chen-Yu Ho, Jacob Nelson, Panos Kalnis, Changhoon
+  Kim, Arvind Krishnamurthy, Masoud Moshref, Dan~RK Ports, and Peter
+  Richt{\'a}rik.
+\newblock Scaling distributed machine learning with in-network aggregation.
+\newblock {\em arXiv preprint arXiv:1903.06701}, 2019.
+
+\bibitem{intel_tofino}
+Intel.
+\newblock Intel tofino series, July 2024.
+\newblock
+  https://www.intel.com/content/www/us/en/products/details/network-io/intelligent-fabric-processors/tofino.html.
+
+\bibitem{broadcom_trident4}
+Broadcom.
+\newblock Trident4/bcm56880 series, July 2024.
+\newblock
+  https://www.broadcom.com/products/ethernet-connectivity/switching/strataxgs/bcm56880-series.
+
+\bibitem{cisco_silicon_one}
+Cisco.
+\newblock Cisco silicon one - network processors for unified architecture, July
+  2024.
+\newblock
+  https://www.cisco.com/site/us/en/products/networking/silicon-one/index.html.
+
+\bibitem{zheng2023network}
+Changgang Zheng, Xinpeng Hong, Damu Ding, Shay Vargaftik, Yaniv Ben-Itzhak, and
+  Noa Zilberman.
+\newblock In-network machine learning using programmable network devices: A
+  survey.
+\newblock {\em IEEE Communications Surveys \& Tutorials}, 2023.
+
+\bibitem{lao2021atp}
+ChonLam Lao, Yanfang Le, Kshiteej Mahajan, Yixi Chen, Wenfei Wu, Aditya Akella,
+  and Michael~M Swift.
+\newblock Atp: In-network aggregation for multi-tenant learning.
+\newblock In {\em NSDI}, volume~21, pages 741--761, 2021.
+
+\bibitem{gebara2021network}
+Nadeen Gebara, Manya Ghobadi, and Paolo Costa.
+\newblock In-network aggregation for shared machine learning clusters.
+\newblock {\em Proceedings of Machine Learning and Systems}, 3:829--844, 2021.
+
+\bibitem{fang2023grid}
+Jin Fang, Gongming Zhao, Hongli Xu, Changbo Wu, and Zhuolong Yu.
+\newblock Grid: Gradient routing with in-network aggregation for distributed
+  training.
+\newblock {\em IEEE/ACM Transactions on Networking}, 2023.
+
+\bibitem{nie2023aggtree}
+Jianglong Nie and Wenfei Wu.
+\newblock Aggtree: A routing tree with in-network aggregation for distributed
+  training.
+\newblock In {\em 2023 IEEE International Performance, Computing, and
+  Communications Conference (IPCCC)}, pages 116--122. IEEE, 2023.
+
+\bibitem{luo2024releasing}
+Shouxi Luo, Xiaoyu Yu, Ke~Li, and Huanlai Xing.
+\newblock Releasing the power of in-network aggregation with aggregator-aware
+  routing optimization.
+\newblock {\em IEEE/ACM Transactions on Networking}, 2024.
+
+\bibitem{liu2024inart}
+Jiawei Liu, Yutong Zhai, Gongming Zhao, Hongli Xu, Jin Fang, Zhen Zeng, and
+  Ying Zhu.
+\newblock Inart: In-network aggregation with route selection for accelerating
+  distributed training.
+\newblock In {\em Proceedings of the ACM on Web Conference 2024}, pages
+  2879--2889, 2024.
+
+\bibitem{qiu2024paring}
+Yuhang Qiu, Gongming Zhao, Hongli Xu, He~Huang, and Chunming Qiao.
+\newblock Paring: Joint task placement and routing for distributed training
+  with in-network aggregation.
+\newblock {\em IEEE/ACM Transactions on Networking}, (01):1--16, 2024.
+
+\bibitem{zhu2025revisiting}
+Haowen Zhu and Zehua Guo.
+\newblock Revisiting the in-network aggregation in distributed machine
+  learning.
+\newblock {\em IEEE Transactions on Networking}, pages 1--15, 2025.
+
+\bibitem{nvidia_sharp}
+Nvidia.
+\newblock Scalable hierarchical aggregation and reduction protocol (sharp) rev
+  3.0.0.
+\newblock https://docs.nvidia.com/networking/display/sharpv300, June 2024.
+
+\bibitem{sharp_paper}
+Richard~L. Graham, Devendar Bureddy, Pak Lui, Hal Rosenstock, Gilad Shainer,
+  Gil Bloch, Dror Goldenerg, Mike Dubman, Sasha Kotchubievsky, Vladimir
+  Koushnir, Lion Levi, Alex Margolin, Tamir Ronen, Alexander Shpiner, Oded
+  Wertheim, and Eitan Zahavi.
+\newblock Scalable hierarchical aggregation protocol (sharp): a hardware
+  architecture for efficient data reduction.
+\newblock COM-HPC '16, page 1–10. IEEE Press, 2016.
+
+\bibitem{jeon2019analysis}
+Myeongjae Jeon, Shivaram Venkataraman, Amar Phanishayee, Junjie Qian, Wencong
+  Xiao, and Fan Yang.
+\newblock Analysis of {Large-Scale} {Multi-Tenant} {GPU} clusters for {DNN}
+  training workloads.
+\newblock In {\em 2019 USENIX Annual Technical Conference (USENIX ATC 19)},
+  pages 947--960, Renton, WA, July 2019. USENIX Association.
+
+\bibitem{zhao2024training}
+Bohan Zhao, Wei Xu, Shuo Liu, Yang Tian, Qiaoling Wang, and Wenfei Wu.
+\newblock Training job placement in clusters with statistical in-network
+  aggregation.
+\newblock In {\em Proceedings of the 29th ACM International Conference on
+  Architectural Support for Programming Languages and Operating Systems, Volume
+  1}, pages 420--434, 2024.
+
+\bibitem{gurobi_website}
+Gurobi Optimization.
+\newblock The leader in decision intelligence technology.
+\newblock https://www.gurobi.com, July 2024.
+\newblock Accessed: 2024-07-20.
+
+\bibitem{interior_point_methods}
+Florian~A. Potra and Stephen~J. Wright.
+\newblock Interior-point methods.
+\newblock {\em Journal of Computational and Applied Mathematics},
+  124(1):281--302, 2000.
+\newblock Numerical Analysis 2000. Vol. IV: Optimization and Nonlinear
+  Equations.
+
+\bibitem{inarouting_github}
+Jianglong Nie.
+\newblock Inarouting: Efficient multi-job routing optimization for hierarchical
+  in-network aggregation.
+\newblock \url{https://github.com/jianglong-nie/INARouting}, 2025.
+\newblock GitHub repository.
+
+\end{thebibliography}

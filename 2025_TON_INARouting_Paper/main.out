@@ -1,0 +1,32 @@
+\BOOKMARK [1][-]{section.1}{Introduction}{}% 1
+\BOOKMARK [1][-]{section.2}{Background and Motivation}{}% 2
+\BOOKMARK [2][-]{subsection.2.1}{From In-Network Aggregation to Hierarchical Aggregation}{section.2}% 3
+\BOOKMARK [2][-]{subsection.2.2}{Challenges in Existing Routing Algorithms}{section.2}% 4
+\BOOKMARK [2][-]{subsection.2.3}{Motivation}{section.2}% 5
+\BOOKMARK [2][-]{subsection.2.4}{The workflow of INARouting}{section.2}% 6
+\BOOKMARK [1][-]{section.3}{Protocol Design}{}% 7
+\BOOKMARK [2][-]{subsection.3.1}{Data Structures}{section.3}% 8
+\BOOKMARK [2][-]{subsection.3.2}{Switch Logic}{section.3}% 9
+\BOOKMARK [2][-]{subsection.3.3}{End-Host Logic}{section.3}% 10
+\BOOKMARK [2][-]{subsection.3.4}{Reliability and Congestion Control}{section.3}% 11
+\BOOKMARK [1][-]{section.4}{Network Model and Problem Formulation}{}% 12
+\BOOKMARK [2][-]{subsection.4.1}{Network Model}{section.4}% 13
+\BOOKMARK [2][-]{subsection.4.2}{Problem Formulation}{section.4}% 14
+\BOOKMARK [3][-]{subsubsection.4.2.1}{Objective Function}{subsection.4.2}% 15
+\BOOKMARK [3][-]{subsubsection.4.2.2}{Constraints}{subsection.4.2}% 16
+\BOOKMARK [3][-]{subsubsection.4.2.3}{Complete Formulation Summary}{subsection.4.2}% 17
+\BOOKMARK [1][-]{section.5}{INARouting Algorithm Design}{}% 18
+\BOOKMARK [2][-]{subsection.5.1}{INARouting-Optimal: Exact MILP Solution}{section.5}% 19
+\BOOKMARK [2][-]{subsection.5.2}{INARouting-Relaxation: Efficient Heuristic Solution}{section.5}% 20
+\BOOKMARK [3][-]{subsubsection.5.2.1}{Stage 1: LP Relaxation}{subsection.5.2}% 21
+\BOOKMARK [3][-]{subsubsection.5.2.2}{Stage 2: Heuristic Rounding with Score Search}{subsection.5.2}% 22
+\BOOKMARK [2][-]{subsection.5.3}{Time Complexity Analysis}{section.5}% 23
+\BOOKMARK [3][-]{subsubsection.5.3.1}{INARouting-Optimal}{subsection.5.3}% 24
+\BOOKMARK [3][-]{subsubsection.5.3.2}{INARouting-Relaxation}{subsection.5.3}% 25
+\BOOKMARK [1][-]{section.6}{Evaluation}{}% 26
+\BOOKMARK [2][-]{subsection.6.1}{Experimental Setup}{section.6}% 27
+\BOOKMARK [2][-]{subsection.6.2}{Performance Comparison}{section.6}% 28
+\BOOKMARK [2][-]{subsection.6.3}{Scalability}{section.6}% 29
+\BOOKMARK [1][-]{section.7}{Conclusion}{}% 30
+\BOOKMARK [1][-]{section.8}{discussion}{}% 31
+\BOOKMARK [1][-]{section*.11}{References}{}% 32

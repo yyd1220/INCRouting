@@ -1,0 +1,4574 @@
+{
+    "network_json": {
+        "metadata": {
+            "type": "FatTreeNetwork",
+            "k": 8,
+            "servers_per_edge": 4,
+            "random_seed": 42
+        },
+        "nodes": {
+            "core_switches": [
+                "core1",
+                "core10",
+                "core11",
+                "core12",
+                "core13",
+                "core14",
+                "core15",
+                "core16",
+                "core2",
+                "core3",
+                "core4",
+                "core5",
+                "core6",
+                "core7",
+                "core8",
+                "core9"
+            ],
+            "agg_switches": [
+                "pod1_agg1",
+                "pod1_agg2",
+                "pod1_agg3",
+                "pod1_agg4",
+                "pod2_agg1",
+                "pod2_agg2",
+                "pod2_agg3",
+                "pod2_agg4",
+                "pod3_agg1",
+                "pod3_agg2",
+                "pod3_agg3",
+                "pod3_agg4",
+                "pod4_agg1",
+                "pod4_agg2",
+                "pod4_agg3",
+                "pod4_agg4",
+                "pod5_agg1",
+                "pod5_agg2",
+                "pod5_agg3",
+                "pod5_agg4",
+                "pod6_agg1",
+                "pod6_agg2",
+                "pod6_agg3",
+                "pod6_agg4",
+                "pod7_agg1",
+                "pod7_agg2",
+                "pod7_agg3",
+                "pod7_agg4",
+                "pod8_agg1",
+                "pod8_agg2",
+                "pod8_agg3",
+                "pod8_agg4"
+            ],
+            "edge_switches": [
+                "pod1_edge1",
+                "pod1_edge2",
+                "pod1_edge3",
+                "pod1_edge4",
+                "pod2_edge1",
+                "pod2_edge2",
+                "pod2_edge3",
+                "pod2_edge4",
+                "pod3_edge1",
+                "pod3_edge2",
+                "pod3_edge3",
+                "pod3_edge4",
+                "pod4_edge1",
+                "pod4_edge2",
+                "pod4_edge3",
+                "pod4_edge4",
+                "pod5_edge1",
+                "pod5_edge2",
+                "pod5_edge3",
+                "pod5_edge4",
+                "pod6_edge1",
+                "pod6_edge2",
+                "pod6_edge3",
+                "pod6_edge4",
+                "pod7_edge1",
+                "pod7_edge2",
+                "pod7_edge3",
+                "pod7_edge4",
+                "pod8_edge1",
+                "pod8_edge2",
+                "pod8_edge3",
+                "pod8_edge4"
+            ],
+            "all_servers": [
+                "server1",
+                "server10",
+                "server100",
+                "server101",
+                "server102",
+                "server103",
+                "server104",
+                "server105",
+                "server106",
+                "server107",
+                "server108",
+                "server109",
+                "server11",
+                "server110",
+                "server111",
+                "server112",
+                "server113",
+                "server114",
+                "server115",
+                "server116",
+                "server117",
+                "server118",
+                "server119",
+                "server12",
+                "server120",
+                "server121",
+                "server122",
+                "server123",
+                "server124",
+                "server125",
+                "server126",
+                "server127",
+                "server128",
+                "server13",
+                "server14",
+                "server15",
+                "server16",
+                "server17",
+                "server18",
+                "server19",
+                "server2",
+                "server20",
+                "server21",
+                "server22",
+                "server23",
+                "server24",
+                "server25",
+                "server26",
+                "server27",
+                "server28",
+                "server29",
+                "server3",
+                "server30",
+                "server31",
+                "server32",
+                "server33",
+                "server34",
+                "server35",
+                "server36",
+                "server37",
+                "server38",
+                "server39",
+                "server4",
+                "server40",
+                "server41",
+                "server42",
+                "server43",
+                "server44",
+                "server45",
+                "server46",
+                "server47",
+                "server48",
+                "server49",
+                "server5",
+                "server50",
+                "server51",
+                "server52",
+                "server53",
+                "server54",
+                "server55",
+                "server56",
+                "server57",
+                "server58",
+                "server59",
+                "server6",
+                "server60",
+                "server61",
+                "server62",
+                "server63",
+                "server64",
+                "server65",
+                "server66",
+                "server67",
+                "server68",
+                "server69",
+                "server7",
+                "server70",
+                "server71",
+                "server72",
+                "server73",
+                "server74",
+                "server75",
+                "server76",
+                "server77",
+                "server78",
+                "server79",
+                "server8",
+                "server80",
+                "server81",
+                "server82",
+                "server83",
+                "server84",
+                "server85",
+                "server86",
+                "server87",
+                "server88",
+                "server89",
+                "server9",
+                "server90",
+                "server91",
+                "server92",
+                "server93",
+                "server94",
+                "server95",
+                "server96",
+                "server97",
+                "server98",
+                "server99"
+            ]
+        },
+        "edge_to_server_map": {
+            "pod1_edge1": [
+                "server1",
+                "server2",
+                "server3",
+                "server4"
+            ],
+            "pod1_edge2": [
+                "server5",
+                "server6",
+                "server7",
+                "server8"
+            ],
+            "pod1_edge3": [
+                "server10",
+                "server11",
+                "server12",
+                "server9"
+            ],
+            "pod1_edge4": [
+                "server13",
+                "server14",
+                "server15",
+                "server16"
+            ],
+            "pod2_edge1": [
+                "server17",
+                "server18",
+                "server19",
+                "server20"
+            ],
+            "pod2_edge2": [
+                "server21",
+                "server22",
+                "server23",
+                "server24"
+            ],
+            "pod2_edge3": [
+                "server25",
+                "server26",
+                "server27",
+                "server28"
+            ],
+            "pod2_edge4": [
+                "server29",
+                "server30",
+                "server31",
+                "server32"
+            ],
+            "pod3_edge1": [
+                "server33",
+                "server34",
+                "server35",
+                "server36"
+            ],
+            "pod3_edge2": [
+                "server37",
+                "server38",
+                "server39",
+                "server40"
+            ],
+            "pod3_edge3": [
+                "server41",
+                "server42",
+                "server43",
+                "server44"
+            ],
+            "pod3_edge4": [
+                "server45",
+                "server46",
+                "server47",
+                "server48"
+            ],
+            "pod4_edge1": [
+                "server49",
+                "server50",
+                "server51",
+                "server52"
+            ],
+            "pod4_edge2": [
+                "server53",
+                "server54",
+                "server55",
+                "server56"
+            ],
+            "pod4_edge3": [
+                "server57",
+                "server58",
+                "server59",
+                "server60"
+            ],
+            "pod4_edge4": [
+                "server61",
+                "server62",
+                "server63",
+                "server64"
+            ],
+            "pod5_edge1": [
+                "server65",
+                "server66",
+                "server67",
+                "server68"
+            ],
+            "pod5_edge2": [
+                "server69",
+                "server70",
+                "server71",
+                "server72"
+            ],
+            "pod5_edge3": [
+                "server73",
+                "server74",
+                "server75",
+                "server76"
+            ],
+            "pod5_edge4": [
+                "server77",
+                "server78",
+                "server79",
+                "server80"
+            ],
+            "pod6_edge1": [
+                "server81",
+                "server82",
+                "server83",
+                "server84"
+            ],
+            "pod6_edge2": [
+                "server85",
+                "server86",
+                "server87",
+                "server88"
+            ],
+            "pod6_edge3": [
+                "server89",
+                "server90",
+                "server91",
+                "server92"
+            ],
+            "pod6_edge4": [
+                "server93",
+                "server94",
+                "server95",
+                "server96"
+            ],
+            "pod7_edge1": [
+                "server100",
+                "server97",
+                "server98",
+                "server99"
+            ],
+            "pod7_edge2": [
+                "server101",
+                "server102",
+                "server103",
+                "server104"
+            ],
+            "pod7_edge3": [
+                "server105",
+                "server106",
+                "server107",
+                "server108"
+            ],
+            "pod7_edge4": [
+                "server109",
+                "server110",
+                "server111",
+                "server112"
+            ],
+            "pod8_edge1": [
+                "server113",
+                "server114",
+                "server115",
+                "server116"
+            ],
+            "pod8_edge2": [
+                "server117",
+                "server118",
+                "server119",
+                "server120"
+            ],
+            "pod8_edge3": [
+                "server121",
+                "server122",
+                "server123",
+                "server124"
+            ],
+            "pod8_edge4": [
+                "server125",
+                "server126",
+                "server127",
+                "server128"
+            ]
+        },
+        "links": {
+            "potential_links_with_bandwidth": [
+                {
+                    "source": "core1",
+                    "target": "pod1_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core1",
+                    "target": "pod2_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core1",
+                    "target": "pod3_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core1",
+                    "target": "pod4_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core1",
+                    "target": "pod5_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core1",
+                    "target": "pod6_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core1",
+                    "target": "pod7_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core1",
+                    "target": "pod8_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core10",
+                    "target": "pod1_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core10",
+                    "target": "pod2_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core10",
+                    "target": "pod3_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core10",
+                    "target": "pod4_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core10",
+                    "target": "pod5_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core10",
+                    "target": "pod6_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core10",
+                    "target": "pod7_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core10",
+                    "target": "pod8_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core11",
+                    "target": "pod1_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core11",
+                    "target": "pod2_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core11",
+                    "target": "pod3_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core11",
+                    "target": "pod4_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core11",
+                    "target": "pod5_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core11",
+                    "target": "pod6_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core11",
+                    "target": "pod7_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core11",
+                    "target": "pod8_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core12",
+                    "target": "pod1_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core12",
+                    "target": "pod2_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core12",
+                    "target": "pod3_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core12",
+                    "target": "pod4_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core12",
+                    "target": "pod5_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core12",
+                    "target": "pod6_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core12",
+                    "target": "pod7_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core12",
+                    "target": "pod8_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core13",
+                    "target": "pod1_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core13",
+                    "target": "pod2_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core13",
+                    "target": "pod3_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core13",
+                    "target": "pod4_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core13",
+                    "target": "pod5_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core13",
+                    "target": "pod6_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core13",
+                    "target": "pod7_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core13",
+                    "target": "pod8_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core14",
+                    "target": "pod1_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core14",
+                    "target": "pod2_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core14",
+                    "target": "pod3_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core14",
+                    "target": "pod4_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core14",
+                    "target": "pod5_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core14",
+                    "target": "pod6_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core14",
+                    "target": "pod7_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core14",
+                    "target": "pod8_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core15",
+                    "target": "pod1_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core15",
+                    "target": "pod2_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core15",
+                    "target": "pod3_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core15",
+                    "target": "pod4_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core15",
+                    "target": "pod5_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core15",
+                    "target": "pod6_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core15",
+                    "target": "pod7_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core15",
+                    "target": "pod8_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core16",
+                    "target": "pod1_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core16",
+                    "target": "pod2_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core16",
+                    "target": "pod3_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core16",
+                    "target": "pod4_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core16",
+                    "target": "pod5_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core16",
+                    "target": "pod6_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core16",
+                    "target": "pod7_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core16",
+                    "target": "pod8_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core2",
+                    "target": "pod1_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core2",
+                    "target": "pod2_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core2",
+                    "target": "pod3_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core2",
+                    "target": "pod4_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core2",
+                    "target": "pod5_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core2",
+                    "target": "pod6_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core2",
+                    "target": "pod7_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core2",
+                    "target": "pod8_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core3",
+                    "target": "pod1_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core3",
+                    "target": "pod2_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core3",
+                    "target": "pod3_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core3",
+                    "target": "pod4_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core3",
+                    "target": "pod5_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core3",
+                    "target": "pod6_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core3",
+                    "target": "pod7_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core3",
+                    "target": "pod8_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core4",
+                    "target": "pod1_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core4",
+                    "target": "pod2_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core4",
+                    "target": "pod3_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core4",
+                    "target": "pod4_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core4",
+                    "target": "pod5_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core4",
+                    "target": "pod6_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core4",
+                    "target": "pod7_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core4",
+                    "target": "pod8_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core5",
+                    "target": "pod1_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core5",
+                    "target": "pod2_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core5",
+                    "target": "pod3_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core5",
+                    "target": "pod4_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core5",
+                    "target": "pod5_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core5",
+                    "target": "pod6_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core5",
+                    "target": "pod7_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core5",
+                    "target": "pod8_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core6",
+                    "target": "pod1_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core6",
+                    "target": "pod2_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core6",
+                    "target": "pod3_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core6",
+                    "target": "pod4_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core6",
+                    "target": "pod5_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core6",
+                    "target": "pod6_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core6",
+                    "target": "pod7_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core6",
+                    "target": "pod8_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core7",
+                    "target": "pod1_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core7",
+                    "target": "pod2_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core7",
+                    "target": "pod3_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core7",
+                    "target": "pod4_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core7",
+                    "target": "pod5_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core7",
+                    "target": "pod6_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core7",
+                    "target": "pod7_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core7",
+                    "target": "pod8_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core8",
+                    "target": "pod1_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core8",
+                    "target": "pod2_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core8",
+                    "target": "pod3_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core8",
+                    "target": "pod4_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core8",
+                    "target": "pod5_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core8",
+                    "target": "pod6_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core8",
+                    "target": "pod7_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core8",
+                    "target": "pod8_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core9",
+                    "target": "pod1_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core9",
+                    "target": "pod2_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core9",
+                    "target": "pod3_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core9",
+                    "target": "pod4_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core9",
+                    "target": "pod5_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core9",
+                    "target": "pod6_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core9",
+                    "target": "pod7_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "core9",
+                    "target": "pod8_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "core1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "core2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "core3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "core4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "pod1_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "pod1_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "pod1_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "pod1_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "core5",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "core6",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "core7",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "core8",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "pod1_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "pod1_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "pod1_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "pod1_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg3",
+                    "target": "core10",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg3",
+                    "target": "core11",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg3",
+                    "target": "core12",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg3",
+                    "target": "core9",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg3",
+                    "target": "pod1_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg3",
+                    "target": "pod1_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg3",
+                    "target": "pod1_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg3",
+                    "target": "pod1_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "core13",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "core14",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "core15",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "core16",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "pod1_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "pod1_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "pod1_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "pod1_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge1",
+                    "target": "pod1_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge1",
+                    "target": "pod1_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge1",
+                    "target": "pod1_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge1",
+                    "target": "pod1_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge1",
+                    "target": "server1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge1",
+                    "target": "server2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge1",
+                    "target": "server3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge1",
+                    "target": "server4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "pod1_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "pod1_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "pod1_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "pod1_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "server5",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "server6",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "server7",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "server8",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "pod1_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "pod1_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "pod1_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "pod1_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "server10",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "server11",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "server12",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "server9",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "pod1_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "pod1_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "pod1_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "pod1_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "server13",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "server14",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "server15",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "server16",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "core1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "core2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "core3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "core4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "pod2_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "pod2_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "pod2_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "pod2_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "core5",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "core6",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "core7",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "core8",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "pod2_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "pod2_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "pod2_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "pod2_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "core10",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "core11",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "core12",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "core9",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "pod2_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "pod2_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "pod2_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "pod2_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "core13",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "core14",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "core15",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "core16",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "pod2_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "pod2_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "pod2_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "pod2_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "pod2_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "pod2_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "pod2_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "pod2_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "server17",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "server18",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "server19",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "server20",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "pod2_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "pod2_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "pod2_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "pod2_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "server21",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "server22",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "server23",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "server24",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "pod2_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "pod2_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "pod2_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "pod2_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "server25",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "server26",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "server27",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "server28",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "pod2_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "pod2_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "pod2_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "pod2_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "server29",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "server30",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "server31",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "server32",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "core1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "core2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "core3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "core4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "pod3_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "pod3_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "pod3_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "pod3_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "core5",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "core6",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "core7",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "core8",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "pod3_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "pod3_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "pod3_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "pod3_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "core10",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "core11",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "core12",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "core9",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "pod3_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "pod3_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "pod3_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "pod3_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "core13",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "core14",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "core15",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "core16",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "pod3_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "pod3_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "pod3_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "pod3_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "pod3_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "pod3_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "pod3_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "pod3_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "server33",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "server34",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "server35",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "server36",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "pod3_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "pod3_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "pod3_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "pod3_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "server37",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "server38",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "server39",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "server40",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "pod3_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "pod3_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "pod3_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "pod3_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "server41",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "server42",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "server43",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "server44",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge4",
+                    "target": "pod3_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge4",
+                    "target": "pod3_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge4",
+                    "target": "pod3_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge4",
+                    "target": "pod3_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge4",
+                    "target": "server45",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge4",
+                    "target": "server46",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge4",
+                    "target": "server47",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod3_edge4",
+                    "target": "server48",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "core1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "core2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "core3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "core4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "pod4_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "pod4_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "pod4_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "pod4_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "core5",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "core6",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "core7",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "core8",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "pod4_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "pod4_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "pod4_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "pod4_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "core10",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "core11",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "core12",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "core9",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "pod4_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "pod4_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "pod4_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "pod4_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "core13",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "core14",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "core15",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "core16",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "pod4_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "pod4_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "pod4_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "pod4_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "server49",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "server50",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "server51",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "server52",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "pod4_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "pod4_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "pod4_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "pod4_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "server53",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "server54",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "server55",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "server56",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "pod4_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "pod4_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "pod4_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "pod4_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "server57",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "server58",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "server59",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "server60",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "pod4_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "pod4_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "pod4_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "pod4_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "server61",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "server62",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "server63",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "server64",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "core1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "core2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "core3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "core4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "pod5_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "pod5_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "pod5_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "pod5_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "core5",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "core6",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "core7",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "core8",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "pod5_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "pod5_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "pod5_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "pod5_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "core10",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "core11",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "core12",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "core9",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "pod5_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "pod5_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "pod5_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "pod5_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "core13",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "core14",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "core15",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "core16",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "pod5_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "pod5_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "pod5_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "pod5_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "pod5_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "pod5_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "pod5_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "pod5_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "server65",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "server66",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "server67",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "server68",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "server69",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "server70",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "server71",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "server72",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge3",
+                    "target": "pod5_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge3",
+                    "target": "pod5_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge3",
+                    "target": "pod5_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge3",
+                    "target": "pod5_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge3",
+                    "target": "server73",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge3",
+                    "target": "server74",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge3",
+                    "target": "server75",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge3",
+                    "target": "server76",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge4",
+                    "target": "pod5_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge4",
+                    "target": "pod5_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge4",
+                    "target": "pod5_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge4",
+                    "target": "pod5_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge4",
+                    "target": "server77",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge4",
+                    "target": "server78",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge4",
+                    "target": "server79",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod5_edge4",
+                    "target": "server80",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "core1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "core2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "core3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "core4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "pod6_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "pod6_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "pod6_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "pod6_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "core5",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "core6",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "core7",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "core8",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "pod6_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "pod6_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "pod6_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "pod6_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg3",
+                    "target": "core10",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg3",
+                    "target": "core11",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg3",
+                    "target": "core12",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg3",
+                    "target": "core9",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg3",
+                    "target": "pod6_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg3",
+                    "target": "pod6_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg3",
+                    "target": "pod6_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg3",
+                    "target": "pod6_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "core13",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "core14",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "core15",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "core16",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "pod6_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "pod6_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "pod6_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "pod6_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge1",
+                    "target": "pod6_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge1",
+                    "target": "pod6_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge1",
+                    "target": "pod6_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge1",
+                    "target": "pod6_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge1",
+                    "target": "server81",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge1",
+                    "target": "server82",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge1",
+                    "target": "server83",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge1",
+                    "target": "server84",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge2",
+                    "target": "pod6_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge2",
+                    "target": "pod6_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge2",
+                    "target": "pod6_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge2",
+                    "target": "pod6_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge2",
+                    "target": "server85",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge2",
+                    "target": "server86",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge2",
+                    "target": "server87",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge2",
+                    "target": "server88",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "server89",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "server90",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "server91",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "server92",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge4",
+                    "target": "pod6_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge4",
+                    "target": "pod6_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge4",
+                    "target": "pod6_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge4",
+                    "target": "pod6_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge4",
+                    "target": "server93",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge4",
+                    "target": "server94",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge4",
+                    "target": "server95",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod6_edge4",
+                    "target": "server96",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg1",
+                    "target": "core1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg1",
+                    "target": "core2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg1",
+                    "target": "core3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg1",
+                    "target": "core4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg1",
+                    "target": "pod7_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg1",
+                    "target": "pod7_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg1",
+                    "target": "pod7_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg1",
+                    "target": "pod7_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg2",
+                    "target": "core5",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg2",
+                    "target": "core6",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg2",
+                    "target": "core7",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg2",
+                    "target": "core8",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg2",
+                    "target": "pod7_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg2",
+                    "target": "pod7_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg2",
+                    "target": "pod7_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg2",
+                    "target": "pod7_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "core10",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "core11",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "core12",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "core9",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "pod7_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "pod7_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "pod7_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "pod7_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg4",
+                    "target": "core13",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg4",
+                    "target": "core14",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg4",
+                    "target": "core15",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg4",
+                    "target": "core16",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg4",
+                    "target": "pod7_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg4",
+                    "target": "pod7_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg4",
+                    "target": "pod7_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_agg4",
+                    "target": "pod7_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "pod7_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "pod7_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "pod7_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "pod7_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "server100",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "server97",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "server98",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "server99",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "pod7_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "pod7_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "pod7_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "pod7_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "server101",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "server102",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "server103",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "server104",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge3",
+                    "target": "pod7_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge3",
+                    "target": "pod7_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge3",
+                    "target": "pod7_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge3",
+                    "target": "pod7_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge3",
+                    "target": "server105",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge3",
+                    "target": "server106",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge3",
+                    "target": "server107",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge3",
+                    "target": "server108",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge4",
+                    "target": "pod7_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge4",
+                    "target": "pod7_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge4",
+                    "target": "pod7_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge4",
+                    "target": "pod7_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge4",
+                    "target": "server109",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge4",
+                    "target": "server110",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge4",
+                    "target": "server111",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod7_edge4",
+                    "target": "server112",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "core1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "core2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "core3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "core4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "pod8_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "pod8_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "pod8_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "pod8_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg2",
+                    "target": "core5",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg2",
+                    "target": "core6",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg2",
+                    "target": "core7",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg2",
+                    "target": "core8",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg2",
+                    "target": "pod8_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg2",
+                    "target": "pod8_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg2",
+                    "target": "pod8_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg2",
+                    "target": "pod8_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "core10",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "core11",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "core12",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "core9",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "pod8_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "pod8_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "pod8_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "pod8_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "core13",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "core14",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "core15",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "core16",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "pod8_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "pod8_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "pod8_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "pod8_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "pod8_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "pod8_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "pod8_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "pod8_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "server113",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "server114",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "server115",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "server116",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge2",
+                    "target": "pod8_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge2",
+                    "target": "pod8_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge2",
+                    "target": "pod8_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge2",
+                    "target": "pod8_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge2",
+                    "target": "server117",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge2",
+                    "target": "server118",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge2",
+                    "target": "server119",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge2",
+                    "target": "server120",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge3",
+                    "target": "pod8_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge3",
+                    "target": "pod8_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge3",
+                    "target": "pod8_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge3",
+                    "target": "pod8_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge3",
+                    "target": "server121",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge3",
+                    "target": "server122",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge3",
+                    "target": "server123",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge3",
+                    "target": "server124",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "pod8_agg1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "pod8_agg2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "pod8_agg3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "pod8_agg4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "server125",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "server126",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "server127",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "server128",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server1",
+                    "target": "pod1_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server10",
+                    "target": "pod1_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server100",
+                    "target": "pod7_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server101",
+                    "target": "pod7_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server102",
+                    "target": "pod7_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server103",
+                    "target": "pod7_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server104",
+                    "target": "pod7_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server105",
+                    "target": "pod7_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server106",
+                    "target": "pod7_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server107",
+                    "target": "pod7_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server108",
+                    "target": "pod7_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server109",
+                    "target": "pod7_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server11",
+                    "target": "pod1_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server110",
+                    "target": "pod7_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server111",
+                    "target": "pod7_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server112",
+                    "target": "pod7_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server113",
+                    "target": "pod8_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server114",
+                    "target": "pod8_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server115",
+                    "target": "pod8_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server116",
+                    "target": "pod8_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server117",
+                    "target": "pod8_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server118",
+                    "target": "pod8_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server119",
+                    "target": "pod8_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server12",
+                    "target": "pod1_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server120",
+                    "target": "pod8_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server121",
+                    "target": "pod8_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server122",
+                    "target": "pod8_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server123",
+                    "target": "pod8_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server124",
+                    "target": "pod8_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server125",
+                    "target": "pod8_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server126",
+                    "target": "pod8_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server127",
+                    "target": "pod8_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server128",
+                    "target": "pod8_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server13",
+                    "target": "pod1_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server14",
+                    "target": "pod1_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server15",
+                    "target": "pod1_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server16",
+                    "target": "pod1_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server17",
+                    "target": "pod2_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server18",
+                    "target": "pod2_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server19",
+                    "target": "pod2_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server2",
+                    "target": "pod1_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server20",
+                    "target": "pod2_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server21",
+                    "target": "pod2_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server22",
+                    "target": "pod2_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server23",
+                    "target": "pod2_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server24",
+                    "target": "pod2_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server25",
+                    "target": "pod2_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server26",
+                    "target": "pod2_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server27",
+                    "target": "pod2_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server28",
+                    "target": "pod2_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server29",
+                    "target": "pod2_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server3",
+                    "target": "pod1_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server30",
+                    "target": "pod2_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server31",
+                    "target": "pod2_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server32",
+                    "target": "pod2_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server33",
+                    "target": "pod3_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server34",
+                    "target": "pod3_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server35",
+                    "target": "pod3_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server36",
+                    "target": "pod3_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server37",
+                    "target": "pod3_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server38",
+                    "target": "pod3_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server39",
+                    "target": "pod3_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server4",
+                    "target": "pod1_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server40",
+                    "target": "pod3_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server41",
+                    "target": "pod3_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server42",
+                    "target": "pod3_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server43",
+                    "target": "pod3_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server44",
+                    "target": "pod3_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server45",
+                    "target": "pod3_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server46",
+                    "target": "pod3_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server47",
+                    "target": "pod3_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server48",
+                    "target": "pod3_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server49",
+                    "target": "pod4_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server5",
+                    "target": "pod1_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server50",
+                    "target": "pod4_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server51",
+                    "target": "pod4_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server52",
+                    "target": "pod4_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server53",
+                    "target": "pod4_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server54",
+                    "target": "pod4_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server55",
+                    "target": "pod4_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server56",
+                    "target": "pod4_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server57",
+                    "target": "pod4_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server58",
+                    "target": "pod4_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server59",
+                    "target": "pod4_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server6",
+                    "target": "pod1_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server60",
+                    "target": "pod4_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server61",
+                    "target": "pod4_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server62",
+                    "target": "pod4_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server63",
+                    "target": "pod4_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server64",
+                    "target": "pod4_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server65",
+                    "target": "pod5_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server66",
+                    "target": "pod5_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server67",
+                    "target": "pod5_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server68",
+                    "target": "pod5_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server69",
+                    "target": "pod5_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server7",
+                    "target": "pod1_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server70",
+                    "target": "pod5_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server71",
+                    "target": "pod5_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server72",
+                    "target": "pod5_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server73",
+                    "target": "pod5_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server74",
+                    "target": "pod5_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server75",
+                    "target": "pod5_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server76",
+                    "target": "pod5_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server77",
+                    "target": "pod5_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server78",
+                    "target": "pod5_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server79",
+                    "target": "pod5_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server8",
+                    "target": "pod1_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server80",
+                    "target": "pod5_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server81",
+                    "target": "pod6_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server82",
+                    "target": "pod6_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server83",
+                    "target": "pod6_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server84",
+                    "target": "pod6_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server85",
+                    "target": "pod6_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server86",
+                    "target": "pod6_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server87",
+                    "target": "pod6_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server88",
+                    "target": "pod6_edge2",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server89",
+                    "target": "pod6_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server9",
+                    "target": "pod1_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server90",
+                    "target": "pod6_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server91",
+                    "target": "pod6_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server92",
+                    "target": "pod6_edge3",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server93",
+                    "target": "pod6_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server94",
+                    "target": "pod6_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server95",
+                    "target": "pod6_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server96",
+                    "target": "pod6_edge4",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server97",
+                    "target": "pod7_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server98",
+                    "target": "pod7_edge1",
+                    "bandwidth": 200
+                },
+                {
+                    "source": "server99",
+                    "target": "pod7_edge1",
+                    "bandwidth": 200
+                }
+            ]
+        },
+        "switch_processing_capacities": {
+            "core1": 200,
+            "core10": 200,
+            "core11": 200,
+            "core12": 200,
+            "core13": 200,
+            "core14": 200,
+            "core15": 200,
+            "core16": 200,
+            "core2": 200,
+            "core3": 200,
+            "core4": 200,
+            "core5": 200,
+            "core6": 200,
+            "core7": 200,
+            "core8": 200,
+            "core9": 200,
+            "pod1_agg1": 200,
+            "pod1_agg2": 200,
+            "pod1_agg3": 200,
+            "pod1_agg4": 200,
+            "pod1_edge1": 200,
+            "pod1_edge2": 200,
+            "pod1_edge3": 200,
+            "pod1_edge4": 200,
+            "pod2_agg1": 200,
+            "pod2_agg2": 200,
+            "pod2_agg3": 200,
+            "pod2_agg4": 200,
+            "pod2_edge1": 200,
+            "pod2_edge2": 200,
+            "pod2_edge3": 200,
+            "pod2_edge4": 200,
+            "pod3_agg1": 200,
+            "pod3_agg2": 200,
+            "pod3_agg3": 200,
+            "pod3_agg4": 200,
+            "pod3_edge1": 200,
+            "pod3_edge2": 200,
+            "pod3_edge3": 200,
+            "pod3_edge4": 200,
+            "pod4_agg1": 200,
+            "pod4_agg2": 200,
+            "pod4_agg3": 200,
+            "pod4_agg4": 200,
+            "pod4_edge1": 200,
+            "pod4_edge2": 200,
+            "pod4_edge3": 200,
+            "pod4_edge4": 200,
+            "pod5_agg1": 200,
+            "pod5_agg2": 200,
+            "pod5_agg3": 200,
+            "pod5_agg4": 200,
+            "pod5_edge1": 200,
+            "pod5_edge2": 200,
+            "pod5_edge3": 200,
+            "pod5_edge4": 200,
+            "pod6_agg1": 200,
+            "pod6_agg2": 200,
+            "pod6_agg3": 200,
+            "pod6_agg4": 200,
+            "pod6_edge1": 200,
+            "pod6_edge2": 200,
+            "pod6_edge3": 200,
+            "pod6_edge4": 200,
+            "pod7_agg1": 200,
+            "pod7_agg2": 200,
+            "pod7_agg3": 200,
+            "pod7_agg4": 200,
+            "pod7_edge1": 200,
+            "pod7_edge2": 200,
+            "pod7_edge3": 200,
+            "pod7_edge4": 200,
+            "pod8_agg1": 200,
+            "pod8_agg2": 200,
+            "pod8_agg3": 200,
+            "pod8_agg4": 200,
+            "pod8_edge1": 200,
+            "pod8_edge2": 200,
+            "pod8_edge3": 200,
+            "pod8_edge4": 200
+        }
+    },
+    "jobs_json": [
+        {
+            "id": 1,
+            "workers": [
+                "server23",
+                "server27",
+                "server29",
+                "server36",
+                "server58",
+                "server7",
+                "server71"
+            ],
+            "ps": "server63",
+            "ps_edge": "pod4_edge4"
+        },
+        {
+            "id": 2,
+            "workers": [
+                "server100",
+                "server30",
+                "server33",
+                "server78",
+                "server80",
+                "server92",
+                "server98"
+            ],
+            "ps": "server60",
+            "ps_edge": "pod4_edge3"
+        },
+        {
+            "id": 3,
+            "workers": [
+                "server114",
+                "server13",
+                "server15",
+                "server21",
+                "server43",
+                "server51",
+                "server56"
+            ],
+            "ps": "server34",
+            "ps_edge": "pod3_edge1"
+        },
+        {
+            "id": 4,
+            "workers": [
+                "server104",
+                "server12",
+                "server19",
+                "server50",
+                "server66",
+                "server89",
+                "server91"
+            ],
+            "ps": "server103",
+            "ps_edge": "pod7_edge2"
+        },
+        {
+            "id": 5,
+            "workers": [
+                "server113",
+                "server14",
+                "server17",
+                "server44",
+                "server52",
+                "server70",
+                "server83"
+            ],
+            "ps": "server54",
+            "ps_edge": "pod4_edge2"
+        },
+        {
+            "id": 6,
+            "workers": [
+                "server107",
+                "server11",
+                "server118",
+                "server122",
+                "server123",
+                "server37",
+                "server49"
+            ],
+            "ps": "server128",
+            "ps_edge": "pod8_edge4"
+        },
+        {
+            "id": 7,
+            "workers": [
+                "server10",
+                "server47",
+                "server5",
+                "server53",
+                "server62",
+                "server72",
+                "server86"
+            ],
+            "ps": "server9",
+            "ps_edge": "pod1_edge3"
+        },
+        {
+            "id": 8,
+            "workers": [
+                "server102",
+                "server126",
+                "server38",
+                "server39",
+                "server67",
+                "server69",
+                "server90"
+            ],
+            "ps": "server97",
+            "ps_edge": "pod7_edge1"
+        },
+        {
+            "id": 9,
+            "workers": [
+                "server108",
+                "server24",
+                "server42",
+                "server6",
+                "server64",
+                "server84",
+                "server94"
+            ],
+            "ps": "server87",
+            "ps_edge": "pod6_edge2"
+        },
+        {
+            "id": 10,
+            "workers": [
+                "server109",
+                "server112",
+                "server116",
+                "server127",
+                "server20",
+                "server45",
+                "server85"
+            ],
+            "ps": "server105",
+            "ps_edge": "pod7_edge3"
+        },
+        {
+            "id": 11,
+            "workers": [
+                "server111",
+                "server120",
+                "server124",
+                "server125",
+                "server18",
+                "server31",
+                "server88"
+            ],
+            "ps": "server46",
+            "ps_edge": "pod3_edge4"
+        },
+        {
+            "id": 12,
+            "workers": [
+                "server1",
+                "server101",
+                "server106",
+                "server2",
+                "server25",
+                "server32",
+                "server96"
+            ],
+            "ps": "server68",
+            "ps_edge": "pod5_edge1"
+        },
+        {
+            "id": 13,
+            "workers": [
+                "server115",
+                "server65",
+                "server74",
+                "server8",
+                "server82",
+                "server93",
+                "server99"
+            ],
+            "ps": "server26",
+            "ps_edge": "pod2_edge3"
+        },
+        {
+            "id": 14,
+            "workers": [
+                "server40",
+                "server55",
+                "server59",
+                "server61",
+                "server75",
+                "server77",
+                "server79"
+            ],
+            "ps": "server121",
+            "ps_edge": "pod8_edge3"
+        },
+        {
+            "id": 15,
+            "workers": [
+                "server110",
+                "server22",
+                "server3",
+                "server48",
+                "server73",
+                "server76",
+                "server95"
+            ],
+            "ps": "server4",
+            "ps_edge": "pod1_edge1"
+        },
+        {
+            "id": 16,
+            "workers": [
+                "server117",
+                "server119",
+                "server28",
+                "server35",
+                "server41",
+                "server57",
+                "server81"
+            ],
+            "ps": "server16",
+            "ps_edge": "pod1_edge4"
+        }
+    ]
+}

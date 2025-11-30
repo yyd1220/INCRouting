@@ -1,0 +1,213 @@
+\section{INARouting Algorithm Design}
+\label{sec:algorithm}
+
+In this section, 
+we present the design of our \textit{INARouting} algorithm. 
+Our goal is to solve the complex multi-job hierarchical aggregation routing problem formulated in Section 3. 
+Recognizing the trade-off between solution optimality and computational feasibility, 
+we develop two distinct versions of our algorithm: 
+\textit{INARouting-Optimal}, which provides a theoretically optimal solution by directly solving the MILP, 
+and \textit{INARouting-Relaxation}, a highly efficient heuristic approach designed for practical, large-scale deployments.
+
+\subsection{INARouting-Optimal: Exact MILP Solution}
+\textit{INARouting-Optimal} directly tackles the problem formulation presented in Section 3. 
+By employing a state-of-the-art solver, Gurobi~\cite{gurobi_website}, we solve the Mixed Integer Linear Programming (MILP) model to find the exact, 
+optimal routing configuration that maximizes the total network throughput while adhering to all fairness and physical constraints.
+
+The core of this approach lies in its precision. 
+The MILP formulation provides a complete and accurate representation of the aggregation tree structure, resource contention, and our fair-sharing policy. 
+However, as the problem is NP-hard, the computational time required to find the optimal solution grows exponentially with the size of the network and the number of concurrent jobs. 
+While \textit{INARouting-Optimal} serves as a crucial theoretical benchmark for evaluating the upper bound of performance, its runtime can be prohibitive for large-scale or time-sensitive scenarios. 
+This limitation motivates the development of a more scalable, near-optimal alternative.
+
+\begin{algorithm}[t]
+    \caption{The INARouting-Relaxation Heuristic Algorithm}\label{alg:scoresearch}
+    \begin{algorithmic}[1]
+    \Require Network graph $G(V, E)$, link bandwidths $B$, switch capacities $C$, Set of jobs $\mathcal{J}$, LP solution $S_{LP}$.
+    \Ensure An integer routing plan $R_{int}$ for all jobs in $\mathcal{J}$.
+    \Function{ScoreSearch}{$G, \mathcal{J}, S_{LP}, B, C$}
+        \State Initialize integer routing plan $R_{int} \gets \emptyset$.
+        \State Initialize link contention count $k_l \gets 0$ for all links $l \in E$.
+        \State Initialize switch aggregation contention count $k_s \gets 0$ for all switches $s \in V_{switches}$.
+        \State $J_{sorted} \gets \text{Sort jobs in } \mathcal{J}$
+        \State \qquad $\text{by descending throughput } \lambda_j \text{ from } S_{LP}$
+        \For{each job $j$ in $J_{sorted}$}
+            \State Let $R_j$ be the set of links for job $j$'s final path, initialized as empty.
+            \State \textit{// Construct a scored graph for the current job}
+            \State For each link $l=(u,v) \in E$: $score(l) \gets (B_l \times S_{LP}.x_{j,l}) / \alpha$.
+            \State For each switch $s \in V_{switches}$: $score(s) \gets (C_s \times S_{LP}.a_{j,s}) / \beta$.
+            \For{each worker $w$ of job $j$}
+                \State $P_w \gets \text{DijkstraScoreSearch}(G, \text{scores}, w, j.ps)$.
+                \State $R_j \gets R_j \cup P_w$.
+            \EndFor
+            \State $R_{int}[j] \gets R_j$.
+            \State \textit{// Update contention maps for the next job (Congestion Punishment)}
+            \State For each link $l$ in $R_j$: $k_l \gets k_l + 1$.
+            \State $A_j \gets \text{Identify aggregation switches in } R_j$.
+            \State For each switch $s$ in $A_j$: $k_s \gets k_s + 1$.
+        \EndFor
+        \State \Return $R_{int}$.
+    \EndFunction
+    \end{algorithmic}
+\end{algorithm}
+
+\subsection{INARouting-Relaxation: Efficient Heuristic Solution}
+To address the scalability challenges of the optimal solver, 
+we designed \textit{INARouting-Relaxation}, 
+a two-stage algorithm that combines the efficiency of Linear Programming (LP) with a sophisticated rounding heuristic. 
+This approach consistently yields near-optimal solutions in a fraction of the time required by \textit{INARouting-Optimal}.
+
+\subsubsection{Stage 1: LP Relaxation}
+In the first stage, we relax the integer constraints on our binary decision variables. 
+Specifically, the variables \(x_{j,(u,v)}\), \(y_{j,s}\), and \(a_{j,s}\) which represent path selection, switch activation, and aggregation node usage, 
+respectively, are allowed to take on continuous values between 0 and 1. 
+This transformation converts the NP-hard MILP problem into a standard Linear Programming (LP) problem, 
+which can be solved efficiently even for very large-scale instances.
+
+The solution to this LP problem provides a ``fractional'' routing plan. 
+For example, a value of \(x_{j,(u,v)} = 0.7\) can be interpreted as 70\% of job \(j\)'s flow utilizing the link \((u,v)\), or as the probability of selecting that link. 
+This fractional solution, while not directly implementable, offers invaluable guidance on the quality and potential of different routing and aggregation choices.
+
+\subsubsection{Stage 2: Heuristic Rounding with Score Search}
+The second stage converts the fractional LP solution into a concrete, integer-based routing plan. 
+For this, we developed a greedy heuristic algorithm named \textit{score\_search}. 
+This algorithm interprets the fractional values from the LP solution as quality scores for network resources and iteratively builds integer solutions for each job.
+
+The process is as follows:
+\begin{enumerate}
+    \item \textbf{Job Prioritization:} Jobs are sorted in descending order based on the throughput (\(\lambda_j\)) assigned to them in the LP solution. 
+    This greedy strategy prioritizes jobs that the LP model identified as having the highest potential throughput, allowing them to select their paths first.
+
+    \item \textbf{Resource Scoring:} For each job to be routed, 
+    we construct a weighted graph where the weights, or ``scores,'' reflect the resource quality. 
+    The score for a link \((u,v)\) is a function of its physical bandwidth \(B_{uv}\) and its fractional usage \(x_{j,(u,v)}\) from the LP solution. 
+    A similar score is calculated for each switch \(s\) based on its processing capacity \(C_s\) and its fractional aggregation usage \(a_{j,s}\).
+    Specifically, we define the score for link \((u,v)\) as \(score(u,v) = B_{uv} \times x_{j,(u,v)}\), 
+    and the score for switch \(s\) as \(score(s) = C_s \times a_{j,s}\), 
+    though other scoring functions could also be employed based on specific network characteristics.
+    \red{
+    This multiplicative form is intentionally designed to balance two key factors: the physical capacity of the resource and the globally-aware guidance from the LP relaxation's solution. 
+    Alternative functions, such as those based solely on LP values or physical capacity, were considered. 
+    However, a purely LP-based score risks ignoring significant differences in capacity, while a capacity-centric score discards the valuable global trade-offs captured by the LP. 
+    Our chosen approach provides a robust, parameter-free synthesis of both local resource quality and global pathing intelligence.
+    }
+    
+    \item \textbf{Widest-Path Routing:} For each worker of the current job, 
+    we find the ``widest'' path to its corresponding PS.
+    A path's width is defined by the minimum score among all nodes and edges along that path. 
+    We use a modified Dijkstra-like algorithm, \textit{DijkstraScoreSearch} (detailed in Algorithm~\ref{alg:dijkstra}), 
+    to find the path that maximizes this width. 
+    This ensures that we select paths that avoid bottlenecks.
+
+    \item \textbf{Congestion Punishment:} Once paths for a job are determined, 
+    the contention counters ($k_l$ for links, $k_s$ for switches) for all resources it utilizes are incremented. 
+    These counters are subsequently used to compute congestion punishment factors 
+    ($\alpha = 2^{k_l}$ for links, $\beta = 2^{k_s}$ for switches) 
+    for subsequent jobs to avoid heavily contended resources.
+    The exponential growth ensures aggressive penalization of heavily contended resources.
+\end{enumerate}
+
+The complete pseudocode for our heuristic is detailed in Algorithm~\ref{alg:scoresearch}.
+
+Algorithm~\ref{alg:scoresearch} provides a step-by-step description of our heuristic rounding process. 
+The algorithm begins by initializing data structures to hold the final routing plan and track resource contention (lines 2-4). 
+A key step is the greedy prioritization of jobs (line 5). 
+By sorting jobs based on their throughput from the LP solution, 
+we allow jobs with the highest potential to make their routing decisions first.
+
+The main loop (lines 6-20) iterates through each job to determine its path. 
+For each job, we first compute a ``score'' for every link and switch (lines 9-10). 
+This scoring function is central to our heuristic's success. 
+It synthesizes information from the LP solution with a crucial mechanism for avoiding network hotspots. 
+This is achieved by dividing the score by the congestion punishment factors $\alpha$ and $\beta$ defined earlier. 
+This exponential punishment aggressively discourages the selection of resources already used by higher-priority jobs, 
+effectively steering traffic away from potential bottlenecks.
+With the scored graph constructed, 
+the algorithm invokes \textit{DijkstraScoreSearch} for each worker to find its optimal path to the parameter server (line 13), 
+as detailed in Algorithm~\ref{alg:dijkstra}. 
+Finally, after a job's complete aggregation tree is formed, 
+the algorithm updates the contention counters for the resources it utilizes (lines 17-19). 
+This ensures that the routing decisions made for the current job directly inform the congestion punishment for all subsequent jobs.
+
+\begin{algorithm}[t]
+\caption{DijkstraScoreSearch}\label{alg:dijkstra}
+\begin{algorithmic}[1]
+\Require Graph $G(V,E)$, scores for all nodes and edges, source $w$, destination $ps$.
+\Ensure Path $P$ from $w$ to $ps$ that maximizes the path width.
+\Function{DijkstraScoreSearch}{$G, \text{scores}, w, ps$}
+    \State For each vertex $v \in V$: $dist[v] \gets -\infty$, $prev[v] \gets \text{null}$.
+    \State $dist[w] \gets +\infty$.
+    \State $Q \gets$ a priority queue of all vertices in $V$, prioritized by $dist$.
+    \While{$Q$ is not empty}
+        \State $u \gets Q.\text{extract\_max()}$.
+        \If{$u = ps$} \textbf{break}. \EndIf
+        \If{$dist[u] = -\infty$} \textbf{break}. \Comment{Remaining nodes are unreachable} \EndIf
+        \For{each neighbor $v$ of $u$}
+            \State \textit{// Path width is limited by the bottleneck element}
+            \State $width \gets \min(dist[u], \text{score}(u,v), \text{score}(v))$.
+            \If{$width > dist[v]$}
+                \State $dist[v] \gets width$.
+                \State $prev[v] \gets u$.
+                \State $Q.\text{decrease\_key}(v)$.
+            \EndIf
+        \EndFor
+    \EndWhile
+    \State Reconstruct path $P$ from $ps$ back to $w$ using $prev$.
+    \State \Return $P$.
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:dijkstra} details our method for finding the optimal path within the scored graph. 
+It is a modification of the classic Dijkstra's algorithm, 
+adapted for the ``widest path'' problem, 
+also known as the max-min path problem. 
+Unlike the standard Dijkstra which minimizes the sum of weights, 
+our goal is to maximize the minimum score along a path.
+
+The algorithm maintains a distance, $dist[v]$, for each node $v$, 
+which represents the width of the widest known path from the source $w$ to $v$. 
+The distance of the source is initialized to infinity (line 3). 
+The core of the algorithm lies in the relaxation step (lines 11-15). 
+When considering an edge from $u$ to $v$, 
+the potential width of the path through $u$ is the minimum of three values: 
+the width of the path to $u$ ($dist[u]$), 
+the score of the edge $(u,v)$, and the score of the node $v$ itself. 
+If this newly calculated width is greater than the currently known widest path to $v$, 
+we update $dist[v]$ and record $u$ as its predecessor. 
+This process guarantees that $dist[ps]$ will hold the maximum possible path width upon termination, 
+and the path can be reconstructed via the predecessor pointers. 
+This max-min approach is essential for discovering routes that are holistically robust and free of weak links.
+
+This iterative, 
+score-based process allows \textit{INARouting-Relaxation} to effectively translate the global guidance from the LP solution into high-quality, 
+conflict-free integer routing solutions. 
+As our evaluation in Section~\ref{sec:evaluation} will demonstrate, 
+this heuristic achieves performance remarkably close to the theoretical optimum \textit{INARouting-Optimal} in most cases while dramatically reducing computation time.
+
+\begingroup\color{red}
+\subsection{Time Complexity Analysis}
+\label{sec:time_complexity}
+We analyze the computational complexity of both INARouting algorithms.
+
+\subsubsection{INARouting-Optimal}
+
+INARouting-Optimal directly solves the MILP formulation presented in Section~\ref{sec:problem_formulation}.
+The total number of decision variables is $|J|(1 + |L| + 2|S|) + |J|^2(|L| + |S|)$, 
+where the $|J|(1 + |L| + 2|S|)$ represents the primary decision variables 
+and the $|J|^2 \times (|L| + |S|)$ accounts for the auxiliary variables.
+In the worst case, the computational complexity is exponential in the number of integer variables: $O(2^{|J|(|L| + 2|S|)})$. 
+
+\subsubsection{INARouting-Relaxation}
+INARouting-Relaxation employs a two-stage approach that trades optimality for computational efficiency. 
+The LP relaxation maintains the same variable and constraint counts as the MILP but allows continuous values for binary decision variables. 
+The total number of variables is $n = |J|(1 + |L| + 2|S|) + |J|^2(|L| + |S|)$. 
+Using interior-point methods~\cite{interior_point_methods}, the time complexity for solving the LP is $O(n^{2.5} L \log(1/\epsilon))$, where $L$ is the bit length of the input data, and $\epsilon$ is the desired accuracy. 
+For practical implementations, this reduces to approximately $O(n^{3} \cdot L)$ arithmetic operations. Since $n = O(|J|^2(|L| + |S|))$, the Stage 1 complexity is $O(|J|^6(|L| + |S|)^3 \cdot L)$ in the worst case. 
+The complexity of Algorithm~\ref{alg:scoresearch} is $O(|J| \log |J| + |J|(|L| + |S|) + W(|V| \log |V| + |L|))$ in the worst case, 
+where $W = \sum_{j \in J} |W_j|$ denotes the total number of workers across all jobs. 
+In typical data center networks where $|L| = O(|V|)$ due to sparsity, 
+this simplifies to $O(|J| \log |J| + W \cdot |V| \log |V|)$. 
+The path-finding operations dominate the computational cost of this stage.
+The overall complexity of INARouting-Relaxation is $O(|J|^6(|L| + |S|)^3 \cdot L + |J| \log |J| + W \cdot |V| \log |V|)$.
+\endgroup

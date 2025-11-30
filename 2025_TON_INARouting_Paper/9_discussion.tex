@@ -1,0 +1,32 @@
+\begingroup\color{red}
+\section{discussion}
+\label{sec:discussion}
+\parab{Job Placement.} The network contains hosts and switches, and a DT job is placed at some workers and the PS on hosts. 
+The controller uses the job placement algorithm to find the host with the most available GPUs to place a job worker and a host with the least traffic to place the PS.
+%We view the workers on the same server as one, because their gradients can be aggregated locally, and only one piece of gradient is sent out of the server.
+
+The job placement algorithm is not the focus of this paper. 
+There are many job placement algorithms, such as optimus, tetris, AFS.
+Recently, an job placement algorithm specifically for INA called NetPack has also been proposed.
+These job placement algorithms are all compatible with our algorithm. 
+
+Besides, studying the current practice, we assume that a job is statically placed without runtime dynamic migration. 
+The reason is that migrating a DT job involves runtime model checkpoint, model transmission, model reload, and the job reboot,
+which is very costly\cite{zhao2023survey}.
+
+After finding suitable workers and PS for a DT job, the controller needs to decide the routes between the workers and the PS, which is the goal of Section~\ref{ssec:algorithm} and as well as this paper. \njl{migrate to discussion}
+
+\parab{Application Scope.} Our work focuses on the Parameter Server (PS) architecture, a prevalent model for large-scale distributed training that aligns naturally with in-network aggregation (INA). 
+The hierarchical, many-to-one communication in the PS model maps directly to aggregation trees in the network fabric, which is what our \sysname framework is designed to optimize.
+
+This pattern uses a decentralized, peer-to-peer model where workers form a logical ring. 
+This is fundamentally different from the hierarchical aggregation trees optimized by \sysname. Consequently, our current MILP formulation and heuristics are not directly applicable as they are tailored for tree-based routing.
+
+Extending our approach to support Ring-AllReduce would require a complete reconceptualization of the optimization problem. 
+The goal would shift from finding optimal aggregation trees to embedding and optimizing communication on a logical ring within the physical topology. 
+This would necessitate a new mathematical model and different algorithms.
+
+We therefore deliberately scope our contribution to the PS architecture to provide a focused and in-depth solution for the multi-job hierarchical aggregation routing problem. 
+We consider this a critical challenge in its own right. 
+Exploring network-aware optimizations for other communication patterns like Ring-AllReduce is a valuable direction for future research.
+\endgroup

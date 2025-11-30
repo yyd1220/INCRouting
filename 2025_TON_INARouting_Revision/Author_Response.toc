@@ -1,0 +1,17 @@
+\contentsline {section}{\numberline {I}Associate Editor}{3}{section.1}%
+\contentsline {subsection}{\numberline {\mbox {1}}Comments for Hardware Validation}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {\mbox {2}}Comments for Dynamic Environment Support}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {\mbox {3}}Comments for Protocol/Implementation Details}{3}{subsection.1.3}%
+\contentsline {subsection}{\numberline {\mbox {4}}Comments for Beyond Parameter Server Architecture}{3}{subsection.1.4}%
+\contentsline {section}{\numberline {II}Reviewer \#1}{5}{section.2}%
+\contentsline {subsection}{\numberline {\mbox {1}}Comments for ...}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {\mbox {2}}Comments for ...}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {\mbox {3}}Comments for ...}{6}{subsection.2.3}%
+\contentsline {section}{\numberline {III}Reviewer \#2}{7}{section.3}%
+\contentsline {subsection}{\numberline {\mbox {1}}Comments for ...}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {\mbox {2}}Comments for ...}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {\mbox {3}}Comments for ...}{8}{subsection.3.3}%
+\contentsline {section}{\numberline {IV}Reviewer \#3}{9}{section.4}%
+\contentsline {subsection}{\numberline {\mbox {1}}Comments for ...}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {\mbox {2}}Comments for ...}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {\mbox {3}}Comments for ...}{9}{subsection.4.3}%

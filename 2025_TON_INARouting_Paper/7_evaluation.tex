@@ -1,0 +1,506 @@
+\section{Evaluation}
+\label{sec:evaluation}
+
+In this section, we present a comprehensive experimental evaluation of \textit{INARouting}. 
+We first describe the experimental setup in Section~\ref{subsec:setup}. 
+Next, in the performance evaluation (Section~\ref{subsec:performance}), 
+we compare \textit{INARouting} with other baseline methods, 
+focusing on two key metrics: total aggregation throughput and Job Completion Time (JCT). 
+Finally, in the scalability analysis (Section~\ref{subsec:scalability}), 
+we assess the runtime performance of each algorithm.
+The code is available in our GitHub repository~\cite{inarouting_github}.
+
+\subsection{Experimental Setup}
+\label{subsec:setup}
+
+\paragraph{\textbf{Topologies}}
+We evaluate all algorithms on two widely-used data center topologies: 
+Fat-Tree and Spine-Leaf. 
+For each topology, we generate three different scales to represent small, medium, and large-scale networks:
+\begin{itemize}
+    \item \textbf{Small-scale}: A 64-server network
+      \begin{itemize}
+        \item Fat-Tree: 4-pod topology with 8 edge switches(8 servers per edge switch), 8 aggregation switches, 4 core switches
+        \item Spine-Leaf: 8 spine switches, 8 leaf switches (8 servers per leaf)
+      \end{itemize}
+    \item \textbf{Medium-scale}: A 128-server network
+      \begin{itemize}
+        \item Fat-Tree: 8-pod topology with 32 edge switches(4 servers per edge switch), 32 aggregation switches, 16 core switches
+        \item Spine-Leaf: 8 spine switches, 8 leaf switches (16 servers per leaf)
+      \end{itemize}
+    \item \textbf{Large-scale}: A 512-server network
+      \begin{itemize}
+        \item Fat-Tree: 16-pod topology with 128 edge switches(4 servers per edge switch), 128 aggregation switches, 64 core switches
+        \item Spine-Leaf: 32 spine switches, 32 leaf switches (16 servers per leaf)
+      \end{itemize}
+\end{itemize}
+The link bandwidth is set to 200 Gbps and switch processing capacity to 200 Gbps, 
+which reflects the capabilities of modern high-performance data center equipment 
+and ensures that switch processing does not become the primary bottleneck in our evaluation scenarios.
+
+
+\paragraph{\textbf{Workloads}}
+To ensure our evaluation is representative of real-world scenarios, 
+we use a widely-cited, public job trace from a large-scale production cluster at Microsoft~\cite{jeon2019analysis}. 
+This trace provides realistic job resource demands (i.e., number of workers). 
+For each job in the trace, we randomly distribute its workers across the available servers in the topology, 
+a common practice to avoid any placement bias. 
+The Parameter Server (PS) for each job is randomly placed on a server. 
+We vary the number of concurrently running jobs loaded from the trace to simulate different levels of network contention and resource competition.
+
+\paragraph{\textbf{Baselines}}
+We compare \textit{INARouting} with three state-of-the-art routing algorithms 
+designed for in-network aggregation that represent different design philosophies:
+\begin{itemize}
+    \item \textbf{GRID}~\cite{fang2023grid}: As a pioneering work in gradient-aware routing, 
+    GRID models the problem of selecting a single aggregation node (either a programmable switch or the PS) for each worker as a Mixed-Integer Linear Program (MILP). 
+    It aims to maximize the minimum worker sending rate by solving a relaxed version of the problem with a randomized rounding algorithm. 
+    A key characteristic of GRID is its simplifying assumption that each worker's gradient is aggregated at most once within the network. 
+    This constraint, while making the problem more tractable, can lead to suboptimal routing, as it prevents the full utilization of hierarchically structured network topologies where multi-stage aggregation could offer significant benefits.
+    Since GRID is designed for single-job optimization, in our multi-job experiments, 
+    we apply the algorithm sequentially for each job according to its arrival order. 
+    Once an aggregation node is selected, we then establish the final route by identifying the shortest paths from the workers to this node and subsequently to the PS.
+    \item \textbf{HINA}~\cite{zhu2025revisiting}: HINA improves upon GRID by explicitly supporting hierarchical (multi-stage) in-network aggregation to better leverage deep data center topologies. 
+    It formulates a joint routing and rate control problem (JGRSR) as an MILP and employs a heuristic algorithm based on progressive and randomized rounding to find feasible aggregation paths for workers. 
+    While capable of utilizing multi-level switch architectures to reduce traffic, its heuristic nature does not guarantee optimality. 
+    Furthermore, its model primarily focuses on path selection without explicitly incorporating fine-grained hardware constraints or advanced fairness objectives among competing jobs.
+    Like GRID, HINA also operates on a per-job basis. 
+    Consequently, in our multi-job evaluation, 
+    we apply the algorithm sequentially to each job, following their arrival order in the trace.
+    \item \textbf{ARO}~\cite{luo2024releasing}: ARO represents a sophisticated approach that formulates the routing problem as a Mixed-Integer Quadratic Program (MIQP). 
+    It provides a highly detailed model that captures the up-down routing constraints of Clos topologies and, uniquely, the pipelined hardware architecture of modern programmable switches. 
+    However, the complexity of its MIQP formulation can lead to significant computational overhead, potentially limiting its scalability in large, dynamic environments. 
+    While ARO proposes several heuristic accelerations to mitigate this, the fundamental trade-off between model accuracy and solving time remains a key challenge, which is a primary focus of our work.
+\end{itemize}
+
+We evaluate both of our proposed algorithms: \textbf{\textit{INARouting-Opt}}, 
+which solves the MILP model to find the optimal solution and serves as the performance upper bound, 
+and \textbf{\textit{INARouting-Relax}}, our high-efficiency relaxation and rounding heuristic designed for practical deployment.
+
+\paragraph{\textbf{Metrics}}
+To conduct a comprehensive and multi-faceted evaluation, 
+we assess the algorithms from three key perspectives: 
+overall performance, fairness across concurrent jobs, and computational scalability.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{6_evaluation/data_result/simulation_validation_data_plot.pdf}
+    \caption{Validation of our event-driven JCT simulator against a physical testbed. The high correlation (99\%) confirms the accuracy of our simulation results.}
+    \label{fig:sim_validation}
+\end{figure}
+
+\begin{figure*}[!t]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/small_scale_network/fat_tree_pod4_servers64_throughput_normalized.pdf}
+        \caption{Small-Scale Fat-Tree (64 Servers)}
+        \label{fig:throughput_small_ft}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/medium_scale_network/fat_tree_pod8_servers128_throughput_normalized.pdf}
+        \caption{Medium-Scale Fat-Tree (128 Servers)}
+        \label{fig:throughput_medium_ft}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/large_scale_network/fat_tree_pod16_servers512_throughput_normalized.pdf}
+        \caption{Large-Scale Fat-Tree (512 Servers)}
+        \label{fig:throughput_large_ft}
+    \end{subfigure}
+    \\
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/small_scale_network/spine8_leaf8_servers64_throughput_normalized.pdf}
+        \caption{Small-Scale Spine-Leaf (64 Servers)}
+        \label{fig:throughput_small_sl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/medium_scale_network/spine8_leaf8_servers128_throughput_normalized.pdf}
+        \caption{Medium-Scale Spine-Leaf (128 Servers)}
+        \label{fig:throughput_medium_sl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/large_scale_network/spine32_leaf32_servers512_throughput_normalized.pdf}
+        \caption{Large-Scale Spine-Leaf (512 Servers)}
+        \label{fig:throughput_large_sl}
+    \end{subfigure}
+    \caption{Total aggregation throughput comparison across different topologies and scales. 
+    INARouting consistently achieves higher throughput, and the advantage grows with network size. 
+    INARouting-Relax remains close to the optimal performance.}
+    \label{fig:throughput_comparison}
+\end{figure*}
+
+\textbf{Overall Performance:}
+This category evaluates the fundamental efficiency of the routing algorithms. 
+We use two primary metrics:
+\begin{itemize}
+\item \textbf{Total Aggregation Throughput}: Defined as the sum of the bottleneck throughputs of all concurrently running jobs, 
+where each job's bottleneck throughput is determined using a water-filling algorithm. 
+The water-filling algorithm iteratively identifies the most congested resource (either a network link or switch processing capacity) in the current network state, 
+allocates a fair rate to all jobs utilizing that resource, then ``freezes'' these jobs at their allocated rates and repeats the process on the remaining network resources for other jobs. 
+This metric serves as the primary indicator of overall system efficiency. 
+A higher total throughput demonstrates an algorithm's ability to holistically optimize aggregation trees and routing paths, 
+effectively utilizing both link bandwidth and switch processing capacity across the network.
+\item \textbf{Average Job Completion Time (JCT)}: As a crucial user-facing metric, 
+average JCT measures the wall-clock time from a job's submission to its completion. 
+It directly quantifies the real-world impact of a routing strategy on application-level performance, 
+where higher throughput should directly translate to faster job completion.
+\end{itemize}
+
+\textbf{Computational Scalability:}
+We measure algorithm runtime, which quantifies the time an algorithm takes to compute the routing solution. 
+This metric is essential for evaluating its practical viability for deployment in large-scale, 
+dynamic data center environments where timely decision-making is critical.
+
+\paragraph{\textbf{JCT Simulation and Validation}}
+Given the prohibitive cost and complexity of conducting extensive experiments on large-scale physical hardware, 
+we utilize a event-driven flow simulator to estimate JCT.
+To ensure the simulator accurately models real-world system behavior, 
+we conducted a validation study by comparing our simulation results with experimental data from established literature~\cite{lao2021atp}. 
+Following the validation methodology used in prior work~\cite{zhao2024training}, 
+we reproduced representative job workloads under identical network configurations 
+and compared the normalized JCT between our simulator and the reported testbed results, 
+as plotted in Figure~\ref{fig:sim_validation}.
+The results demonstrate a strong linear relationship between the testbed-measured JCT and the simulator-estimated JCT. 
+The data points are tightly clustered around the diagonal, 
+and a linear regression yields a Pearson correlation coefficient of 99\%. 
+This strong correlation validates the simulator's accuracy 
+and reliability for evaluating routing algorithms in large-scale scenarios.
+
+We implement the simulator using Python 3 to evaluate routing algorithms for hierarchical in-network aggregation jobs, including \textit{INARouting} and all baseline methods. 
+The simulator employs the commercial off-the-shelf Gurobi solver~\cite{gurobi_website} to solve each algorithm's model. 
+All experiments are conducted on a server equipped with two Intel Xeon Silver 4316 CPUs (40 cores, 80 threads total) and 125GB RAM. 
+To mitigate the impact of algorithmic randomness, 
+we execute each experimental configuration multiple times 
+and report the best-case performance results for each algorithm.
+
+\subsection{Performance Comparison}
+\label{subsec:performance}
+In this section, we conduct a detailed performance comparison of \textit{INARouting} 
+against the state-of-the-art baselines across our key metrics. 
+We analyze the results for total aggregation throughput, average JCT, and algorithm runtime, 
+demonstrating \textit{INARouting}'s consistent advantages 
+and dissecting the underlying reasons for its superior performance 
+by linking the empirical results to our core design principles.
+
+\begin{figure*}[!t]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/small_scale_network/fat_tree_pod4_servers64_jct_normalized.pdf}
+        \caption{Small-Scale Fat-Tree (64 Servers)}
+        \label{fig:jct_small_ft}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/medium_scale_network/fat_tree_pod8_servers128_jct_normalized.pdf}
+        \caption{Medium-Scale Fat-Tree (128 Servers)}
+        \label{fig:jct_medium_ft}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/large_scale_network/fat_tree_pod16_servers512_jct_normalized.pdf}
+        \caption{Large-Scale Fat-Tree (512 Servers)}
+        \label{fig:jct_large_ft}
+    \end{subfigure}
+    \\
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/small_scale_network/spine8_leaf8_servers64_jct_normalized.pdf}
+        \caption{Small-Scale Spine-Leaf (64 Servers)}
+        \label{fig:jct_small_sl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/medium_scale_network/spine8_leaf8_servers128_jct_normalized.pdf}
+        \caption{Medium-Scale Spine-Leaf (128 Servers)}
+        \label{fig:jct_medium_sl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/large_scale_network/spine32_leaf32_servers512_jct_normalized.pdf}
+        \caption{Large-Scale Spine-Leaf (512 Servers)}
+        \label{fig:jct_large_sl}
+    \end{subfigure}
+    \caption{Average Job Completion Time (JCT) comparison. Lower is better. INARouting significantly reduces JCT due to its higher network throughput.}
+    \label{fig:jct_comparison}
+\end{figure*}
+
+\paragraph{\textbf{Total Aggregation Throughput}}
+Total aggregation throughput serves as the core metric 
+for evaluating the efficiency of different algorithms in utilizing network resources. 
+Figure~\ref{fig:throughput_comparison} shows the total throughput of each routing algorithm, 
+normalized to the performance of \textit{INARouting-Opt}. 
+By solving the complete Mixed-Integer Linear Program (MILP), 
+\textit{INARouting-Opt} provides a theoretical performance ``ceiling'' (a value of 1.0 in the figures), 
+thereby setting a gold standard for measuring the effectiveness of all other routing algorithms.
+
+The experimental results demonstrate significant performance differences between existing routing algorithms 
+and \textit{INARouting-Relax} across various network scales.
+In large, complex networks, where routing and congestion avoidance become particularly challenging,
+\textit{INARouting-Relax} maintains its performance advantage over baseline approaches.
+Single-job-oriented routing algorithms like GRID and HINA,
+which lack a global network view, struggle to avoid congestion bottlenecks in these demanding environments.
+In contrast, \textit{INARouting-Relax}'s holistic optimization approach, based on MILP and LP-relaxation, 
+can more effectively plan paths to circumvent network-wide bottlenecks.
+For example, in the medium-scale Fat-Tree (Figure~\ref{fig:throughput_medium_ft}), 
+\textit{INARouting-Relax} consistently achieves between \textbf{86\%} and \textbf{100\%} of the optimal throughput,
+whereas HINA and GRID only reach between \textbf{14.9\%}-\textbf{25\%} and \textbf{9.7\%}-\textbf{25\%} of the optimal performance, respectively.
+
+The comparison between \textit{INARouting-Relax} and ARO, 
+a baseline that is also multi-job aware, presents a more complex dynamic. 
+In small-scale and medium-scale networks, \textit{INARouting-Relax} consistently outperforms ARO.
+For large-scale networks, the performance comparison becomes more nuanced - 
+\textit{INARouting-Relax} achieves better results when there are fewer concurrent jobs,
+while ARO performs slightly better as the number of concurrent jobs increases.
+This is because large-scale networks with many concurrent jobs are more prone to congestion.
+In such scenarios, ARO's exact solution approach helps avoid link-level congestion,
+though it overlooks potential bottlenecks at switches.
+Meanwhile, \textit{INARouting-Relax} employs a two-stage approach:
+it first obtains a ``fractional'' solution via LP-relaxation and then uses a Dijkstra-based heuristic to convert it into an integer routing scheme.
+While this conversion process is efficient, the approximate nature of the solution makes it challenging to completely avoid congestion,
+and often leads to sub-optimal routing decisions rather than the true optimal solution, 
+particularly when network resources are heavily constrained.
+However, \textit{INARouting-Relax} outperforms ARO in the majority of cases, 
+a success primarily attributed to its more comprehensive problem modeling. 
+ARO's model exclusively considers link bandwidth constraints, 
+overlooking the critical impact of switch processing capacity on in-network aggregation. 
+In some scenarios, this can lead to the switch becoming an unforeseen bottleneck. 
+By incorporating switch capacity into its constraints, \textit{INARouting-Relax} builds a more accurate network model, 
+thereby effectively avoiding such bottlenecks. 
+Furthermore, ARO's pursuit of an exact solution comes at the cost of high computational overhead, 
+rendering it intractable for large-scale networks.
+We will elaborate on this point in Section~\ref{subsec:scalability}.
+
+\begin{figure*}[!t]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/runtime/fat_tree_pod16_servers512_runtime.pdf}
+        \caption{Large-Scale Fat-Tree}
+        \label{fig:runtime_large_ft}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/runtime/spine32_leaf32_servers512_runtime.pdf}
+        \caption{Large-Scale Spine-Leaf}
+        \label{fig:runtime_large_sl}
+    \end{subfigure}
+    \caption{Algorithm runtime comparison on large-scale topologies. The y-axis is on a logarithmic scale. INARouting-Relax demonstrates excellent scalability, finding solutions much faster than other high-performance algorithms like ARO and HINA, and orders of magnitude faster than the optimal solver.}
+    \label{fig:runtime_comparison}
+\end{figure*}
+
+\paragraph{\textbf{Average Job Completion Time (JCT)}}
+High throughput directly translates to faster application performance, 
+which we measure using the average Job Completion Time (JCT). In Figure~\ref{fig:jct_comparison}, 
+all results are normalized to the JCT of \textit{INARouting-Opt}, 
+which represents the optimal performance (a baseline of 1.0). 
+A lower value is better.
+
+As the benchmark, \textit{INARouting-Opt} achieves the optimal JCT across all scenarios by definition. 
+Its performance provides a clear baseline to quantify the sub-optimality of other algorithms.
+For instance, in Figure~\ref{fig:jct_large_ft} with 56 concurrent jobs, 
+\textit{INARouting-Opt} achieves a normalized JCT of \textbf{1.0}, 
+which represents a \textbf{56\%} reduction in JCT compared to ARO.
+
+The performance of \textit{INARouting-Relax} in large-scale networks is equally impressive. 
+In stark contrast to GRID and HINA, whose JCTs deteriorate sharply with more jobs, 
+\textit{INARouting-Relax} exhibits a much smaller increase in relative JCT. 
+This is attributable to its inheritance of the core principle of allocating resources from a holistic, multi-job perspective. 
+In the Figure~\ref{fig:jct_large_sl}, 
+the average JCT of \textit{INARouting-Relax} is around \textbf{1.4x} to \textbf{2.0x} the optimal time. 
+In comparison, HINA's JCT is \textbf{6.6x} to \textbf{26x} and GRID's shows similar poor performance, 
+highlighting the substantial practical value of our approach in complex, real-world environments.
+
+In a more nuanced comparison with ARO, the JCT results largely reflect the trade-offs previously identified in the throughput analysis. 
+This is expected, as higher throughput directly translates to faster job completion.
+ARO's detailed modeling of link bandwidth allows it to achieve near-optimal JCT in specific scenarios where link contention is the dominant bottleneck. 
+However, this narrow focus comes at a cost.
+\textit{INARouting-Relax} consistently demonstrates more robust performance across a broader range of conditions, 
+particularly in Fat-Tree networks. 
+By incorporating switch processing capacity into its optimization model, 
+our approach avoids the hidden performance bottlenecks that can arise at the switch level, 
+which ARO overlooks. 
+This leads to more predictable and often lower overall JCT.
+Therefore, while ARO excels under specific link-congested conditions, 
+the superior JCT performance of \textit{INARouting-Relax} in more varied scenarios underscores the importance of a holistic system model for achieving consistently high application-level performance.
+
+\subsection{Scalability}
+\label{subsec:scalability}
+A crucial aspect for any routing algorithm intended for real-world data centers is its computational scalability. 
+The algorithm must be able to generate high-quality routing plans in a timely manner, 
+especially in dynamic environments where jobs arrive and depart frequently. 
+We measure the wall-clock time each algorithm takes to compute a solution for a given set of jobs. 
+The evaluation is focused on our large-scale network scenarios, 
+as they represent the most computationally demanding environments 
+and are thus the most revealing tests of scalability.
+
+Figure~\ref{fig:runtime_comparison} illustrates the runtime of each algorithm as the number of concurrent jobs increases. 
+The results highlight the fundamental trade-off between solution optimality and computational complexity.
+
+\textit{INARouting-Opt}, by design, seeks the provably optimal solution, but this comes at a steep price. 
+Its runtime grows exponentially with the number of jobs, 
+reaching \textbf{587 seconds (nearly 10 minutes)} in the 56-job Fat-Tree scenario. 
+This confirms its role as a valuable theoretical benchmark for performance but underscores its impracticality for live production systems.
+
+In stark contrast, \textit{INARouting-Relax} demonstrates remarkable efficiency. 
+It consistently finds solutions much faster than other algorithms that model multi-stage aggregation. 
+For instance, in the 56-job Fat-Tree test (Figure~\ref{fig:runtime_large_ft}), 
+\textit{INARouting-Relax} takes \textbf{88.47 seconds}, 
+which is over \textbf{5x} faster than ARO (\textbf{464.57 seconds}) and a staggering \textbf{38x} faster than HINA, which required \textbf{3360 seconds (56 minutes)} to complete. 
+HINA's heuristic struggles significantly with the complex dependencies in the large Fat-Tree topology, leading to excessive computation time.
+While GRID is consistently fast (e.g., \textbf{7.5 seconds} for 56 jobs on Fat-Tree), 
+its speed is a direct result of its oversimplified model, 
+which, as shown in Section~\ref{subsec:performance}, leads to poor throughput and high JCT. 
+\textit{INARouting-Relax} strikes an effective balance: 
+its runtime is only moderately higher than GRID's but it delivers vastly superior performance by leveraging a more accurate, holistic network model.
+
+This scalability analysis validates the core design of \textit{INARouting-Relax}. 
+By combining a powerful MILP formulation with an efficient LP-relaxation and rounding heuristic, 
+it achieves the ``best of both worlds'': 
+the high-quality, globally-aware solutions of a sophisticated optimization model 
+and the low computational overhead required for practical deployment in large-scale, 
+dynamic data center environments.
+
+\iffalse
+
+\begin{figure*}[!t]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/small_scale_network/fat_tree_pod4_servers64_throughput_std.pdf}
+        \caption{Small-Scale Fat-Tree (64 Servers)}
+        \label{fig:throughput_std_small_ft}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/medium_scale_network/fat_tree_pod8_servers128_throughput_std.pdf}
+        \caption{Medium-Scale Fat-Tree (128 Servers)}
+        \label{fig:throughput_std_medium_ft}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/large_scale_network/fat_tree_pod16_servers512_throughput_std.pdf}
+        \caption{Large-Scale Fat-Tree (512 Servers)}
+        \label{fig:throughput_std_large_ft}
+    \end{subfigure}
+    \\
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/small_scale_network/spine8_leaf8_servers64_throughput_std.pdf}
+        \caption{Small-Scale Spine-Leaf (64 Servers)}
+        \label{fig:throughput_std_small_sl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/medium_scale_network/spine8_leaf8_servers128_throughput_std.pdf}
+        \caption{Medium-Scale Spine-Leaf (128 Servers)}
+        \label{fig:throughput_std_medium_sl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/large_scale_network/spine32_leaf32_servers512_throughput_std.pdf}
+        \caption{Large-Scale Spine-Leaf (512 Servers)}
+        \label{fig:throughput_std_large_sl}
+    \end{subfigure}
+    \caption{Throughput Standard Deviation comparison. Lower is better. INARouting's fair-sharing model leads to significantly better fairness across all scenarios.}
+    \label{fig:throughput_std_comparison}
+\end{figure*}
+
+\begin{figure*}[!t]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/small_scale_network/fat_tree_pod4_servers64_jct_std.pdf}
+        \caption{Small-Scale Fat-Tree (64 Servers)}
+        \label{fig:jct_std_small_ft}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/medium_scale_network/fat_tree_pod8_servers128_jct_std.pdf}
+        \caption{Medium-Scale Fat-Tree (128 Servers)}
+        \label{fig:jct_std_medium_ft}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/large_scale_network/fat_tree_pod16_servers512_jct_std.pdf}
+        \caption{Large-Scale Fat-Tree (512 Servers)}
+        \label{fig:jct_std_large_ft}
+    \end{subfigure}
+    \\
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/small_scale_network/spine8_leaf8_servers64_jct_std.pdf}
+        \caption{Small-Scale Spine-Leaf (64 Servers)}
+        \label{fig:jct_std_small_sl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/medium_scale_network/spine8_leaf8_servers128_jct_std.pdf}
+        \caption{Medium-Scale Spine-Leaf (128 Servers)}
+        \label{fig:jct_std_medium_sl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{6_evaluation/data_result/large_scale_network/spine32_leaf32_servers512_jct_std.pdf}
+        \caption{Large-Scale Spine-Leaf (512 Servers)}
+        \label{fig:jct_std_large_sl}
+    \end{subfigure}
+    \caption{JCT Standard Deviation comparison. Lower is better. INARouting's fair-sharing model leads to significantly better fairness across all scenarios.}
+    \label{fig:jct_std_comparison}
+\end{figure*}
+
+\textbf{Fairness and Performance Consistency:}
+In a multi-tenant environment, maximizing total throughput is insufficient if some jobs are starved. 
+This category assesses how equitably an algorithm allocates resources among competing jobs.
+\begin{itemize}
+\item \textbf{Standard Deviation of Throughputs}: This metric measures the variation in throughput allocated to different jobs. 
+A lower standard deviation indicates that jobs receive a more comparable level of service, 
+directly reflecting the equitable allocation goal of our max-min fairness model.
+\item \textbf{Standard Deviation of JCTs}: This metric quantifies the predictability and consistency of job runtimes. 
+A low standard deviation demonstrates that the algorithm successfully avoids creating long-tail latency and ensures that no job is unfairly penalized, 
+leading to a more consistent user experience.
+\end{itemize}
+
+\paragraph{\textbf{Fairness and Performance Consistency}}
+Beyond raw performance, a practical routing algorithm must ensure fairness among competing jobs. 
+We evaluate this using the normalized standard deviation of both throughput and JCT, 
+presented in Figure~\ref{fig:throughput_std_comparison} and Figure~\ref{fig:jct_std_comparison}. 
+A lower standard deviation signifies more equitable resource allocation and more predictable, consistent performance.
+
+The results reveal a nuanced picture of fairness. 
+As shown in Figure~\ref{fig:throughput_std_comparison}, 
+\textit{INARouting} algorithms' throughput standard deviation is not always the lowest. 
+This is an expected outcome of our global optimization strategy, 
+which, in its effort to maximize total aggregation throughput, 
+may strategically allocate more bandwidth to jobs that can utilize it most effectively. 
+This can lead to a temporary disparity in instantaneous throughput. 
+For example, in the Figure~\ref{fig:throughput_std_small_sl} with 16 jobs, 
+ARO achieves a lower throughput standard deviation (\textbf{0.00}) compared to \textit{INARouting} algorithms. 
+However, this snapshot of throughput distribution does not tell the whole story.
+
+A more holistic and user-centric measure of fairness is the standard deviation of Job Completion Time (JCT), 
+shown in Figure~\ref{fig:jct_std_comparison}. 
+Here, the benefits of our approach become clear. 
+\textit{INARouting} algorithms consistently achieve significantly lower JCT standard deviation, 
+especially in medium and large-scale networks. 
+This is because jobs that are allocated higher throughput finish faster, 
+releasing their network resources. 
+These newly available resources can then be utilized by the remaining jobs, 
+allowing them to accelerate and complete sooner. 
+This ``catch-up'' dynamic effectively reduces the overall variance in job completion times, 
+leading to a more consistent and predictable user experience.
+This effect is particularly pronounced in large-scale scenarios.
+
+A compelling example can be found in the Figure~\ref{fig:throughput_std_large_ft} and Figure~\ref{fig:jct_std_large_ft}, both based on the same routing results. 
+While Figure~\ref{fig:throughput_std_large_ft} shows that \textit{INARouting-Relax} has a relatively high throughput standard deviation compared to GRID and HINA, 
+indicating seemingly uneven instantaneous resource allocation, 
+Figure~\ref{fig:jct_std_large_ft} reveals a dramatically different story: 
+\textit{INARouting-Relax} achieves a JCT standard deviation of nearly \textbf{0}, 
+significantly outperforming HINA and GRID. 
+This stark contrast perfectly validates our earlier analysis that instantaneous throughput distribution is not a reliable indicator of true fairness. 
+The superior JCT consistency demonstrates that our global optimization strategy, 
+despite creating temporary throughput disparities, 
+ultimately delivers more equitable and predictable performance from the user's perspective. 
+
+In summary, 
+while the instantaneous throughput distribution of \textit{INARouting} algorithms may appear less uniform, 
+this is a deliberate trade-off for maximizing global efficiency. 
+The remarkably low variance in JCT demonstrates that this strategy ultimately yields superior fairness and performance consistency from a user's perspective, 
+ensuring that all jobs benefit from efficient resource utilization and complete in a timely, predictable manner.
+\fi

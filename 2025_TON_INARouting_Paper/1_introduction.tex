@@ -1,0 +1,68 @@
+\section{Introduction}
+\label{sec:introduction}
+With the advancement of deep learning, the scale of datasets and models is expanding rapidly~\cite{zhou2023comprehensive, zhao2023survey, wang2023parameterefficienttuninglargescalemultimodal}. 
+Distributed training (DT) is widely used to efficiently train large-scale models by utilizing multiple machines~\cite{verbraeken2020survey, rasley2020deepspeed, mayer2020scalable, shoeybi2019megatron, jiang2024megascale}.
+The parameter server (PS) is a prevalent architecture for DT in large-scale clusters~\cite{li2013parameter, li2014scaling}. 
+PS architecture consists of two main components: worker nodes and parameter servers. 
+Worker nodes handle data processing and gradient computation, which are then communicated to the PS over the network. 
+Once the PS receives gradients from all workers, it carries out a global aggregation and distributes the updated parameters back to the workers. 
+However, increasing the number of workers and the model's size produces communication demands. 
+This can result in significant communication overhead, potentially causing the link to the PS to become a bottleneck. 
+As reported in a study, when the model size reaches 2319M, 
+communication time can reach up to 79\% of the total training time~\cite{sapio2019scaling}.
+
+To address this communication bottleneck, researchers have turned to programmable network infrastructure.
+With the recent progress of programmable network devices like Intel/Barefoot Tofino~\cite{intel_tofino}, Broadcom Trident~\cite{broadcom_trident4}, and Cisco Silicon One~\cite{cisco_silicon_one}, applications have started to offload their functions onto network devices~\cite{zheng2023network}.
+Researchers propose a new communication and computation primitive --- \emph{In-Network Aggregation (INA)} --- which offloads the gradient AllReduce process (gradient aggregation) in distributed training onto the network switches~\cite{sapio2019scaling, lao2021atp}.
+INA has been proposed as a promising solution to accelerate DT. 
+With INA, programmable switches can participate in the gradient aggregation and pass on the intermediate results until they reach the PS~\cite{lao2021atp}. 
+INA solutions reduce the DT job's communication overhead and relieve some processing pressure on the PS, thereby increasing the workers' gradient sending rate and decreasing network traffic volume, accelerating distributed training~\cite{sapio2019scaling, lao2021atp, gebara2021network}.
+
+While early INA solutions primarily studied data-plane mechanisms (e.g., SwitchML~\cite{sapio2019scaling} and ATP~\cite{lao2021atp}), 
+recent research has shifted focus to the critical challenge of routing~\cite{fang2023grid, nie2023aggtree, luo2024releasing, liu2024inart, qiu2024paring, zhu2025revisiting}.
+Since aggregation operations can be performed at multiple switches throughout the network topology, 
+intelligent routing algorithms are essential to construct optimal routing paths that maximize communication efficiency.
+Suboptimal routing decisions can create network congestion and undermine INA's effectiveness. 
+Although several INA-aware routing algorithms have emerged, including GRID~\cite{fang2023grid}, HINA~\cite{zhu2025revisiting}, and ARO~\cite{luo2024releasing}, 
+they face certain challenges that limit their effectiveness in complex, multi-tenant data center environments.
+Specifically, these challenges include:
+\begin{itemize}
+    \item \textbf{Lack of Global Coordination:} Most existing algorithms plan routes for each job independently. 
+    This individual job perspective makes it challenging to anticipate and avoid resource contention. 
+    When multiple jobs are routed separately, they may converge on the same critical links or switches, 
+    leading to situations where locally-optimal decisions result in suboptimal overall performance.
+    \item \textbf{Simplified Resource Models:} Prior works often adopt simplified network models. 
+    For instance, GRID ignores the actual connectivity of network topology, 
+    while ARO, although considering aggregator-aware routing, 
+    does not explicitly model the processing capacity constraints of switches, 
+    which is an important resource for INA.
+\end{itemize}
+These observations suggest the need for a holistic routing algorithm 
+that can jointly optimize for multiple jobs based on a comprehensive model of all network resources.
+
+To address these challenges, we propose \textit{INARouting}, a novel framework for multi-job INA routing. 
+Our approach is built on a comprehensive Mixed-Integer Linear Program (MILP) formulation that optimizes the routing paths for all concurrent jobs. 
+The core of our model is a global fair-sharing principle, which ensures that when multiple jobs compete for a resource (either a link's bandwidth or a switch's processing capacity), 
+that resource's capacity is equitably allocated. 
+By maximizing the sum of these fairly-allocated throughputs, 
+our model finds a globally optimal routing solution that maximizes total throughput and avoids bottlenecks. 
+Recognizing that solving the full MILP can be time-consuming for large-scale problems, 
+we also developed \textit{INARouting-Relax}, a highly efficient two-stage heuristic. 
+This algorithm first solves a relaxed version of the problem to gain a global view of the optimal routing structure, 
+then uses a novel, score-based rounding heuristic to rapidly construct a high-quality, integer routing result.
+Our experiments demonstrate that \textit{INARouting} significantly outperforms state-of-the-art baselines in terms of total throughput, job completion time, and algorithm  runtime.
+
+The main contributions of this paper are as follows:
+\begin{itemize}
+    \item We propose a novel MILP formulation that, 
+    for the first time, models the multi-job, hierarchical aggregation routing problem 
+    under a unified fair-sharing principle for both link bandwidth and switch processing capacity.
+    \item We design an efficient and scalable heuristic algorithm, \textit{INARouting-Relax}, 
+    which finds near-optimal solutions in a fraction of the time required by an exact MILP solver, 
+    making it practical for large-scale deployments.
+    \item We conduct extensive experiments on both Fat-Tree and Spine-Leaf topologies, 
+    demonstrating that \textit{INARouting} significantly outperforms state-of-the-art baselines 
+    in terms of average job completion time, and algorithm runtime.
+    Specifically, our approach reduces average job completion time by 56\% and achieves 5× faster solving time 
+    compared to existing methods.
+\end{itemize}

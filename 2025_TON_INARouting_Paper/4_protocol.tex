@@ -1,0 +1,159 @@
+\begingroup\color{red}
+\section{Protocol Design}
+\label{sec:protocol}
+In this section, we present ATP-Plus, 
+a hierarchical aggregation protocol implemented based on ATP~\cite{lao2021atp}.
+ATP-Plus extends ATP to support multi-level in-network aggregation,
+where data can be aggregated at multiple intermediate switches along the path to the parameter server.
+
+\subsection{Data Structures}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.8\linewidth]{4_protocol/packet_format.pdf}
+    \caption{ATP-Plus packet format.}
+    \label{fig:packet_format}
+\end{figure}
+\parab{Packet Format.} Figure~\ref{fig:packet_format} shows the packet format used in ATP-Plus.
+The INA Header contains metadata about the gradient fragment.
+Similar to ATP, we use the \verb|JobIDAndSequenceNumber| field to identify gradient packets 
+and aggregate packets with the same \verb|JobIDAndSequenceNumber|.
+The \verb|type| field is used to distinguish between gradient data packets and ack packets.
+The \verb|resend| flag is enabled when a gradient packet is being retransmitted. 
+The \verb|ECN| flag is set by a switch once its output queue length exceeds a certain threshold, allowing for the detection of network congestion.
+
+ATP-Plus employs one-hot encoding to track which workers have been aggregated.
+However, unlike ATP's two-level bitmap structure (\verb|bitmap0| and \verb|bitmap1|),
+ATP-Plus uses a single flat-bitmap to represent worker positions in the aggregation tree.
+The \verb|fanInDegree| field indicates the total number of workers in the job,
+which is used to determine when aggregation is complete at each aggregation node.
+
+The design choice of using a flat-bitmap instead of ATP's hierarchical bitmap structure 
+is motivated by the need for flexibility in hierarchical aggregation.
+In ATP's two-level design, \verb|bitmap0|(32 Bits) tracks workers within a ToR switch (up to 32 workers),
+and \verb|bitmap1|(32 Bits) tracks ToR switches at the aggregate switch (up to 32 ToR switches),
+supporting up to $32 \times 32 = 1024$ workers with two aggregation levels.
+While this could theoretically be extended to multi-level bitmaps (e.g., \verb|bitmap0|, \verb|bitmap1|, \verb|bitmap2|, ...)
+to support deeper aggregation hierarchies, such an approach would require fixing the number of bitmap levels in the packet header,
+preventing dynamic adaptation to different jobs' varying tree depth requirements.
+In practice, the aggregation trees have different depths for different jobs
+depending on their worker placement and network topology,
+but a fixed multi-level bitmap design would impose a uniform hierarchy on all packets,
+limiting the protocol's ability to flexibly support diverse aggregation structures.
+
+In contrast, our flat-bitmap design decouples the bitmap representation from the aggregation hierarchy structure.
+By using a single bitmap to represent all workers regardless of the aggregation depth,
+ATP-Plus supports aggregation trees with arbitrary depth for different jobs.
+The trade-off is reduced scalability: while ATP can theoretically support up to 1024 workers per job,
+ATP-Plus supports up to 64 workers per job with a 64-bit bitmap.
+However, this is sufficient for typical distributed training scenarios, as 99.99\% of jobs in production clusters have fewer than 64 workers~\cite{jeon2019analysis}.
+
+\parab{Switch Memory.}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{4_protocol/switch_memory.pdf}
+  \caption{ATP-Plus switch memory layout.}
+  \label{fig:switch_memory}
+\end{figure}
+Figure~\ref{fig:switch_memory} illustrates the switch memory organization in ATP-Plus protocol.
+The switch memory is structured to support dynamic per-job aggregation configuration.
+When an aggregation tree is determined for each job by the routing algorithm,
+the switches on the tree are notified to allocate and initialize the corresponding aggregation state.
+Once the routing is determined, it remains unchanged for the entire duration of the job.
+The dashed box in the figure represents the set of jobs that the current switch is responsible for aggregating.
+Jobs on the same switch dynamically compete for aggregator resources.
+
+An aggregator is uniquely identified by the \verb|jobID| and \verb|seqNum| tuple,
+where \verb|jobID| identifies the training job and \verb|seqNum| identifies the specific gradient fragment within that job.
+The \verb|aggregatorValue| field stores the partially aggregated gradient data from different workers.
+Its size matches that of a single gradient fragment.
+The \verb|bitmap| field tracks which workers' gradients have been incorporated into the current aggregated value using one-hot encoding.
+When a packet arrives, the switch performs a bitwise OR operation between the packet's bitmap and the aggregator's bitmap to merge the worker sets.
+The \verb|count| field records the number of distinct workers whose data has been aggregated,
+which is derived from the number of set bits in the bitmap.
+
+\subsection{Switch Logic}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{4_protocol/switch_logic.pdf}
+  \caption{Pseudocode of the switch logic in the ideal case.}
+  \label{fig:switch_logic}
+\end{figure}
+\parab{Aggregator Allocation.}
+When a gradient fragment packet arrives at a switch,
+the switch locates the target aggregator using the packet's \verb|aggregatorIndex| field.
+End-hosts compute this index as Hash(\verb|(<JobID, SequenceNumber>)|) \% \verb|numAggregators|,
+ensuring that all workers in the same job consistently map identical fragments to the same aggregator.
+
+\parab{Gradient Aggregation.}
+The aggregation process proceeds as follows:
+If the aggregator is empty (unallocated), the packet can use this aggregator and proceed to aggregation(\ding{192} in Figure~\ref{fig:switch_logic}).
+Otherwise, if the aggregator is already occupied by a different fragment,
+the switch forwards the packet to the next hop.
+ATP-Plus allows the packet to attempt aggregation at the next-level switch,
+unlike ATP which directly forwards packets to PS.(\ding{193} in Figure~\ref{fig:switch_logic})
+ATP-Plus then checks whether this packet has already been aggregated 
+by testing the packet's \verb|bitmap| against the aggregator's \verb|bitmap| using a bitwise AND operation(\ding{194} in Figure~\ref{fig:switch_logic}).
+If the packet has not been aggregated (no bitmap overlap),
+the switch copies the packet's \verb|value| to the aggregator's \verb|value|,
+copies the packet's \verb|bitmap| to the aggregator's \verb|bitmap|,
+and sets the \verb|count| to 1.(\ding{195} in Figure~\ref{fig:switch_logic})
+For subsequent packets, the switch performs element-wise addition on the \verb|value|,
+a bitwise OR operation on the \verb|bitmap|, and increments the \verb|count|.
+If the packet has already been aggregated (bitmap overlap detected),
+the switch drops the packet as it is a duplicate(\ding{196} in Figure~\ref{fig:switch_logic}).
+After successfully aggregating the current packet,
+the switch checks whether the aggregation task at this switch is complete
+by testing \verb|aggregator.count == aggregator.fanInDegree|.
+If complete, the switch constructs a new packet with the aggregated result 
+and forwards it to the next hop(\ding{197} in Figure~\ref{fig:switch_logic}).
+Otherwise, the switch drops the current packet to save bandwidth,
+as the gradient data has already been extracted and merged into the aggregator(\ding{198} in Figure~\ref{fig:switch_logic}).
+
+\subsection{End-Host Logic}
+\parab{Worker-Side Operations.}
+Workers push gradient fragment packetstoward the PS.
+Each fragment is assigned with JobID and SequenceNumber.
+Workers maintain a sliding window to control the flow of outgoing gradient packets.
+After transmitting an initial window of fragments, the worker waits for parameter packets from the PS.
+Upon receiving a parameter packet with the expected sequence number, the worker advances the window and sends new packets.
+
+\parab{Parameter Server Operations.}
+The PS maintains aggregation state for each job, organized as an array of \verb|<bitmap, value>| pairs indexed by sequence number.
+When a gradient packet arrives, the PS performs a bitmap comparison to detect duplicates.
+If the incoming packet's bitmap does not overlap with the stored bitmap, the PS merges the packet's value into the stored aggregation buffer 
+and updates the bitmap accordingly.
+Once all workers' contributions for a fragment have been collected, the PS computes the final parameter update and multicasts it back to all workers.
+
+\subsection{Reliability and Congestion Control}
+ATP-Plus follows the same packet loss handling and congestion control methods as ATP~\cite{lao2021atp}.
+
+\parab{Reliability.}
+ATP-Plus employs two mechanisms to detect and recover from packet loss.
+First, workers use a timeout-based approach: 
+if a worker does not receive the corresponding parameter update within a specified timeout period,
+it proactively retransmits the gradient fragment with the \verb|resend| flag set.
+
+Second, workers monitor the sequence numbers of incoming parameter packets.
+If a worker receives three consecutive parameter packets with sequence numbers higher than expected,
+it infers that the gradient fragment with the expected sequence number has been lost.
+In both cases, the worker retransmits the missing fragment with the \verb|resend| flag enabled,
+signaling to switches that partial aggregation state may exist in the network.
+During retransmission, the worker updates its parameters from the received packets 
+but defers advancing the expected sequence number until the missing fragment is successfully acknowledged.
+
+\parab{Congestion Control.}
+In multi-tenant data center networks, training jobs compete for various resources including network bandwidth and switch memory.
+Contention for aggregators can reduce aggregation efficiency, leading to network congestion.
+To address this, ATP-Plus employs an end-to-end congestion control mechanism based on the Additive Increase Multiplicative Decrease (AIMD) principle.
+
+Each worker maintains a congestion window that controls the number of in-flight gradient fragments.
+The window is initialized to a value appropriate for the bandwidth-delay product of the data center network.
+The window increases additively by one unit for each received parameter packet,
+allowing the worker to gradually ramp up its sending rate under stable network conditions.
+
+When a switch's output queue length exceeds a predefined threshold, the switch marks the ECN bit in outgoing gradient packets.
+The PS copies the ECN mark from aggregated gradient packets to the outgoing parameter packets.
+Upon receiving a parameter packet with the ECN mark, or upon detecting three consecutive out-of-order parameter packets,
+ATP-Plus triggers the multiplicative decrease: the worker halves its congestion window.
+This AIMD mechanism enables ATP-Plus to dynamically adapt to network conditions while ensuring fair resource allocation among concurrent jobs.
+\endgroup

@@ -1,0 +1,220 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{zhou2023comprehensive,zhao2023survey,wang2023parameterefficienttuninglargescalemultimodal}
+\citation{verbraeken2020survey,rasley2020deepspeed,mayer2020scalable,shoeybi2019megatron,jiang2024megascale}
+\citation{li2013parameter,li2014scaling}
+\citation{sapio2019scaling}
+\citation{intel_tofino}
+\citation{broadcom_trident4}
+\citation{cisco_silicon_one}
+\citation{zheng2023network}
+\citation{sapio2019scaling,lao2021atp}
+\citation{lao2021atp}
+\citation{sapio2019scaling,lao2021atp,gebara2021network}
+\citation{sapio2019scaling}
+\citation{lao2021atp}
+\citation{fang2023grid,nie2023aggtree,luo2024releasing,liu2024inart,qiu2024paring,zhu2025revisiting}
+\citation{fang2023grid}
+\citation{zhu2025revisiting}
+\citation{luo2024releasing}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:introduction}{{I}{1}{Introduction}{section.1}{}}
+\citation{sapio2019scaling,lao2021atp}
+\citation{nvidia_sharp}
+\citation{lao2021atp}
+\citation{sharp_paper,lao2021atp}
+\citation{fang2023grid}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Background and Motivation}{2}{section.2}\protected@file@percent }
+\newlabel{sec:background}{{II}{2}{Background and Motivation}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}From In-Network Aggregation to Hierarchical Aggregation}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-A}0a}In-Network Aggregation}{2}{paragraph.2.1.0.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The programmable switch's aggregation process. The switch memory is divided into aggregators. Packets with the same sequence ID from different workers are mapped to the same aggregator to be summed up.\relax }}{2}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:aggregation}{{1}{2}{The programmable switch's aggregation process. The switch memory is divided into aggregators. Packets with the same sequence ID from different workers are mapped to the same aggregator to be summed up.\relax }{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-A}0b}The Need for Hierarchical Aggregation and Routing}{2}{paragraph.2.1.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Challenges in Existing Routing Algorithms}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-B}0a}GRID}{2}{paragraph.2.2.0.1}\protected@file@percent }
+\citation{zhu2025revisiting}
+\citation{luo2024releasing}
+\newlabel{fig:motivation-grid}{{2a}{3}{Uncoordinated Routing by GRID\relax }{figure.caption.2}{}}
+\newlabel{sub@fig:motivation-grid}{{a}{3}{Uncoordinated Routing by GRID\relax }{figure.caption.2}{}}
+\newlabel{fig:motivation-inarouting}{{2b}{3}{Coordinated Routing by INARouting\relax }{figure.caption.2}{}}
+\newlabel{sub@fig:motivation-inarouting}{{b}{3}{Coordinated Routing by INARouting\relax }{figure.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces A motivating example in a network with two concurrent jobs. (a) GRID's uncoordinated routing approach results in both jobs converging on switch $S_3$, creating a bottleneck that limits total throughput. (b) INARouting's globally coordinated optimization strategically distributes the jobs across different aggregation paths, eliminating resource contention and maximizing total throughput. \relax }}{3}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:motivation}{{2}{3}{A motivating example in a network with two concurrent jobs. (a) GRID's uncoordinated routing approach results in both jobs converging on switch $S_3$, creating a bottleneck that limits total throughput. (b) INARouting's globally coordinated optimization strategically distributes the jobs across different aggregation paths, eliminating resource contention and maximizing total throughput. \relax }{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-B}0b}HINA}{3}{paragraph.2.2.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-B}0c}ARO}{3}{paragraph.2.2.0.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Motivation}{3}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:motivation}{{\mbox  {II-C}}{3}{Motivation}{subsection.2.3}{}}
+\citation{lao2021atp}
+\citation{jeon2019analysis}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-C}0a}The Routing of GRID}{4}{paragraph.2.3.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {II-C}0b}The Routing of INARouting}{4}{paragraph.2.3.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}The workflow of INARouting}{4}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Protocol Design}{4}{section.3}\protected@file@percent }
+\newlabel{sec:protocol}{{III}{4}{Protocol Design}{section.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces ATP-Plus packet format.\relax }}{4}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:packet_format}{{3}{4}{ATP-Plus packet format.\relax }{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Data Structures}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces ATP-Plus switch memory layout.\relax }}{5}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:switch_memory}{{4}{5}{ATP-Plus switch memory layout.\relax }{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Switch Logic}{5}{subsection.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Pseudocode of the switch logic in the ideal case.\relax }}{5}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:switch_logic}{{5}{5}{Pseudocode of the switch logic in the ideal case.\relax }{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}End-Host Logic}{5}{subsection.3.3}\protected@file@percent }
+\citation{lao2021atp}
+\citation{zhao2024training}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Reliability and Congestion Control}{6}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Network Model and Problem Formulation}{6}{section.4}\protected@file@percent }
+\newlabel{sec:problem_formulation}{{IV}{6}{Network Model and Problem Formulation}{section.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Notation for Problem Formulation\relax }}{6}{table.caption.6}\protected@file@percent }
+\newlabel{tab:notation}{{I}{6}{Notation for Problem Formulation\relax }{table.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Network Model}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Problem Formulation}{6}{subsection.4.2}\protected@file@percent }
+\citation{gurobi_website}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-B}1}Objective Function}{7}{subsubsection.4.2.1}\protected@file@percent }
+\newlabel{eq:objective}{{1}{7}{Objective Function}{equation.4.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-B}2}Constraints}{7}{subsubsection.4.2.2}\protected@file@percent }
+\newlabel{eq:flow_egress}{{2}{7}{Constraints}{equation.4.2}{}}
+\newlabel{eq:flow_ingress}{{3}{7}{Constraints}{equation.4.3}{}}
+\newlabel{eq:switch_activation}{{4}{7}{Constraints}{equation.4.4}{}}
+\newlabel{eq:acyclic_tree}{{5}{7}{Constraints}{equation.4.5}{}}
+\newlabel{eq:agg_node_lower}{{6}{7}{Constraints}{equation.4.6}{}}
+\newlabel{eq:agg_node_upper}{{7}{7}{Constraints}{equation.4.7}{}}
+\newlabel{eq:lin1_link}{{8}{7}{Constraints}{equation.4.8}{}}
+\newlabel{eq:lin2_link}{{9}{7}{Constraints}{equation.4.9}{}}
+\newlabel{eq:lin3_link}{{10}{7}{Constraints}{equation.4.10}{}}
+\newlabel{eq:lin4_link}{{11}{7}{Constraints}{equation.4.11}{}}
+\newlabel{eq:lin1_switch}{{12}{7}{Constraints}{equation.4.12}{}}
+\newlabel{eq:lin2_switch}{{13}{7}{Constraints}{equation.4.13}{}}
+\newlabel{eq:lin3_switch}{{14}{7}{Constraints}{equation.4.14}{}}
+\newlabel{eq:lin4_switch}{{15}{7}{Constraints}{equation.4.15}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-B}3}Complete Formulation Summary}{7}{subsubsection.4.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}INARouting Algorithm Design}{7}{section.5}\protected@file@percent }
+\newlabel{sec:algorithm}{{V}{7}{INARouting Algorithm Design}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}INARouting-Optimal: Exact MILP Solution}{7}{subsection.5.1}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces The INARouting-Relaxation Heuristic Algorithm\relax }}{8}{algorithm.1}\protected@file@percent }
+\newlabel{alg:scoresearch}{{1}{8}{The INARouting-Relaxation Heuristic Algorithm\relax }{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}INARouting-Relaxation: Efficient Heuristic Solution}{8}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-B}1}Stage 1: LP Relaxation}{8}{subsubsection.5.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-B}2}Stage 2: Heuristic Rounding with Score Search}{8}{subsubsection.5.2.2}\protected@file@percent }
+\citation{interior_point_methods}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces DijkstraScoreSearch\relax }}{9}{algorithm.2}\protected@file@percent }
+\newlabel{alg:dijkstra}{{2}{9}{DijkstraScoreSearch\relax }{algorithm.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Time Complexity Analysis}{9}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:time_complexity}{{\mbox  {V-C}}{9}{Time Complexity Analysis}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-C}1}INARouting-Optimal}{9}{subsubsection.5.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-C}2}INARouting-Relaxation}{9}{subsubsection.5.3.2}\protected@file@percent }
+\citation{inarouting_github}
+\citation{jeon2019analysis}
+\citation{fang2023grid}
+\citation{zhu2025revisiting}
+\citation{luo2024releasing}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Evaluation}{10}{section.6}\protected@file@percent }
+\newlabel{sec:evaluation}{{VI}{10}{Evaluation}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Experimental Setup}{10}{subsection.6.1}\protected@file@percent }
+\newlabel{subsec:setup}{{\mbox  {VI-A}}{10}{Experimental Setup}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-A}0a}\textbf  {Topologies}}{10}{paragraph.6.1.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-A}0b}\textbf  {Workloads}}{10}{paragraph.6.1.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-A}0c}\textbf  {Baselines}}{10}{paragraph.6.1.0.3}\protected@file@percent }
+\citation{lao2021atp}
+\citation{zhao2024training}
+\citation{gurobi_website}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Validation of our event-driven JCT simulator against a physical testbed. The high correlation (99\%) confirms the accuracy of our simulation results.\relax }}{11}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:sim_validation}{{6}{11}{Validation of our event-driven JCT simulator against a physical testbed. The high correlation (99\%) confirms the accuracy of our simulation results.\relax }{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-A}0d}\textbf  {Metrics}}{11}{paragraph.6.1.0.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-A}0e}\textbf  {JCT Simulation and Validation}}{11}{paragraph.6.1.0.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Performance Comparison}{11}{subsection.6.2}\protected@file@percent }
+\newlabel{subsec:performance}{{\mbox  {VI-B}}{11}{Performance Comparison}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-B}0a}\textbf  {Total Aggregation Throughput}}{11}{paragraph.6.2.0.1}\protected@file@percent }
+\newlabel{fig:throughput_small_ft}{{7a}{12}{Small-Scale Fat-Tree (64 Servers)\relax }{figure.caption.8}{}}
+\newlabel{sub@fig:throughput_small_ft}{{a}{12}{Small-Scale Fat-Tree (64 Servers)\relax }{figure.caption.8}{}}
+\newlabel{fig:throughput_medium_ft}{{7b}{12}{Medium-Scale Fat-Tree (128 Servers)\relax }{figure.caption.8}{}}
+\newlabel{sub@fig:throughput_medium_ft}{{b}{12}{Medium-Scale Fat-Tree (128 Servers)\relax }{figure.caption.8}{}}
+\newlabel{fig:throughput_large_ft}{{7c}{12}{Large-Scale Fat-Tree (512 Servers)\relax }{figure.caption.8}{}}
+\newlabel{sub@fig:throughput_large_ft}{{c}{12}{Large-Scale Fat-Tree (512 Servers)\relax }{figure.caption.8}{}}
+\newlabel{fig:throughput_small_sl}{{7d}{12}{Small-Scale Spine-Leaf (64 Servers)\relax }{figure.caption.8}{}}
+\newlabel{sub@fig:throughput_small_sl}{{d}{12}{Small-Scale Spine-Leaf (64 Servers)\relax }{figure.caption.8}{}}
+\newlabel{fig:throughput_medium_sl}{{7e}{12}{Medium-Scale Spine-Leaf (128 Servers)\relax }{figure.caption.8}{}}
+\newlabel{sub@fig:throughput_medium_sl}{{e}{12}{Medium-Scale Spine-Leaf (128 Servers)\relax }{figure.caption.8}{}}
+\newlabel{fig:throughput_large_sl}{{7f}{12}{Large-Scale Spine-Leaf (512 Servers)\relax }{figure.caption.8}{}}
+\newlabel{sub@fig:throughput_large_sl}{{f}{12}{Large-Scale Spine-Leaf (512 Servers)\relax }{figure.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Total aggregation throughput comparison across different topologies and scales. INARouting consistently achieves higher throughput, and the advantage grows with network size. INARouting-Relax remains close to the optimal performance.\relax }}{12}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:throughput_comparison}{{7}{12}{Total aggregation throughput comparison across different topologies and scales. INARouting consistently achieves higher throughput, and the advantage grows with network size. INARouting-Relax remains close to the optimal performance.\relax }{figure.caption.8}{}}
+\newlabel{fig:jct_small_ft}{{8a}{12}{Small-Scale Fat-Tree (64 Servers)\relax }{figure.caption.9}{}}
+\newlabel{sub@fig:jct_small_ft}{{a}{12}{Small-Scale Fat-Tree (64 Servers)\relax }{figure.caption.9}{}}
+\newlabel{fig:jct_medium_ft}{{8b}{12}{Medium-Scale Fat-Tree (128 Servers)\relax }{figure.caption.9}{}}
+\newlabel{sub@fig:jct_medium_ft}{{b}{12}{Medium-Scale Fat-Tree (128 Servers)\relax }{figure.caption.9}{}}
+\newlabel{fig:jct_large_ft}{{8c}{12}{Large-Scale Fat-Tree (512 Servers)\relax }{figure.caption.9}{}}
+\newlabel{sub@fig:jct_large_ft}{{c}{12}{Large-Scale Fat-Tree (512 Servers)\relax }{figure.caption.9}{}}
+\newlabel{fig:jct_small_sl}{{8d}{12}{Small-Scale Spine-Leaf (64 Servers)\relax }{figure.caption.9}{}}
+\newlabel{sub@fig:jct_small_sl}{{d}{12}{Small-Scale Spine-Leaf (64 Servers)\relax }{figure.caption.9}{}}
+\newlabel{fig:jct_medium_sl}{{8e}{12}{Medium-Scale Spine-Leaf (128 Servers)\relax }{figure.caption.9}{}}
+\newlabel{sub@fig:jct_medium_sl}{{e}{12}{Medium-Scale Spine-Leaf (128 Servers)\relax }{figure.caption.9}{}}
+\newlabel{fig:jct_large_sl}{{8f}{12}{Large-Scale Spine-Leaf (512 Servers)\relax }{figure.caption.9}{}}
+\newlabel{sub@fig:jct_large_sl}{{f}{12}{Large-Scale Spine-Leaf (512 Servers)\relax }{figure.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Average Job Completion Time (JCT) comparison. Lower is better. INARouting significantly reduces JCT due to its higher network throughput.\relax }}{12}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:jct_comparison}{{8}{12}{Average Job Completion Time (JCT) comparison. Lower is better. INARouting significantly reduces JCT due to its higher network throughput.\relax }{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-B}0b}\textbf  {Average Job Completion Time (JCT)}}{13}{paragraph.6.2.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}Scalability}{13}{subsection.6.3}\protected@file@percent }
+\newlabel{subsec:scalability}{{\mbox  {VI-C}}{13}{Scalability}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{13}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{VII}{13}{Conclusion}{section.7}{}}
+\citation{zhao2023survey}
+\bibdata{references}
+\bibcite{zhou2023comprehensive}{1}
+\bibcite{zhao2023survey}{2}
+\bibcite{wang2023parameterefficienttuninglargescalemultimodal}{3}
+\bibcite{verbraeken2020survey}{4}
+\bibcite{rasley2020deepspeed}{5}
+\newlabel{fig:runtime_large_ft}{{9a}{14}{Large-Scale Fat-Tree\relax }{figure.caption.10}{}}
+\newlabel{sub@fig:runtime_large_ft}{{a}{14}{Large-Scale Fat-Tree\relax }{figure.caption.10}{}}
+\newlabel{fig:runtime_large_sl}{{9b}{14}{Large-Scale Spine-Leaf\relax }{figure.caption.10}{}}
+\newlabel{sub@fig:runtime_large_sl}{{b}{14}{Large-Scale Spine-Leaf\relax }{figure.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Algorithm runtime comparison on large-scale topologies. The y-axis is on a logarithmic scale. INARouting-Relax demonstrates excellent scalability, finding solutions much faster than other high-performance algorithms like ARO and HINA, and orders of magnitude faster than the optimal solver.\relax }}{14}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:runtime_comparison}{{9}{14}{Algorithm runtime comparison on large-scale topologies. The y-axis is on a logarithmic scale. INARouting-Relax demonstrates excellent scalability, finding solutions much faster than other high-performance algorithms like ARO and HINA, and orders of magnitude faster than the optimal solver.\relax }{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}discussion}{14}{section.8}\protected@file@percent }
+\newlabel{sec:discussion}{{VIII}{14}{discussion}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{References}{14}{section*.11}\protected@file@percent }
+\bibcite{mayer2020scalable}{6}
+\bibcite{shoeybi2019megatron}{7}
+\bibcite{jiang2024megascale}{8}
+\bibcite{li2013parameter}{9}
+\bibcite{li2014scaling}{10}
+\bibcite{sapio2019scaling}{11}
+\bibcite{intel_tofino}{12}
+\bibcite{broadcom_trident4}{13}
+\bibcite{cisco_silicon_one}{14}
+\bibcite{zheng2023network}{15}
+\bibcite{lao2021atp}{16}
+\bibcite{gebara2021network}{17}
+\bibcite{fang2023grid}{18}
+\bibcite{nie2023aggtree}{19}
+\bibcite{luo2024releasing}{20}
+\bibcite{liu2024inart}{21}
+\bibcite{qiu2024paring}{22}
+\bibcite{zhu2025revisiting}{23}
+\bibcite{nvidia_sharp}{24}
+\bibcite{sharp_paper}{25}
+\bibcite{jeon2019analysis}{26}
+\bibcite{zhao2024training}{27}
+\bibcite{gurobi_website}{28}
+\bibcite{interior_point_methods}{29}
+\bibcite{inarouting_github}{30}
+\bibstyle{unsrt}

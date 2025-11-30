@@ -1,0 +1,113 @@
+\section{Background and Motivation}
+\label{sec:background}
+
+This section first introduces the evolution from basic In-Network Aggregation (INA) to Hierarchical Aggregation (HA), 
+establishing the necessity for an INA-aware routing algorithm. 
+We then survey state-of-the-art routing methods, 
+analyzing their designs and revealing their limitations that motivate our work.
+
+\subsection{From In-Network Aggregation to Hierarchical Aggregation}
+
+\paragraph{In-Network Aggregation}
+In data-parallel distributed training, 
+AllReduce is a critical communication step for synchronizing gradients among workers. 
+INA solutions accelerate this process by offloading the reduction (summation) operation to programmable network switches. 
+As shown in Figure~\ref{fig:aggregation}, 
+workers stream gradient packets into the network. 
+Packets with the same identifier are mapped to the same ``aggregator'' on a switch, 
+which sums them up and forwards a single, aggregated result packet downstream. 
+This drastically reduces traffic volume, alleviates bottlenecks at the Parameter Server (PS), 
+and shortens training time~\cite{sapio2019scaling,lao2021atp}.
+The data flows from workers to the PS form an \emph{aggregation tree}~\cite{nvidia_sharp}. 
+A key property of INA is that all workers within a tree are forced to stream at a synchronized rate. 
+If one worker slows down, it delays the aggregation, which in turn stalls the other workers' sliding windows, enforcing synchronization. 
+This rate is determined by the switch's \emph{Peak Aggregation Throughput (PAT)}, 
+a value derived from its available aggregator memory and the network's Round-Trip Time (RTT)~\cite{lao2021atp}. 
+Crucially, since packets from different workers for the same data chunk share an aggregator, 
+adding more workers to a switch does not decrease each worker's sending rate, 
+a key modeling detail that some prior work overlooks.
+
+\paragraph{The Need for Hierarchical Aggregation and Routing}
+Early INA solutions often assume a simple, 
+one-layer aggregation at the Top-of-Rack (ToR) switches. 
+However, modern data center topologies like Fat-Tree and Spine-Leaf are deep and hierarchical. 
+To fully leverage the hardware resources in such networks, 
+performing aggregation across multiple levels---from edge/leaf switches up to core/spine switches---is a natural and necessary evolution. 
+This is known as Hierarchical Aggregation (HA)~\cite{sharp_paper, lao2021atp}.
+
+HA transforms the problem into a complex routing challenge: 
+for each job, we must construct an optimal aggregation tree that spans across the network. 
+A naive routing protocol like ECMP is unsuitable as it disperses traffic, 
+while INA requires consolidating traffic for aggregation. 
+This creates a clear need for a specialized, INA-aware routing algorithm that can intelligently decide where and how to build these aggregation trees.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{2_background/aggregation.pdf}
+  \caption{The programmable switch's aggregation process. 
+  The switch memory is divided into aggregators. 
+  Packets with the same sequence ID from different workers are mapped to the same aggregator to be summed up.}
+  \label{fig:aggregation}
+\end{figure}
+
+\begin{figure*}[!t]
+  \centering
+      \begin{subfigure}[b]{0.48\textwidth}
+          \includegraphics[width=\linewidth]{3_motivation/Motivation_GRID.pdf}
+          \caption{Uncoordinated Routing by GRID}
+          \label{fig:motivation-grid}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.48\textwidth}
+          \includegraphics[width=\linewidth]{3_motivation/Motivation_INARouting.pdf}
+          \caption{Coordinated Routing by INARouting}
+          \label{fig:motivation-inarouting}
+      \end{subfigure}
+      \caption{A motivating example in a network with two concurrent jobs. 
+      (a) GRID's uncoordinated routing approach results in both jobs converging on switch $S_3$, creating a bottleneck that limits total throughput. 
+      (b) INARouting's globally coordinated optimization strategically distributes the jobs across different aggregation paths, eliminating resource contention and maximizing total throughput.
+      }
+      \label{fig:motivation}
+\end{figure*}
+
+\subsection{Challenges in Existing Routing Algorithms}
+While significant progress has been made in INA-aware routing,
+existing algorithms face several key challenges when handling multi-job HA scenarios.
+Here we analyze three representative approaches and discuss their limitations.
+
+\paragraph{GRID}
+As pioneering work in INA-aware routing,
+GRID models the problem of selecting a single aggregation node for each worker as an MILP~\cite{fang2023grid}.
+However, there are two main challenges in its design:
+\textbf{1) Network Resource Modeling:} GRID lacks a clear quantitative definition and characterization of switch processing capacity. 
+This ambiguity in modeling switch capabilities may lead to suboptimal routing decisions that fail to accurately reflect real network performance, 
+potentially resulting in inefficient resource utilization.
+\textbf{2) Single-layer Aggregation:} GRID focuses on single-layer aggregation and does not fully leverage the hierarchical nature of modern data center topologies.
+This can result in longer routing paths when closer switches are available for aggregation,
+potentially increasing latency and network resource usage.
+
+
+\paragraph{HINA}
+HINA extends GRID's work by introducing support for hierarchical aggregation~\cite{zhu2025revisiting}.
+It formulates an MILP and employs a heuristic algorithm to find multi-level aggregation paths.
+The main challenge lies in its job-by-job routing approach.
+In multi-tenant environments with concurrent jobs,
+this independent planning strategy may not fully anticipate resource contention,
+potentially leading to network hotspots where multiple jobs compete for the same resources.
+
+\paragraph{ARO}
+ARO presents an advanced approach using a Mixed-Integer Quadratic Program (MIQP) to model the routing problem~\cite{luo2024releasing}.
+Its model effectively captures the up/down routing constraints of Clos topologies.
+However, two main challenges remain:
+\textbf{1) Resource Coverage:} While ARO thoroughly models link bandwidth constraints,
+it does not explicitly account for switch processing capacity in its optimization framework.
+As both resources are crucial for INA performance,
+this partial optimization may not achieve the best overall system efficiency.
+\textbf{2) Computational Efficiency:} The MIQP formulation, while comprehensive,
+introduces significant computational complexity.
+This can limit the algorithm's practical application in large-scale networks
+where routing decisions need to be made dynamically.
+
+These observations highlight important opportunities for improvement in INA routing:
+the need for accurate resource modeling, effective multi-job coordination,
+comprehensive constraint consideration, and computational efficiency.
+These challenges motivate our work to develop a holistic and practical routing solution.

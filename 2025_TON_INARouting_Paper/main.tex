@@ -1,0 +1,127 @@
+\documentclass[journal]{IEEEtran}
+%\usepackage{amsmath,amsfonts}
+%\usepackage{algorithmic}
+%\usepackage{algorithm}
+%\usepackage{array}
+%\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+%\usepackage{textcomp}
+%\usepackage{stfloats}
+%\usepackage{url}
+%\usepackage{verbatim}
+%\usepackage{graphicx}
+%\usepackage{cite}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+% updated with editorial comments 8/9/2021
+
+%----------新加的---------
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithm}
+%\usepackage{algorithmic}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+%\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{fancyhdr}
+\usepackage{xspace}
+\usepackage{enumitem}
+% \usepackage{hyperref} % This will be moved down
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\usepackage{booktabs} % 用于改进表格线条
+\usepackage{multirow} % 用于合并单元格
+\usepackage{pifont}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{patterns, positioning, arrows}
+
+\usepackage{hyperref}
+
+\newcommand{\sysname}{INARouting\xspace}
+\newcommand{\parab}[1]{\noindent\textbf{#1}\xspace}
+
+\newcommand{\wwu}[1]{{\color{red} WWU: #1\xspace}}
+\newcommand{\njl}[1]{{\color{red} njl: #1\xspace}}
+
+\newcommand{\red}[1]{{\color{red} #1\xspace}}
+%-----------------------
+
+
+
+\begin{document}
+
+\title{INARouting: Efficient Multi-Job Routing Optimization for Hierarchical In-Network Aggregation}
+
+\author{
+    Jianglong Nie, Yidan Yuan, Yuchen Xu, Yitao Yuan, Kehan Yao, Lu Lu, Xiaodong Duan and Wenfei Wu
+    \thanks{Jianglong Nie, Yidan Yuan, Yuchen Xu, Yitao Yuan, and Wenfei Wu are with the School of Computer Science at Peking University, Beijing, China.
+    Kehan Yao, Lu Lu, and Xiaodong Duan are with the Department of Basic Network Technology, China Mobile Research Institute, Beijing, China.
+    Lu Lu and Wenfei Wu are the corresponding authors.}
+}
+
+% The paper headers
+%\markboth{Journal of \LaTeX\ Class Files,~Vol.~14, No.~8, August~2021}%
+%{Shell \MakeLowercase{\textit{et al.}}: A Sample Article Using IEEEtran.cls for IEEE Journals}
+
+%\IEEEpubid{0000--0000/00\$00.00~\copyright~2021 IEEE}
+% Remember, if you use this you must call \IEEEpubidadjcol in the second
+% column for its text to clear the IEEEpubid mark.
+
+\maketitle
+
+\begin{abstract}
+In-network aggregation (INA) has emerged as a key technology to alleviate communication bottlenecks in large-scale distributed training, 
+but its performance is often hindered by suboptimal routing. 
+Existing INA-aware routing algorithms suffer from certain limitations: 
+they either lack a global, multi-job coordination mechanism, 
+or operate on incomplete network models that ignore key hardware constraints such as switch processing capacity. 
+These deficiencies lead to network congestion and inefficient resource utilization, 
+ultimately undermining the full potential of INA.
+To address these challenges, 
+we present \textit{INARouting}, a novel framework that holistically solves the multi-job hierarchical aggregation routing problem. 
+We propose a comprehensive Mixed-Integer Linear Program (MILP) that, for the first time, 
+co-optimizes routing for all concurrent jobs under a unified fair-sharing principle for both link bandwidth and switch processing capacity.
+To address different deployment scenarios, we develop two variants: 
+\textit{INARouting-Opt} that provides optimal solutions for moderate-scale networks, 
+and \textit{INARouting-Relax}, a fast and effective heuristic using LP-relaxation and a greedy score-based rounding algorithm for large-scale deployments.
+Through extensive experiments on various scales of Fat-Tree and Spine-Leaf topologies, 
+we demonstrate that \textit{INARouting} significantly outperforms state-of-the-art methods.
+\textit{INARouting-Opt} achieves provably optimal solutions, 
+reducing average job completion time by up to 56\% compared to existing methods.
+Meanwhile, \textit{INARouting-Relax} outperforms existing algorithms 
+while being 5× faster in solving time, 
+enabling efficient routing in large-scale, dynamic environments.
+\end{abstract}  
+
+\begin{IEEEkeywords}
+In-network aggregation, routing method, distributed training, programmable switch.
+\end{IEEEkeywords}
+
+\input{1_introduction}
+\input{2_background}
+\input{3_motivation}
+\input{4_protocol}
+\input{5_model}
+\input{6_algorithm}
+\input{7_evaluation}
+\input{8_conclusion}
+\input{9_discussion}
+
+
+\bibliography{references}
+\bibliographystyle{unsrt}
+
+
+
+
+\end{document}
+
+

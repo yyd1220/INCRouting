@@ -1,0 +1,119 @@
+ \section{Reviewer \#2} 
+
+\subsection{Comments for ...}
+
+~\\
+\textbf{[C2.1] The experimental setup is based on static concurrent job sets for one-time optimization. It is recommended to discuss the deployment strategy and adaptability of this framework in dynamic job environments.}
+
+~\\
+\ppp{Author Response}
+
+~\\
+\textbf{[R2.1] Thanks for your comment.} 
+~\\
+
+{\noindent} \rule[0pt]{6cm}{0.15em} \small{\textit{Explanations end.}}{\noindent} \rule[0pt]{6cm}{0.15em}
+
+% if revised:
+~\\
+\ppp{Revision in Section ...}
+\begin{mdframed}
+...
+\reviewerA{...}
+\reviewerD{...}
+...
+
+%\noindent\textbf{Citation:}
+
+%[1] ...
+\end{mdframed}
+~\\
+
+\subsection{Comments for ...}
+
+~\\
+\textbf{[C2.2] The current work assumes that job placement is predetermined, but routing and placement strategies are deeply coupled in actual systems. It is suggested that the authors explore the possibility of joint optimization in the discussion section, analyzing the potential gains from placement strategies that are more routing-friendly to expand the systematic perspective of this work.}
+
+
+~\\
+\ppp{Author Response}
+
+
+~\\
+\textbf{[R2.2] Thanks for your comment.} We have added a discussion section to explore the possibility of joint optimization in the discussion section, analyzing the potential gains from placement strategies that are more routing-friendly to expand the systematic perspective of this work.
+~\\
+
+{\noindent} \rule[0pt]{6cm}{0.15em} \small{\textit{Explanations end.}}{\noindent} \rule[0pt]{6cm}{0.15em}
+
+% if revised:
+~\\
+
+\ppp{Revision in Section VII}
+\begin{mdframed}
+
+\reviewerA{
+    \parab{Job Placement.} The network contains hosts and switches, and a DT job is placed at some workers and the PS on hosts. 
+    The controller uses the job placement algorithm to find the host with the most available GPUs to place a job worker and a host with the least traffic to place the PS.
+    %We view the workers on the same server as one, because their gradients can be aggregated locally, and only one piece of gradient is sent out of the server.
+    ~\\
+    The job placement algorithm is not the focus of this paper. 
+    There are many job placement algorithms, such as optimus, tetris, AFS.
+    Recently, an job placement algorithm specifically for INA called NetPack has also been proposed.
+    These job placement algorithms are all compatible with our algorithm. 
+    ~\\
+    Besides, studying the current practice, we assume that a job is statically placed without runtime dynamic migration. 
+    The reason is that migrating a DT job involves runtime model checkpoint, model transmission, model reload, and the job reboot,
+    which is very costly.
+    ~\\
+    After finding suitable workers and PS for a DT job, the controller needs to decide the routes between the workers and the PS, which is the goal of Section IV and as well as this paper.
+}
+%\noindent\textbf{Citation:}
+
+%[1] ...
+\end{mdframed}
+
+~\\
+
+\subsection{Comments for ...}
+
+~\\
+\textbf{[C2.3] The method in this paper is designed for parameter server (PS) architecture. It is recommended that the authors clarify its applicable scope in the discussion and explore the challenges of extending this approach to other communication patterns (such as Ring-AllReduce) to more clearly define the boundaries of their contribution.}
+
+~\\
+\ppp{Author Response}
+
+~\\
+\textbf{[R2.3] Thanks for your comment.} We have added a discussion section to explore the applicability of our work to other communication patterns, such as Ring-AllReduce.
+~\\
+
+{\noindent} \rule[0pt]{6cm}{0.15em} \small{\textit{Explanations end.}}{\noindent} \rule[0pt]{6cm}{0.15em}
+
+% if revised:
+~\\
+
+\ppp{Revision in Section VII}
+\begin{mdframed}
+...
+\reviewerA{
+\parab{Application Scope.} Our work focuses on the Parameter Server (PS) architecture, a prevalent model for large-scale distributed training that aligns naturally with in-network aggregation (INA). The hierarchical, many-to-one communication in the PS model maps directly to aggregation trees in the network fabric, which is what our \sysname framework is designed to optimize.
+~\\
+The reviewer raises an excellent point regarding other communication patterns like Ring-AllReduce. This pattern uses a decentralized, peer-to-peer model where workers form a logical ring. This is fundamentally different from the hierarchical aggregation trees optimized by \sysname. Consequently, our current MILP formulation and heuristics are not directly applicable as they are tailored for tree-based routing.
+~\\
+Extending our approach to support Ring-AllReduce would require a complete reconceptualization of the optimization problem. The goal would shift from finding optimal aggregation trees to embedding and optimizing communication on a logical ring within the physical topology. This would necessitate a new mathematical model and different algorithms.
+~\\
+We therefore deliberately scope our contribution to the PS architecture to provide a focused and in-depth solution for the multi-job hierarchical aggregation routing problem. We consider this a critical challenge in its own right. Exploring network-aware optimizations for other communication patterns like Ring-AllReduce is a valuable direction for future research.
+}
+...
+
+%\noindent\textbf{Citation:}
+
+%[1] ...
+\end{mdframed}
+
+~\\
+
+\
+
+~\\
+
+{\noindent} \rule[0pt]{6.8cm}{0.15em} \small{\textit{The End.}}{\noindent} \rule[0pt]{6.5cm}{0.15em}

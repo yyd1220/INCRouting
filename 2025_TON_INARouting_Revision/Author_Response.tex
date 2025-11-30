@@ -1,0 +1,116 @@
+\documentclass[11pt,one-column]{article}
+
+%\usepackage{indentfirst}
+\usepackage{float}
+\usepackage{balance}
+\usepackage{pdfpages}
+\usepackage{soul}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{latexsym}
+\usepackage{wrapfig}
+\usepackage{psfrag}
+\usepackage{comment}
+\usepackage{color}
+\usepackage[tight,footnotesize]{subfigure}
+\usepackage{amsthm,amsmath,amssymb} \usepackage{mathrsfs} 
+\usepackage{amssymb} % use of leqslant
+\usepackage{amsthm} % use of \begin{proof}
+\usepackage{multirow, rotating, amsmath, wasysym, url}
+\usepackage[tight]{subfigure}
+%\usepackage[retainorgcmds]{IEEEtrantools}
+\usepackage[ruled,linesnumbered,vlined]{algorithm2e}
+\usepackage{hyperref}
+\usepackage{diagbox}
+
+\newtheorem*{theorem}{Theorem}
+
+\definecolor{greener}{RGB}{0,166,0}
+
+\graphicspath{{../DrawingFigures/},{../Experimentalfigures/}}
+
+
+\oddsidemargin=.2in
+\evensidemargin=.2in
+\textwidth=5.9in
+\topmargin=-.5in
+\textheight=9in
+
+\def\thesection{\Roman{section}}
+\def\thesubsection{\mbox{\arabic{subsection}}}
+
+\newcommand{\msu}{MSU}
+\newcommand{\ie}{{\sl i.e.}}
+\newcommand{\eg}{{\sl e.g.}}
+\newcommand{\etc}{{\sl etc.}}
+\newcommand{\etal}{{\sl et al.\ }}
+\newcommand{\Comment}[1]{}
+\newcommand{\ppp}{\noindent\textbf}
+\newcommand{\refer}{\noindent\footnotesize}
+
+\newcommand{\seperator}{\vspace{0.25in}}
+
+\newcommand{\proc}{Proceedings of the }
+\newcommand{\conf}{Conference }
+\newcommand{\inte}{International }
+\newcommand{\sysname}{INARouting\xspace}
+
+\newcommand{\wrapbox}[1]{\framebox{\begin{tabular}{c}#1\end{tabular}}}
+
+    \definecolor{reviewer1}{HTML}{FF0000}
+    %\definecolor{reviewer2}{HTML}{0000FF}
+    %\definecolor{reviewer3}{HTML}{808000}
+    \definecolor{reviewer4}{HTML}{FF00FF}
+	\newcommand{\reviewerA}{\textcolor{reviewer1}}
+	%\newcommand{\reviewerB}{\textcolor{reviewer2}}
+	%\newcommand{\reviewerC}{\textcolor{reviewer3}}
+	\newcommand{\reviewerD}{\textcolor{reviewer4}}
+	\newtheorem{Thm}{Theorem}[section]
+    \newtheorem*{TThm}{Theorem}
+    \newtheorem{Lem}{Lemma}[section]
+    \newtheorem{Cor}{Corollary}[section]
+    \newtheorem{Def}{Definition}[section]
+    \newtheorem*{Pro}{Proof}
+    \newtheorem*{Rmk}{Remark}
+    \newtheorem*{Not}{Note}
+    \newtheorem{Ans}{}[section]
+	\soulregister\cite7
+	\soulregister\ref7
+	\soulregister\ie7
+	\soulregister\label7
+	\soulregister\sketchname7
+	\soulregister\textit7
+
+    \newcommand{\parab}[1]{\noindent\textbf{#1}}
+\usepackage{mdframed}
+
+\begin{document}
+
+\title{Author Response}
+
+\maketitle
+
+We are extremely grateful for the valuable comments and suggestions from the editor and reviewers. 
+We have carefully addressed each comment, and in the revised paper, we have added or modified ... according to the reviewers' comments.  In the author response, we first show our responses to major issues raised by the associate editor. Then we respond to reviewers one by one.
+
+Compared with the first version, the new contributions of the current version are ...
+
+Note: 
+for ease of reading, the revisions of the paper are \boxed{\textbf{boxed}}, and we use different colors to highlight the revisions for different reviewers (\reviewerA{RED} for reviewer \#1, ...). We use \reviewerD{PINK} to highlight the revisions raised by more than one reviewer.
+
+
+\newpage
+\tableofcontents
+\newpage
+\input{./Editor}
+\clearpage
+\input{./Reviewer1}
+\input{./Reviewer2}
+\input{./Reviewer3}
+\clearpage
+
+\end{document}
+
+##########################################################################################################

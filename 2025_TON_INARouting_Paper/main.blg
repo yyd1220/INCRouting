@@ -1,0 +1,49 @@
+This is BibTeX, Version 0.99d (TeX Live 2019/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: unsrt.bst
+Database file #1: references.bib
+Warning--there's a number but no volume in qiu2024paring
+Warning--empty booktitle in sharp_paper
+You've used 30 entries,
+            1791 wiz_defined-function locations,
+            601 strings with 10460 characters,
+and the built_in function-call counts, 8252 in all, are:
+= -- 653
+> -- 540
+< -- 12
++ -- 192
+- -- 162
+* -- 551
+:= -- 1304
+add.period$ -- 95
+call.type$ -- 30
+change.case$ -- 30
+chr.to.int$ -- 0
+cite$ -- 32
+duplicate$ -- 358
+empty$ -- 722
+format.name$ -- 162
+if$ -- 1850
+int.to.chr$ -- 0
+int.to.str$ -- 30
+missing$ -- 23
+newline$ -- 155
+num.names$ -- 30
+pop$ -- 132
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 222
+stack$ -- 0
+substring$ -- 393
+swap$ -- 134
+text.length$ -- 12
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 2
+while$ -- 66
+width$ -- 32
+write$ -- 327
+(There were 2 warnings)

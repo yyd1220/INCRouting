@@ -1,0 +1,141 @@
+ \section{Reviewer \#1} 
+
+\subsection{Comments for ...}
+
+~\\
+\textbf{[C1.1] It is recommended to supplement the theoretical analysis of the time complexity of the heuristic algorithm to better evaluate the computational efficiency of the algorithm.}
+
+~\\
+\ppp{Author Response}
+
+~\\
+\textbf{[R1.1]} Thank you for the helpful suggestion. We appreciate the reviewer's emphasis on the importance of theoretical analysis for evaluating computational efficiency.
+
+We want to clarify that our paper already includes a comprehensive time complexity analysis in Section 5.3 of the algorithm design. Specifically, we provide theoretical analysis for both algorithm variants:
+
+\textbf{INARouting-Optimal:} We analyze the exponential complexity $O(2^{|J|(|L| + 2|S|)})$ inherent to the MILP formulation, where $|J|$ is the number of jobs, $|L|$ is the number of links, and $|S|$ is the number of switches.
+
+\textbf{INARouting-Relaxation:} We provide a detailed two-stage complexity analysis:
+\begin{itemize}
+\item Stage 1 (LP Relaxation): $O(|J|^6(|L| + |S|)^3 \cdot L)$ where $L$ is the bit length of input data
+\item Stage 2 (Heuristic Rounding): $O(|J| \log |J| + W \cdot |V| \log |V|)$ where $W$ is the total number of workers and $|V|$ is the number of vertices
+\end{itemize}
+~\\
+
+{\noindent} \rule[0pt]{6cm}{0.15em} \small{\textit{Explanations end.}}{\noindent} \rule[0pt]{6cm}{0.15em}
+
+~\\
+
+\ppp{Revision in Section IV}
+\begin{mdframed}
+\reviewerA{
+\parab{Time Complexity Analysis}
+~\\
+We analyze the computational complexity of both INARouting algorithms.
+~\\
+\parab{INARouting-Optimal}
+INARouting-Optimal directly solves the MILP formulation presented in Section III.
+The total number of decision variables is $|J|(1 + |L| + 2|S|) + |J|^2(|L| + |S|)$, 
+where the $|J|(1 + |L| + 2|S|)$ represents the primary decision variables 
+and the $|J|^2 \times (|L| + |S|)$ accounts for the auxiliary variables.
+In the worst case, the computational complexity is exponential in the number of integer variables: $O(2^{|J|(|L| + 2|S|)})$. 
+~\\
+\parab{INARouting-Relaxation}
+INARouting-Relaxation employs a two-stage approach that trades optimality for computational efficiency. 
+The LP relaxation maintains the same variable and constraint counts as the MILP but allows continuous values for binary decision variables. 
+The total number of variables is $n = |J|(1 + |L| + 2|S|) + |J|^2(|L| + |S|)$. 
+Using interior-point methods, the time complexity for solving the LP is $O(n^{2.5} L \log(1/\epsilon))$, where $L$ is the bit length of the input data, and $\epsilon$ is the desired accuracy. 
+For practical implementations, this reduces to approximately $O(n^{3} \cdot L)$ arithmetic operations. Since $n = O(|J|^2(|L| + |S|))$, the Stage 1 complexity is $O(|J|^6(|L| + |S|)^3 \cdot L)$ in the worst case. 
+The complexity of Algorithm 1 is $O(|J| \log |J| + |J|(|L| + |S|) + W(|V| \log |V| + |L|))$ in the worst case, 
+where $W = \sum_{j \in J} |W_j|$ denotes the total number of workers across all jobs. 
+In typical data center networks where $|L| = O(|V|)$ due to sparsity, 
+this simplifies to $O(|J| \log |J| + W \cdot |V| \log |V|)$. 
+The path-finding operations dominate the computational cost of this stage.
+The overall complexity of INARouting-Relaxation is $O(|J|^6(|L| + |S|)^3 \cdot L + |J| \log |J| + W \cdot |V| \log |V|)$.
+}
+\reviewerD{
+...
+}
+
+%\noindent\textbf{Citation:}
+
+%[1] ...
+\end{mdframed}
+
+~\\
+
+\subsection{Comments for ...}
+
+~\\
+\textbf{[C1.2] To strengthen the completeness of the heuristic algorithm design, it is suggested to include an analysis of how different score functions affect the final results.}
+
+
+~\\
+\ppp{Author Response}
+
+
+~\\
+\textbf{[R1.2] Thanks for your comment. } We appreciate this suggestion regarding the analysis of score functions, 
+as they are central to the performance of our heuristic algorithm.
+We have now expanded upon this in the revised manuscript to clarify our design choice and discuss potential alternatives in the revised Section IV-B.
+
+~\\
+
+{\noindent} \rule[0pt]{6cm}{0.15em} \small{\textit{Explanations end.}}{\noindent} \rule[0pt]{6cm}{0.15em}
+
+% if revised:
+~\\
+
+
+\ppp{Revision in Section IV-B}
+\begin{mdframed}
+    \textbf{Resource Scoring:} For each job to be routed, 
+    we construct a weighted graph where the weights, or ``scores,'' reflect the resource quality. 
+    The score for a link \((u,v)\) is a function of its physical bandwidth \(B_{uv}\) and its fractional usage \(x_{j,(u,v)}\) from the LP solution. 
+    A similar score is calculated for each switch \(s\) based on its processing capacity \(C_s\) and its fractional aggregation usage \(a_{j,s}\).
+    Specifically, we define the score for link \((u,v)\) as \(score(u,v) = B_{uv} \times x_{j,(u,v)}\), 
+    and the score for switch \(s\) as \(score(s) = C_s \times a_{j,s}\), 
+    though other scoring functions could also be employed based on specific network characteristics.
+    \reviewerA{
+    This multiplicative form is intentionally designed to balance two key factors: the physical capacity of the resource and the globally-aware guidance from the LP relaxation's solution. 
+    Alternative functions, such as those based solely on LP values or physical capacity, were considered. 
+    However, a purely LP-based score risks ignoring significant differences in capacity, while a capacity-centric score discards the valuable global trade-offs captured by the LP. 
+    Our chosen approach provides a robust, parameter-free synthesis of both local resource quality and global pathing intelligence.
+    }
+\end{mdframed}
+
+~\\
+
+\subsection{Comments for ...}
+
+\textbf{[C1.3] In some experimental results, the ARO algorithm performs better. It is recommended to further analyze the applicable conditions and advantageous scenarios of the ARO algorithm, as well as the optimal application scenarios for the proposed algorithm.}
+
+~\\
+\ppp{Author Response}
+
+~\\
+\textbf{[R1.3] Thanks for your comment. }
+~\\
+
+{\noindent} \rule[0pt]{6cm}{0.15em} \small{\textit{Explanations end.}}{\noindent} \rule[0pt]{6cm}{0.15em}
+
+% if revised:
+~\\
+
+\ppp{Revision in Section ...}
+\begin{mdframed}
+...
+\reviewerA{...}
+\reviewerD{...}
+...
+
+%\noindent\textbf{Citation:}
+
+%[1] ...
+\end{mdframed}
+
+~\\
+
+~\\
+
+{\noindent} \rule[0pt]{6.8cm}{0.15em} \small{\textit{The End.}}{\noindent} \rule[0pt]{6.5cm}{0.15em}

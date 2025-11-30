@@ -1,0 +1,153 @@
+\section{Network Model and Problem Formulation}
+\label{sec:problem_formulation}
+
+In this section, we first define the network model used to represent the data center network and distributed training jobs. 
+Subsequently, based on this model, we formulate a Mixed-Integer Linear Program (MILP) 
+with the objective of maximizing the total aggregate throughput of all jobs.
+This is achieved under the principle of \emph{max-min fairness}, 
+ensuring that network resources are allocated equitably among all competing jobs.
+
+\subsection{Network Model}
+We model the data center network as a graph $G=(V, L)$. 
+We define the set of all distributed training jobs as $J$. 
+The network itself consists of a set of nodes $V$, 
+which includes all servers and switches, 
+and a set of physical links $L$. 
+The subset of nodes that are switches is denoted by $S \subset V$. 
+For each job $j \in J$, 
+there is a dedicated set of worker nodes $W_j \subset V$ 
+and a single Parameter Server (PS) node $p_j$. 
+The physical constraints of the network are defined by two key parameters: 
+$B_{uv}$, which represents the bandwidth capacity of each physical link $(u,v) \in L$, 
+and $C_s$, which represents the aggregation processing capacity of each switch $s \in S$. 
+Finally, we use $M$ as a sufficiently large constant for the big-M method in our linearization constraints.
+
+Our goal is to optimize the routing paths for each job, 
+which form tree-like structures (aggregation tree) to 
+efficiently collect and aggregate data from multiple workers to their respective parameter server.
+To ensure performance fairness, we adopt the principle of \emph{max-min fairness}. 
+This principle assumes that all jobs are benign and converge to an equitable resource allocation in a decentralized manner, 
+akin to the outcome of a \emph{water-filling} algorithm~\cite{zhao2024training}. 
+This means the network allocates resources to first maximize the throughput of the most constrained job, 
+then the second-most constrained, and so on, preventing job starvation. 
+Our MILP formulation is designed to find routing paths that are amenable to such a fair allocation.
+
+The model's notation, including parameters and decision variables, is summarized in Table~\ref{tab:notation}.
+
+\begin{table}[t]
+\centering
+\caption{Notation for Problem Formulation}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ll}
+\hline
+\textbf{Symbol} & \textbf{Description} \\
+\hline
+\multicolumn{2}{l}{\textbf{Parameters}} \\
+$J$ & Set of all distributed training jobs. \\
+$V$ & Set of all nodes (servers and switches). \\
+$S$ & Set of all switches, $S \subset V$. \\
+$L$ & Set of all physical links $(u,v)$. \\
+$W_j$ & Set of worker nodes for job $j$, $W_j \subset V$. \\
+$p_j$ & Parameter Server (PS) node for job $j$. \\
+$B_{uv}$ & Bandwidth capacity of a physical link $(u,v) \in L$. \\
+$C_s$ & Aggregation processing capacity of a switch $s \in S$. \\
+$M$ & A sufficiently large constant (a big-M value). \\
+\hline
+\multicolumn{2}{l}{\textbf{Decision Variables}} \\
+$\lambda_j$ & Continuous: Throughput assigned to job $j$. \\
+$x_{j,(u,v)}$ & Binary: 1 if link $(u,v)$ is used by job $j$, 0 otherwise. \\
+$y_{j,s}$ & Binary: 1 if switch $s$ is on the aggregation tree of job $j$, 0 otherwise. \\
+$a_{j,s}$ & Binary: 1 if switch $s$ is an aggregation node for job $j$, 0 otherwise. \\
+$w_{j,k,(u,v)}$ & \red{Continuous: Auxiliary variable for link bandwidth capacity.} \\
+$z_{j,k,s}$ & \red{Continuous: Auxiliary variable for switch aggregation capacity.} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Problem Formulation}
+Based on the network model above, we formulate the problem as an MILP.
+
+\subsubsection{Objective Function}
+Our primary objective is to maximize the sum of throughputs across all jobs. 
+While the direct objective focuses on maximizing total throughput, 
+the fairness among jobs is ensured through constraints designed based on the max-min fairness principle, 
+as detailed below.
+\begin{equation}
+\text{maximize} \quad \sum_{j \in J} \lambda_j
+\label{eq:objective}
+\end{equation}
+
+\subsubsection{Constraints}
+The optimization is subject to a series of constraints that define valid routing and enforce resource limits.
+
+\noindent\textbf{1) Aggregation Tree Formation Constraints:} These constraints ensure that for each job, a valid, loop-free aggregation tree is formed, connecting all its workers to its PS.
+\begin{gather}
+x_{j,(w, s_{\text{tor}}(w))} = 1 \quad \forall j \in J, w \in W_j \label{eq:flow_egress}\\
+x_{j,(s_{\text{tor}}(p_j), p_j)} = 1 \quad \forall j \in J \label{eq:flow_ingress}\\
+\sum_{(u,s) \in L} x_{j,(u,s)} \leq M \cdot y_{j,s} \quad \forall j \in J, s \in S \label{eq:switch_activation}\\
+\sum_{(s,v) \in L} x_{j,(s,v)} = y_{j,s} \quad \forall j \in J, s \in S \label{eq:acyclic_tree}
+\end{gather}
+Constraint~(\ref{eq:flow_egress}) establishes the source nodes of the aggregation tree 
+by enforcing that traffic from each worker $w$ must egress to its directly connected ToR switch $s_{\text{tor}}(w)$. 
+Constraint~(\ref{eq:flow_ingress}) defines the aggregation destination of the tree structure 
+by ensuring that traffic for each job ultimately converges at its designated PS from the PS's directly connected ToR switch $s_{\text{tor}}(p_j)$. 
+Constraint~(\ref{eq:switch_activation}) ensures the construction of paths that can connect all source nodes to the destination node
+by activating a switch ($y_{j,s}=1$) if any flow for job $j$ enters it. 
+Finally, the crucial acyclic tree structure is enforced by Constraint~(\ref{eq:acyclic_tree}), 
+which mandates that every activated switch must have exactly one outgoing link for the job's traffic,
+thus preventing loops and ensuring a valid tree topology.
+
+\noindent\textbf{2) Aggregation Node Definition Constraints:} These constraints determine when a switch is designated as an aggregation node for a specific job, 
+which occurs when the switch is required to aggregate two or more data streams from that job.
+\begin{align}
+\sum_{(u,s) \in L} x_{j,(u,s)} &\geq 2 \cdot a_{j,s} \quad \forall j \in J, s \in S \label{eq:agg_node_lower}\\
+\sum_{(u,s) \in L} x_{j,(u,s)} &\leq 1 + M \cdot a_{j,s} \quad \forall j \in J, s \in S \label{eq:agg_node_upper}
+\end{align}
+Constraint~(\ref{eq:agg_node_lower}) states that a switch $s$ can only be an aggregation node for job $j$ ($a_{j,s}=1$) 
+if it receives at least two incoming flows. 
+Conversely, Constraint~(\ref{eq:agg_node_upper}) ensures that if a switch receives fewer than two flows, 
+it cannot be considered an aggregation node.
+
+\noindent\textbf{3) Fair Resource Sharing Constraints:} These constraints directly implement the \emph{max-min fairness} principle. 
+For any resource shared by $N$ jobs, each job's throughput is limited by that resource's total capacity divided by $N$. 
+\red{For a link $l = (u,v)$ and a switch $s$ shared by $N_l = \sum_{k \in J} x_{k,l}$ and $N_s = \sum_{k \in J} a_{k,s}$ jobs respectively, each job $j$'s throughput satisfies $\lambda_j \cdot N_l \le B_{uv}$ and $\lambda_j \cdot N_s \le C_s$.}
+\red{The formulation includes bilinear terms, which must be linearized with auxiliary variables to ensure the model remains a valid MILP.}
+
+\textit{Link Bandwidth Capacity:} The throughput of a job $j$ utilizing link $(u,v)$ is constrained by that link's fair-share capacity. The term $\sum_{k \in J} x_{k,(u,v)}$ counts the number of jobs sharing the link.
+\red{
+    \begin{align}
+        w_{j,k,l} &\leq M \cdot x_{k,l} \quad \forall j,k \in J, l \in L \label{eq:lin1_link}\\
+        w_{j,k,l} &\leq \lambda_j \quad \forall j,k \in J, l \in L \label{eq:lin2_link}\\
+        w_{j,k,l} &\geq \lambda_j - M \cdot (1 - x_{k,l}) \quad \forall j,k \in J, l \in L \label{eq:lin3_link}\\
+        \sum_{k \in J} w_{j,k,l} &\le B_{l} + M \cdot (1 - x_{j,l}) \quad \forall j \in J, l \in L \label{eq:lin4_link}
+    \end{align}
+}
+This constraint is active only when $x_{j,(u,v)}=1$. In that case, it ensures that $\lambda_j$ is bounded by $B_{uv}$ divided by the number of jobs sharing the link, thus enforcing a fair allocation.
+
+\textit{Switch Aggregation Capacity:} A similar fairness principle applies to switch processing capacity. The throughput of a job $j$ being aggregated at switch $s$ is limited by the fair share of that switch's aggregation capacity.
+\red{
+    \begin{align}
+        z_{j,k,s} &\leq M \cdot a_{k,s} \quad \forall j,k \in J, s \in S \label{eq:lin1_switch}\\
+        z_{j,k,s} &\leq \lambda_j \quad \forall j,k \in J, s \in S \label{eq:lin2_switch}\\
+        z_{j,k,s} &\geq \lambda_j - M \cdot (1 - a_{k,s}) \quad \forall j,k \in J, s \in S \label{eq:lin3_switch}\\
+        \sum_{k \in J} z_{j,k,s} &\le C_s + M \cdot (1 - a_{j,s}) \quad \forall j \in J, s \in S \label{eq:lin4_switch}
+    \end{align}
+}
+This constraint ensures that for any job $j$ using switch $s$ as an aggregation node ($a_{j,s}=1$), its throughput is limited by the switch's capacity $C_s$ divided by the number of jobs co-located for aggregation on that switch.
+
+\subsubsection{Complete Formulation Summary}
+The complete MILP formulation is summarized as follows:
+\begin{equation}
+\begin{aligned}
+& \underset{}{\text{maximize}}
+& & \sum_{j \in J} \lambda_j \\
+& \text{subject to}
+& & \text{Aggregation Tree Constraints (\ref{eq:flow_egress})--(\ref{eq:acyclic_tree})} \\
+& & & \text{Aggregation Node Constraints (\ref{eq:agg_node_lower})--(\ref{eq:agg_node_upper})} \\
+& & & \red{\text{Fairness Constraints (\ref{eq:lin1_link})--(\ref{eq:lin4_switch})}} \\
+& & & x_{j,(u,v)}, y_{j,s}, a_{j,s} \in \{0, 1\} \quad \forall j,u,v,s \\
+& & & \lambda_j \ge 0 \quad \forall j \\
+& & & \red{w_{j,k,(u,v)}, z_{j,k,s} \ge 0 \quad \forall j,k,u,v,s}
+\end{aligned}
+\end{equation}

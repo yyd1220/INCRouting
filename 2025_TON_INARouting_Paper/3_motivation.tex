@@ -1,0 +1,62 @@
+\subsection{Motivation}
+\label{sec:motivation}
+
+The limitations of prior work highlight a critical challenge in multi-job, 
+in-network aggregation scenarios: 
+the conflict between local optimization and global performance. 
+Algorithms that plan for jobs individually, or that are blind to certain resource constraints, 
+may make decisions that appear optimal for one job but inadvertently create system-wide bottlenecks. 
+This leads to suboptimal total throughput.
+
+To illustrate this, 
+we present a motivating example, shown in Figure~\ref{fig:motivation}. 
+We consider a scenario with two concurrent jobs, Job A (red) and Job B (blue), 
+whose workers are distributed across different switches. 
+For simplicity, assume all links have the same bandwidth(6 Gbps) 
+and all switches have the same processing capacity for aggregation(10 Gbps).
+Our goal is to maximize the total aggregation throughput, which is the sum of the throughput of all jobs.
+
+In this example, servers $W_1$, $W_5$, $W_6$ represent the workers of Job A (shown in red), 
+with their data flows directed toward parameter server $PS_1$, 
+while servers $W_2$, $W_3$, $W_4$, $W_7$, $W_8$ represent the workers of Job B (shown in blue), 
+with their data flows directed toward parameter server $PS_2$. 
+The switches $S_1$ through $S_5$ serve as potential aggregation nodes.
+Red dashed arrows represent the routing paths for Job A, 
+while blue dashed arrows represent the routing paths for Job B. 
+We use the notation \textit{(capacity \textbar{} Job A's load, Job B's load)} to denote the workload distribution and capacity constraints for both programmable switches and network links.
+
+\paragraph{The Routing of GRID}
+Figure~\ref{fig:motivation-grid} depicts the outcome of a baseline algorithm that lacks multi-job awareness (e.g., GRID). 
+When planning for Job A, the algorithm identifies $S_3$ as the most efficient aggregation node. 
+Subsequently, when planning for Job B, 
+it operates in isolation without considering the routing decisions already made for Job A, 
+independently concluding that $S_3$ is also optimal. 
+The result is a resource collision. 
+Both jobs now have their aggregation trees converging on $S_3$. 
+Consequently, the switch's processing capacity and the bandwidth of its connected links must be shared between the two jobs. 
+For example, the 6 Gbps bandwidth of the link from $S_1$ to $S_3$ is shared between Job A and Job B, 
+causing each job's aggregation throughput to be limited to 3 Gbps.
+While the path choice was locally optimal for each individual job when considered in isolation, 
+the lack of multi-job coordination leads to poor performance for all jobs in the system.
+
+\paragraph{The Routing of INARouting}
+Figure~\ref{fig:motivation-inarouting} shows the decision-making of \textit{INARouting}. 
+Instead, the model discovers a globally optimal solution: it routes Job A through $S_3$ and Job B through $S_4$. 
+By strategically separating the aggregation trees, it completely avoids the resource bottleneck.
+Both jobs can now leverage the full capacity of their respective paths.
+Additionally, both Job A and Job B will aggregate at switch $S_2$, 
+where they share the switch's processing capacity, 
+causing each job's aggregation throughput to be limited to 5 Gbps.
+Compared to the uncoordinated approach, this is a 66.7\% improvement in total throughput.
+The elimination of resource contention results in significantly higher throughput for both jobs 
+and maximizes the overall system efficiency. 
+
+This example crystallizes the core requirements for an effective aggregation routing algorithm: 
+it must perform multi-job joint optimization rather than myopic, single-job planning, 
+and it must be fully aware of all critical resources, 
+including both link bandwidth and switch processing capacity, 
+to make truly holistic decisions. 
+This is precisely the foundation upon which \textit{INARouting} is built.
+
+\subsection{The workflow of INARouting}
+The workflow of INARouting is shown in Figure.

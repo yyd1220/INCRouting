@@ -1,0 +1,19 @@
+\section{Conclusion}
+\label{sec:conclusion}
+In this paper, we tackled the challenges of routing for multi-job, 
+hierarchical in-network aggregation. 
+We identified that existing solutions are limited by their lack of global coordination 
+and reliance on incomplete network models, leading to network bottlenecks and suboptimal performance.
+To overcome these issues, 
+we presented \textit{INARouting}, 
+a framework designed to holistically optimize aggregation routing in multi-tenant environments. 
+Our approach is twofold: a precise MILP formulation, 
+\textit{INARouting-Opt}, which establishes a theoretical performance ceiling by co-optimizing all jobs under a unified fair-sharing principle for both link bandwidth and switch processing capacity; 
+and \textit{INARouting-Relax}, an efficient heuristic combining LP-relaxation with a greedy score-based rounding algorithm, 
+making our approach practical for large-scale deployments.
+Our extensive evaluation demonstrated that \textit{INARouting} significantly outperforms state-of-the-art methods. 
+By performing true global optimization, 
+\textit{INARouting-Opt} reduces average job completion time by up to 56\%. 
+Meanwhile, \textit{INARouting-Relax} delivers competitive performance with a 5x faster solving time, 
+proving its suitability for large, dynamic networks. 
+This superior performance stems directly from our model's ability to intelligently avoid the resource collisions that plague myopic, single-job-focused algorithms. 

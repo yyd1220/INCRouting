@@ -1,0 +1,2549 @@
+{
+    "network_json": {
+        "metadata": {
+            "type": "SpineLeafNetwork",
+            "leaf_switch_num": 8,
+            "spine_switch_num": 8,
+            "servers_per_leaf": 16,
+            "random_seed": 42
+        },
+        "nodes": {
+            "leaf_switches": [
+                "leaf1",
+                "leaf2",
+                "leaf3",
+                "leaf4",
+                "leaf5",
+                "leaf6",
+                "leaf7",
+                "leaf8"
+            ],
+            "spine_switches": [
+                "spine1",
+                "spine2",
+                "spine3",
+                "spine4",
+                "spine5",
+                "spine6",
+                "spine7",
+                "spine8"
+            ],
+            "all_servers": [
+                "server1",
+                "server10",
+                "server100",
+                "server101",
+                "server102",
+                "server103",
+                "server104",
+                "server105",
+                "server106",
+                "server107",
+                "server108",
+                "server109",
+                "server11",
+                "server110",
+                "server111",
+                "server112",
+                "server113",
+                "server114",
+                "server115",
+                "server116",
+                "server117",
+                "server118",
+                "server119",
+                "server12",
+                "server120",
+                "server121",
+                "server122",
+                "server123",
+                "server124",
+                "server125",
+                "server126",
+                "server127",
+                "server128",
+                "server13",
+                "server14",
+                "server15",
+                "server16",
+                "server17",
+                "server18",
+                "server19",
+                "server2",
+                "server20",
+                "server21",
+                "server22",
+                "server23",
+                "server24",
+                "server25",
+                "server26",
+                "server27",
+                "server28",
+                "server29",
+                "server3",
+                "server30",
+                "server31",
+                "server32",
+                "server33",
+                "server34",
+                "server35",
+                "server36",
+                "server37",
+                "server38",
+                "server39",
+                "server4",
+                "server40",
+                "server41",
+                "server42",
+                "server43",
+                "server44",
+                "server45",
+                "server46",
+                "server47",
+                "server48",
+                "server49",
+                "server5",
+                "server50",
+                "server51",
+                "server52",
+                "server53",
+                "server54",
+                "server55",
+                "server56",
+                "server57",
+                "server58",
+                "server59",
+                "server6",
+                "server60",
+                "server61",
+                "server62",
+                "server63",
+                "server64",
+                "server65",
+                "server66",
+                "server67",
+                "server68",
+                "server69",
+                "server7",
+                "server70",
+                "server71",
+                "server72",
+                "server73",
+                "server74",
+                "server75",
+                "server76",
+                "server77",
+                "server78",
+                "server79",
+                "server8",
+                "server80",
+                "server81",
+                "server82",
+                "server83",
+                "server84",
+                "server85",
+                "server86",
+                "server87",
+                "server88",
+                "server89",
+                "server9",
+                "server90",
+                "server91",
+                "server92",
+                "server93",
+                "server94",
+                "server95",
+                "server96",
+                "server97",
+                "server98",
+                "server99"
+            ]
+        },
+        "server_to_leaf_map": {
+            "server1": "leaf1",
+            "server10": "leaf1",
+            "server100": "leaf7",
+            "server101": "leaf7",
+            "server102": "leaf7",
+            "server103": "leaf7",
+            "server104": "leaf7",
+            "server105": "leaf7",
+            "server106": "leaf7",
+            "server107": "leaf7",
+            "server108": "leaf7",
+            "server109": "leaf7",
+            "server11": "leaf1",
+            "server110": "leaf7",
+            "server111": "leaf7",
+            "server112": "leaf7",
+            "server113": "leaf8",
+            "server114": "leaf8",
+            "server115": "leaf8",
+            "server116": "leaf8",
+            "server117": "leaf8",
+            "server118": "leaf8",
+            "server119": "leaf8",
+            "server12": "leaf1",
+            "server120": "leaf8",
+            "server121": "leaf8",
+            "server122": "leaf8",
+            "server123": "leaf8",
+            "server124": "leaf8",
+            "server125": "leaf8",
+            "server126": "leaf8",
+            "server127": "leaf8",
+            "server128": "leaf8",
+            "server13": "leaf1",
+            "server14": "leaf1",
+            "server15": "leaf1",
+            "server16": "leaf1",
+            "server17": "leaf2",
+            "server18": "leaf2",
+            "server19": "leaf2",
+            "server2": "leaf1",
+            "server20": "leaf2",
+            "server21": "leaf2",
+            "server22": "leaf2",
+            "server23": "leaf2",
+            "server24": "leaf2",
+            "server25": "leaf2",
+            "server26": "leaf2",
+            "server27": "leaf2",
+            "server28": "leaf2",
+            "server29": "leaf2",
+            "server3": "leaf1",
+            "server30": "leaf2",
+            "server31": "leaf2",
+            "server32": "leaf2",
+            "server33": "leaf3",
+            "server34": "leaf3",
+            "server35": "leaf3",
+            "server36": "leaf3",
+            "server37": "leaf3",
+            "server38": "leaf3",
+            "server39": "leaf3",
+            "server4": "leaf1",
+            "server40": "leaf3",
+            "server41": "leaf3",
+            "server42": "leaf3",
+            "server43": "leaf3",
+            "server44": "leaf3",
+            "server45": "leaf3",
+            "server46": "leaf3",
+            "server47": "leaf3",
+            "server48": "leaf3",
+            "server49": "leaf4",
+            "server5": "leaf1",
+            "server50": "leaf4",
+            "server51": "leaf4",
+            "server52": "leaf4",
+            "server53": "leaf4",
+            "server54": "leaf4",
+            "server55": "leaf4",
+            "server56": "leaf4",
+            "server57": "leaf4",
+            "server58": "leaf4",
+            "server59": "leaf4",
+            "server6": "leaf1",
+            "server60": "leaf4",
+            "server61": "leaf4",
+            "server62": "leaf4",
+            "server63": "leaf4",
+            "server64": "leaf4",
+            "server65": "leaf5",
+            "server66": "leaf5",
+            "server67": "leaf5",
+            "server68": "leaf5",
+            "server69": "leaf5",
+            "server7": "leaf1",
+            "server70": "leaf5",
+            "server71": "leaf5",
+            "server72": "leaf5",
+            "server73": "leaf5",
+            "server74": "leaf5",
+            "server75": "leaf5",
+            "server76": "leaf5",
+            "server77": "leaf5",
+            "server78": "leaf5",
+            "server79": "leaf5",
+            "server8": "leaf1",
+            "server80": "leaf5",
+            "server81": "leaf6",
+            "server82": "leaf6",
+            "server83": "leaf6",
+            "server84": "leaf6",
+            "server85": "leaf6",
+            "server86": "leaf6",
+            "server87": "leaf6",
+            "server88": "leaf6",
+            "server89": "leaf6",
+            "server9": "leaf1",
+            "server90": "leaf6",
+            "server91": "leaf6",
+            "server92": "leaf6",
+            "server93": "leaf6",
+            "server94": "leaf6",
+            "server95": "leaf6",
+            "server96": "leaf6",
+            "server97": "leaf7",
+            "server98": "leaf7",
+            "server99": "leaf7"
+        },
+        "leaf_to_servers_map": {
+            "leaf1": [
+                "server1",
+                "server10",
+                "server11",
+                "server12",
+                "server13",
+                "server14",
+                "server15",
+                "server16",
+                "server2",
+                "server3",
+                "server4",
+                "server5",
+                "server6",
+                "server7",
+                "server8",
+                "server9"
+            ],
+            "leaf2": [
+                "server17",
+                "server18",
+                "server19",
+                "server20",
+                "server21",
+                "server22",
+                "server23",
+                "server24",
+                "server25",
+                "server26",
+                "server27",
+                "server28",
+                "server29",
+                "server30",
+                "server31",
+                "server32"
+            ],
+            "leaf3": [
+                "server33",
+                "server34",
+                "server35",
+                "server36",
+                "server37",
+                "server38",
+                "server39",
+                "server40",
+                "server41",
+                "server42",
+                "server43",
+                "server44",
+                "server45",
+                "server46",
+                "server47",
+                "server48"
+            ],
+            "leaf4": [
+                "server49",
+                "server50",
+                "server51",
+                "server52",
+                "server53",
+                "server54",
+                "server55",
+                "server56",
+                "server57",
+                "server58",
+                "server59",
+                "server60",
+                "server61",
+                "server62",
+                "server63",
+                "server64"
+            ],
+            "leaf5": [
+                "server65",
+                "server66",
+                "server67",
+                "server68",
+                "server69",
+                "server70",
+                "server71",
+                "server72",
+                "server73",
+                "server74",
+                "server75",
+                "server76",
+                "server77",
+                "server78",
+                "server79",
+                "server80"
+            ],
+            "leaf6": [
+                "server81",
+                "server82",
+                "server83",
+                "server84",
+                "server85",
+                "server86",
+                "server87",
+                "server88",
+                "server89",
+                "server90",
+                "server91",
+                "server92",
+                "server93",
+                "server94",
+                "server95",
+                "server96"
+            ],
+            "leaf7": [
+                "server100",
+                "server101",
+                "server102",
+                "server103",
+                "server104",
+                "server105",
+                "server106",
+                "server107",
+                "server108",
+                "server109",
+                "server110",
+                "server111",
+                "server112",
+                "server97",
+                "server98",
+                "server99"
+            ],
+            "leaf8": [
+                "server113",
+                "server114",
+                "server115",
+                "server116",
+                "server117",
+                "server118",
+                "server119",
+                "server120",
+                "server121",
+                "server122",
+                "server123",
+                "server124",
+                "server125",
+                "server126",
+                "server127",
+                "server128"
+            ]
+        },
+        "links": [
+            {
+                "source": "leaf1",
+                "target": "server1",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server10",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server11",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server12",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server13",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server14",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server15",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server16",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server2",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server3",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server4",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server5",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server6",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server7",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server8",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "server9",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "spine1",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "spine2",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "spine3",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "spine4",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "spine5",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "spine6",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "spine7",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf1",
+                "target": "spine8",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server17",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server18",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server19",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server20",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server21",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server22",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server23",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server24",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server25",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server26",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server27",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server28",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server29",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server30",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server31",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "server32",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "spine1",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "spine2",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "spine3",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "spine4",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "spine5",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "spine6",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "spine7",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf2",
+                "target": "spine8",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server33",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server34",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server35",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server36",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server37",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server38",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server39",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server40",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server41",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server42",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server43",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server44",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server45",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server46",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server47",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "server48",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "spine1",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "spine2",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "spine3",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "spine4",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "spine5",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "spine6",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "spine7",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf3",
+                "target": "spine8",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server49",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server50",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server51",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server52",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server53",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server54",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server55",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server56",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server57",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server58",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server59",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server60",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server61",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server62",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server63",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "server64",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "spine1",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "spine2",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "spine3",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "spine4",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "spine5",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "spine6",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "spine7",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf4",
+                "target": "spine8",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server65",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server66",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server67",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server68",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server69",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server70",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server71",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server72",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server73",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server74",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server75",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server76",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server77",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server78",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server79",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "server80",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "spine1",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "spine2",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "spine3",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "spine4",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "spine5",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "spine6",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "spine7",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf5",
+                "target": "spine8",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server81",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server82",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server83",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server84",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server85",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server86",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server87",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server88",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server89",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server90",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server91",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server92",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server93",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server94",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server95",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "server96",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "spine1",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "spine2",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "spine3",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "spine4",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "spine5",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "spine6",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "spine7",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf6",
+                "target": "spine8",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server100",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server101",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server102",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server103",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server104",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server105",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server106",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server107",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server108",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server109",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server110",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server111",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server112",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server97",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server98",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "server99",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "spine1",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "spine2",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "spine3",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "spine4",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "spine5",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "spine6",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "spine7",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf7",
+                "target": "spine8",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server113",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server114",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server115",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server116",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server117",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server118",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server119",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server120",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server121",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server122",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server123",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server124",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server125",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server126",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server127",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "server128",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "spine1",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "spine2",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "spine3",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "spine4",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "spine5",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "spine6",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "spine7",
+                "bandwidth": 200
+            },
+            {
+                "source": "leaf8",
+                "target": "spine8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server1",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server10",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server100",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server101",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server102",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server103",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server104",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server105",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server106",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server107",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server108",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server109",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server11",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server110",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server111",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server112",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server113",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server114",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server115",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server116",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server117",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server118",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server119",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server12",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server120",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server121",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server122",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server123",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server124",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server125",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server126",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server127",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server128",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "server13",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server14",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server15",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server16",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server17",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server18",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server19",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server2",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server20",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server21",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server22",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server23",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server24",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server25",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server26",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server27",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server28",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server29",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server3",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server30",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server31",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server32",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "server33",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server34",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server35",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server36",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server37",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server38",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server39",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server4",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server40",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server41",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server42",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server43",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server44",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server45",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server46",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server47",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server48",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "server49",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server5",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server50",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server51",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server52",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server53",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server54",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server55",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server56",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server57",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server58",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server59",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server6",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server60",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server61",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server62",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server63",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server64",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "server65",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server66",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server67",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server68",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server69",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server7",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server70",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server71",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server72",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server73",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server74",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server75",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server76",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server77",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server78",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server79",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server8",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server80",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "server81",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server82",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server83",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server84",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server85",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server86",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server87",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server88",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server89",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server9",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "server90",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server91",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server92",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server93",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server94",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server95",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server96",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "server97",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server98",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "server99",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine1",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine1",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine1",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine1",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine1",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine1",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine1",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine1",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine2",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine2",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine2",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine2",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine2",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine2",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine2",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine2",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine3",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine3",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine3",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine3",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine3",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine3",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine3",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine3",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine4",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine4",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine4",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine4",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine4",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine4",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine4",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine4",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine5",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine5",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine5",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine5",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine5",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine5",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine5",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine5",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine6",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine6",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine6",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine6",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine6",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine6",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine6",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine6",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine7",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine7",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine7",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine7",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine7",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine7",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine7",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine7",
+                "target": "leaf8",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine8",
+                "target": "leaf1",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine8",
+                "target": "leaf2",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine8",
+                "target": "leaf3",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine8",
+                "target": "leaf4",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine8",
+                "target": "leaf5",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine8",
+                "target": "leaf6",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine8",
+                "target": "leaf7",
+                "bandwidth": 200
+            },
+            {
+                "source": "spine8",
+                "target": "leaf8",
+                "bandwidth": 200
+            }
+        ],
+        "switch_processing_capacities": {
+            "leaf1": 200,
+            "leaf2": 200,
+            "leaf3": 200,
+            "leaf4": 200,
+            "leaf5": 200,
+            "leaf6": 200,
+            "leaf7": 200,
+            "leaf8": 200,
+            "spine1": 200,
+            "spine2": 200,
+            "spine3": 200,
+            "spine4": 200,
+            "spine5": 200,
+            "spine6": 200,
+            "spine7": 200,
+            "spine8": 200
+        }
+    },
+    "jobs_json": [
+        {
+            "id": 1,
+            "workers": [
+                "server104",
+                "server119",
+                "server122",
+                "server124",
+                "server15",
+                "server35",
+                "server47"
+            ],
+            "ps": "server4",
+            "ps_leaf": "leaf1"
+        },
+        {
+            "id": 2,
+            "workers": [
+                "server125",
+                "server128",
+                "server53",
+                "server55",
+                "server66",
+                "server71",
+                "server73"
+            ],
+            "ps": "server37",
+            "ps_leaf": "leaf3"
+        },
+        {
+            "id": 3,
+            "workers": [
+                "server11",
+                "server111",
+                "server117",
+                "server21",
+                "server29",
+                "server33",
+                "server86"
+            ],
+            "ps": "server13",
+            "ps_leaf": "leaf1"
+        },
+        {
+            "id": 4,
+            "workers": [
+                "server109",
+                "server115",
+                "server28",
+                "server42",
+                "server63",
+                "server65",
+                "server77"
+            ],
+            "ps": "server76",
+            "ps_leaf": "leaf5"
+        },
+        {
+            "id": 5,
+            "workers": [
+                "server110",
+                "server113",
+                "server22",
+                "server3",
+                "server46",
+                "server58",
+                "server85"
+            ],
+            "ps": "server31",
+            "ps_leaf": "leaf2"
+        },
+        {
+            "id": 6,
+            "workers": [
+                "server108",
+                "server16",
+                "server27",
+                "server8",
+                "server9",
+                "server93",
+                "server94"
+            ],
+            "ps": "server99",
+            "ps_leaf": "leaf7"
+        },
+        {
+            "id": 7,
+            "workers": [
+                "server102",
+                "server107",
+                "server25",
+                "server30",
+                "server39",
+                "server48",
+                "server60"
+            ],
+            "ps": "server106",
+            "ps_leaf": "leaf7"
+        },
+        {
+            "id": 8,
+            "workers": [
+                "server17",
+                "server18",
+                "server43",
+                "server45",
+                "server64",
+                "server75",
+                "server97"
+            ],
+            "ps": "server70",
+            "ps_leaf": "leaf5"
+        },
+        {
+            "id": 9,
+            "workers": [
+                "server103",
+                "server12",
+                "server20",
+                "server40",
+                "server59",
+                "server68",
+                "server80"
+            ],
+            "ps": "server61",
+            "ps_leaf": "leaf4"
+        },
+        {
+            "id": 10,
+            "workers": [
+                "server116",
+                "server23",
+                "server6",
+                "server81",
+                "server84",
+                "server88",
+                "server98"
+            ],
+            "ps": "server78",
+            "ps_leaf": "leaf5"
+        },
+        {
+            "id": 11,
+            "workers": [
+                "server114",
+                "server126",
+                "server62",
+                "server83",
+                "server91",
+                "server95",
+                "server96"
+            ],
+            "ps": "server24",
+            "ps_leaf": "leaf2"
+        },
+        {
+            "id": 12,
+            "workers": [
+                "server1",
+                "server10",
+                "server120",
+                "server127",
+                "server7",
+                "server74",
+                "server79"
+            ],
+            "ps": "server44",
+            "ps_leaf": "leaf3"
+        }
+    ]
+}

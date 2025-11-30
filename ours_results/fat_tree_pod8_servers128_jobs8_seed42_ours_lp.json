@@ -1,0 +1,1689 @@
+{
+    "model_status": 2,
+    "solve_time": 5.612386703491211,
+    "maximum_sum_throughput": 1600.0,
+    "job_routing_result": [
+        {
+            "id": 1,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "core1",
+                    "target": "pod1_agg1",
+                    "prob": 9.157179594784509e-05
+                },
+                {
+                    "source": "core12",
+                    "target": "pod1_agg3",
+                    "prob": 2.287388741411618e-05
+                },
+                {
+                    "source": "core15",
+                    "target": "pod1_agg4",
+                    "prob": 6.104260728537203e-05
+                },
+                {
+                    "source": "core16",
+                    "target": "pod1_agg4",
+                    "prob": 6.103515625e-05
+                },
+                {
+                    "source": "core3",
+                    "target": "pod1_agg1",
+                    "prob": 6.103515625e-05
+                },
+                {
+                    "source": "core7",
+                    "target": "pod1_agg2",
+                    "prob": 7.62509453687521e-06
+                },
+                {
+                    "source": "core9",
+                    "target": "pod1_agg3",
+                    "prob": 6.104027796419546e-05
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "core4",
+                    "prob": 1.1923145871527909e-06
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "core7",
+                    "prob": 0.0009760121007200269
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "core15",
+                    "prob": 0.006837501202858662
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "pod1_agg2",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "pod1_agg4",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "core3",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "core9",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "core16",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "pod2_agg1",
+                    "prob": 0.8750780762023734
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "pod2_agg4",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "pod2_agg3",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod2_edge3",
+                    "target": "pod2_agg4",
+                    "prob": 0.8750780762023734
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "pod2_agg1",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "pod2_agg3",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "core1",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "core15",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "pod3_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "pod3_agg4",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "pod4_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "pod4_agg3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "server63",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "core1",
+                    "prob": 0.004884642410993129
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "core12",
+                    "prob": 0.002927857589006871
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg1",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg3",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "server23",
+                    "target": "pod2_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server27",
+                    "target": "pod2_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server29",
+                    "target": "pod2_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server36",
+                    "target": "pod3_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server58",
+                    "target": "pod4_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server7",
+                    "target": "pod1_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server71",
+                    "target": "pod5_edge2",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "core1": 9.157179594784509e-05,
+                "core12": 2.287388741411618e-05,
+                "core15": 6.104260728537203e-05,
+                "core16": 6.103515625e-05,
+                "core3": 6.103515625e-05,
+                "core7": 7.62509453687521e-06,
+                "core9": 6.104027796419546e-05,
+                "pod1_agg1": 1.1923145871527909e-06,
+                "pod1_agg2": 0.0009760121007200269,
+                "pod1_agg4": 0.006837501202858662,
+                "pod1_edge2": 1.0,
+                "pod2_agg1": 0.0078125,
+                "pod2_agg3": 0.0078125,
+                "pod2_agg4": 0.0078125,
+                "pod2_edge2": 1.0,
+                "pod2_edge3": 1.0,
+                "pod2_edge4": 1.0,
+                "pod3_agg1": 0.0068365474703310425,
+                "pod3_agg4": 0.0009759525296689575,
+                "pod3_edge1": 1.0,
+                "pod4_agg3": 1.0,
+                "pod4_edge3": 1.0,
+                "pod4_edge4": 1.0,
+                "pod5_agg1": 0.004884642410993129,
+                "pod5_agg3": 0.002927857589006871,
+                "pod5_edge2": 1.0
+            },
+            "aggregation_switches": {}
+        },
+        {
+            "id": 2,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "core10",
+                    "target": "pod4_agg3",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "core11",
+                    "target": "pod4_agg3",
+                    "prob": 0.0019519050593379142
+                },
+                {
+                    "source": "core12",
+                    "target": "pod4_agg3",
+                    "prob": 0.21859384759525294
+                },
+                {
+                    "source": "core13",
+                    "target": "pod4_agg4",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "core14",
+                    "target": "pod4_agg4",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "core15",
+                    "target": "pod4_agg4",
+                    "prob": 0.005860594940662086
+                },
+                {
+                    "source": "core16",
+                    "target": "pod4_agg4",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "core9",
+                    "target": "pod4_agg3",
+                    "prob": 0.751132104934416
+                },
+                {
+                    "source": "pod2_agg3",
+                    "target": "core10",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "core13",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "pod2_agg3",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod2_edge4",
+                    "target": "pod2_agg4",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "core9",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "core16",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "pod3_agg3",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "pod3_agg4",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "pod4_edge3",
+                    "prob": 0.9726538101186758
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "pod4_edge3",
+                    "prob": 0.02734618988132417
+                },
+                {
+                    "source": "pod4_edge3",
+                    "target": "server60",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "core14",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod5_edge4",
+                    "target": "pod5_agg4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod6_agg3",
+                    "target": "core11",
+                    "prob": 0.0019519050593379142
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "core15",
+                    "prob": 0.005860594940662086
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg3",
+                    "prob": 0.24984384759525302
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg4",
+                    "prob": 0.750156152404747
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "core12",
+                    "prob": 0.21859384759525294
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "core9",
+                    "prob": 0.750156152404747
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "pod7_agg3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server100",
+                    "target": "pod7_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server30",
+                    "target": "pod2_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server33",
+                    "target": "pod3_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server78",
+                    "target": "pod5_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server80",
+                    "target": "pod5_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server92",
+                    "target": "pod6_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server98",
+                    "target": "pod7_edge1",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "core10": 0.0009759525296689575,
+                "core11": 0.0019519050593379142,
+                "core12": 0.21859384759525294,
+                "core13": 0.0068365474703310425,
+                "core14": 0.0078125,
+                "core15": 0.005860594940662086,
+                "core16": 0.0068365474703310425,
+                "core9": 0.751132104934416,
+                "pod2_agg3": 0.0009759525296689575,
+                "pod2_agg4": 0.0068365474703310425,
+                "pod2_edge4": 1.0,
+                "pod3_agg3": 0.0009759525296689575,
+                "pod3_agg4": 0.0068365474703310425,
+                "pod3_edge1": 1.0,
+                "pod4_agg3": 0.9726538101186758,
+                "pod4_agg4": 0.02734618988132417,
+                "pod4_edge3": 1.0,
+                "pod5_agg4": 0.0078125,
+                "pod5_edge4": 1.0,
+                "pod6_agg3": 0.0019519050593379142,
+                "pod6_agg4": 0.005860594940662086,
+                "pod6_edge3": 1.0,
+                "pod7_agg3": 0.9687499999999999,
+                "pod7_edge1": 1.0
+            },
+            "aggregation_switches": {
+                "pod5_edge4": 0.0078125,
+                "pod7_edge1": 0.0078125
+            }
+        },
+        {
+            "id": 3,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "core1",
+                    "target": "pod2_agg1",
+                    "prob": 0.00010683083458047114
+                },
+                {
+                    "source": "core12",
+                    "target": "pod2_agg3",
+                    "prob": 4.578589797392255e-05
+                },
+                {
+                    "source": "core13",
+                    "target": "pod2_agg4",
+                    "prob": 7.624629138038731e-06
+                },
+                {
+                    "source": "core14",
+                    "target": "pod2_agg4",
+                    "prob": 2.287388741411618e-05
+                },
+                {
+                    "source": "core15",
+                    "target": "pod2_agg4",
+                    "prob": 7.624629138038731e-06
+                },
+                {
+                    "source": "core16",
+                    "target": "pod2_agg4",
+                    "prob": 7.627421531057607e-06
+                },
+                {
+                    "source": "core2",
+                    "target": "pod2_agg1",
+                    "prob": 5.341052711196127e-05
+                },
+                {
+                    "source": "core8",
+                    "target": "pod2_agg2",
+                    "prob": 5.3413787230810804e-05
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "core1",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "core15",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "pod1_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "pod1_agg4",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "core1",
+                    "prob": 1.2518856382221283e-06
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "core8",
+                    "prob": 0.006836964765543783
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "core16",
+                    "prob": 0.0009763099559753737
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "pod2_agg2",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod2_edge2",
+                    "target": "pod2_agg4",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "pod3_edge1",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "pod3_edge1",
+                    "prob": 0.8750780762023734
+                },
+                {
+                    "source": "pod3_edge1",
+                    "target": "server34",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "pod3_agg2",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "pod3_agg4",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "core2",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "core12",
+                    "prob": 0.005860594940662087
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "core14",
+                    "prob": 0.002927857589006871
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg3",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg4",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "pod4_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "pod4_agg3",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "core1",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "core13",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "pod8_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "pod8_agg4",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "server114",
+                    "target": "pod8_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server13",
+                    "target": "pod1_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server15",
+                    "target": "pod1_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server21",
+                    "target": "pod2_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server43",
+                    "target": "pod3_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server51",
+                    "target": "pod4_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server56",
+                    "target": "pod4_edge2",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "core1": 0.00010683083458047114,
+                "core12": 4.578589797392255e-05,
+                "core13": 7.624629138038731e-06,
+                "core14": 2.287388741411618e-05,
+                "core15": 7.624629138038731e-06,
+                "core16": 7.627421531057607e-06,
+                "core2": 5.341052711196127e-05,
+                "core8": 5.3413787230810804e-05,
+                "pod1_agg1": 0.0068365474703310425,
+                "pod1_agg4": 0.0009759525296689575,
+                "pod1_edge4": 1.0,
+                "pod2_agg1": 1.2518856382221283e-06,
+                "pod2_agg2": 0.006836964765543783,
+                "pod2_agg4": 0.0009763099559753737,
+                "pod2_edge2": 1.0,
+                "pod3_agg2": 0.12492192379762657,
+                "pod3_agg4": 0.8750780762023734,
+                "pod3_edge1": 1.0,
+                "pod3_edge3": 1.0,
+                "pod4_agg1": 0.0068365474703310425,
+                "pod4_agg3": 0.005860594940662087,
+                "pod4_agg4": 0.002927857589006871,
+                "pod4_edge1": 1.0,
+                "pod4_edge2": 1.0,
+                "pod8_agg1": 0.0068365474703310425,
+                "pod8_agg4": 0.0009759525296689575,
+                "pod8_edge1": 1.0
+            },
+            "aggregation_switches": {
+                "pod1_edge4": 0.0078125
+            }
+        },
+        {
+            "id": 4,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "core2",
+                    "target": "pod3_agg1",
+                    "prob": 7.624629138038731e-06
+                },
+                {
+                    "source": "core3",
+                    "target": "pod3_agg1",
+                    "prob": 4.57970745269806e-05
+                },
+                {
+                    "source": "core4",
+                    "target": "pod3_agg1",
+                    "prob": 0.00012969494163803872
+                },
+                {
+                    "source": "core8",
+                    "target": "pod3_agg2",
+                    "prob": 0.0001220703125
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "core2",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "core8",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "pod1_agg1",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "pod1_agg2",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "core4",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod2_agg2",
+                    "target": "core8",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "pod2_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "pod2_agg2",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "core3",
+                    "prob": 1.430598791430141e-06
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "core4",
+                    "prob": 0.002927857589006871
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "core8",
+                    "prob": 0.004884642410993129
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg1",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg2",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "core4",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "core8",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "pod5_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "pod5_agg2",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "core3",
+                    "prob": 0.005860594940662086
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "core8",
+                    "prob": 0.0019519050593379142
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg1",
+                    "prob": 0.750156152404747
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg2",
+                    "prob": 0.24984384759525302
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "server103",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server104",
+                    "target": "pod7_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server12",
+                    "target": "pod1_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server19",
+                    "target": "pod2_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server50",
+                    "target": "pod4_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server66",
+                    "target": "pod5_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server89",
+                    "target": "pod6_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server91",
+                    "target": "pod6_edge3",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "core2": 7.624629138038731e-06,
+                "core3": 4.57970745269806e-05,
+                "core4": 0.00012969494163803872,
+                "core8": 0.0001220703125,
+                "pod1_agg1": 0.0009759525296689575,
+                "pod1_agg2": 0.0068365474703310425,
+                "pod1_edge3": 1.0,
+                "pod2_agg1": 0.0068365474703310425,
+                "pod2_agg2": 0.0009759525296689575,
+                "pod2_edge1": 1.0,
+                "pod3_agg1": 1.430598791430141e-06,
+                "pod4_agg1": 0.002927857589006871,
+                "pod4_agg2": 0.004884642410993129,
+                "pod4_edge1": 1.0,
+                "pod5_agg1": 0.0068365474703310425,
+                "pod5_agg2": 0.0009759525296689575,
+                "pod5_edge1": 1.0,
+                "pod6_agg1": 0.005860594940662086,
+                "pod6_agg2": 0.0019519050593379142,
+                "pod6_edge3": 1.0,
+                "pod7_edge2": 1.0
+            },
+            "aggregation_switches": {
+                "pod6_edge3": 0.0078125
+            }
+        },
+        {
+            "id": 5,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "core1",
+                    "target": "pod2_agg1",
+                    "prob": 5.341518342732024e-05
+                },
+                {
+                    "source": "core13",
+                    "target": "pod2_agg4",
+                    "prob": 7.640929732286415e-06
+                },
+                {
+                    "source": "core16",
+                    "target": "pod2_agg4",
+                    "prob": 0.00025942800642176766
+                },
+                {
+                    "source": "core2",
+                    "target": "pod2_agg1",
+                    "prob": 2.2873887414116193e-05
+                },
+                {
+                    "source": "core6",
+                    "target": "pod2_agg2",
+                    "prob": 2.287388741411618e-05
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "core2",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod1_agg4",
+                    "target": "core16",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "pod1_agg1",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod1_edge4",
+                    "target": "pod1_agg4",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod2_agg1",
+                    "target": "core1",
+                    "prob": 0.00683714347869699
+                },
+                {
+                    "source": "pod2_agg4",
+                    "target": "core13",
+                    "prob": 0.000978039005732661
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "pod2_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod2_edge1",
+                    "target": "pod2_agg4",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "core2",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod3_agg4",
+                    "target": "core16",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "pod3_agg1",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod3_edge3",
+                    "target": "pod3_agg4",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "pod4_edge2",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "pod4_edge2",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg3",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg4",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "server54",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "core6",
+                    "prob": 0.002927857589006871
+                },
+                {
+                    "source": "pod5_agg4",
+                    "target": "core16",
+                    "prob": 0.004884642410993129
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg2",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg4",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod6_agg4",
+                    "target": "core16",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod6_edge1",
+                    "target": "pod6_agg4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod8_agg1",
+                    "target": "core2",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod8_agg4",
+                    "target": "core16",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "pod8_agg1",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod8_edge1",
+                    "target": "pod8_agg4",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "server113",
+                    "target": "pod8_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server14",
+                    "target": "pod1_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server17",
+                    "target": "pod2_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server44",
+                    "target": "pod3_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server52",
+                    "target": "pod4_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server70",
+                    "target": "pod5_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server83",
+                    "target": "pod6_edge1",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "core1": 5.341518342732024e-05,
+                "core13": 7.640929732286415e-06,
+                "core16": 0.00025942800642176766,
+                "core2": 2.2873887414116193e-05,
+                "core6": 2.287388741411618e-05,
+                "pod1_agg1": 0.0009759525296689575,
+                "pod1_agg4": 0.0068365474703310425,
+                "pod1_edge4": 1.0,
+                "pod2_agg1": 0.00683714347869699,
+                "pod2_agg4": 0.000978039005732661,
+                "pod2_edge1": 1.0,
+                "pod3_agg1": 0.0009759525296689575,
+                "pod3_agg4": 0.0068365474703310425,
+                "pod3_edge3": 1.0,
+                "pod4_agg3": 0.6252342286071205,
+                "pod4_agg4": 0.3747657713928795,
+                "pod4_edge1": 1.0,
+                "pod4_edge2": 1.0,
+                "pod5_agg2": 0.002927857589006871,
+                "pod5_agg4": 0.004884642410993129,
+                "pod5_edge2": 1.0,
+                "pod6_agg4": 0.0078125,
+                "pod6_edge1": 1.0,
+                "pod8_agg1": 0.0009759525296689575,
+                "pod8_agg4": 0.0068365474703310425,
+                "pod8_edge1": 1.0
+            },
+            "aggregation_switches": {}
+        },
+        {
+            "id": 6,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "core1",
+                    "target": "pod1_agg1",
+                    "prob": 7.628907084143642e-05
+                },
+                {
+                    "source": "core10",
+                    "target": "pod1_agg3",
+                    "prob": 6.103888176768602e-05
+                },
+                {
+                    "source": "core5",
+                    "target": "pod1_agg2",
+                    "prob": 9.919642508588383e-05
+                },
+                {
+                    "source": "core8",
+                    "target": "pod1_agg2",
+                    "prob": 7.631149375737804e-06
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "core8",
+                    "prob": 0.000976787120094439
+                },
+                {
+                    "source": "pod1_agg3",
+                    "target": "core10",
+                    "prob": 0.006837024336594852
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "pod1_agg2",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "pod1_agg3",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "core1",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod3_agg3",
+                    "target": "core10",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "pod3_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "pod3_agg3",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "core1",
+                    "prob": 0.002927857589006871
+                },
+                {
+                    "source": "pod4_agg2",
+                    "target": "core5",
+                    "prob": 0.004884642410993129
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg1",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "pod4_edge1",
+                    "target": "pod4_agg2",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod7_agg2",
+                    "target": "core5",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod7_edge3",
+                    "target": "pod7_agg2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod8_agg2",
+                    "target": "pod8_edge4",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "pod8_edge4",
+                    "prob": 0.9921875
+                },
+                {
+                    "source": "pod8_edge2",
+                    "target": "pod8_agg3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod8_edge3",
+                    "target": "pod8_agg2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "server128",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server107",
+                    "target": "pod7_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server11",
+                    "target": "pod1_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server118",
+                    "target": "pod8_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server122",
+                    "target": "pod8_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server123",
+                    "target": "pod8_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server37",
+                    "target": "pod3_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server49",
+                    "target": "pod4_edge1",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "core1": 7.628907084143642e-05,
+                "core10": 6.103888176768602e-05,
+                "core5": 9.919642508588383e-05,
+                "core8": 7.631149375737804e-06,
+                "pod1_agg2": 0.000976787120094439,
+                "pod1_agg3": 0.006837024336594852,
+                "pod1_edge3": 1.0,
+                "pod3_agg1": 0.0068365474703310425,
+                "pod3_agg3": 0.0009759525296689575,
+                "pod3_edge2": 1.0,
+                "pod4_agg1": 0.002927857589006871,
+                "pod4_agg2": 0.004884642410993129,
+                "pod4_edge1": 1.0,
+                "pod7_agg2": 0.0078125,
+                "pod7_edge3": 1.0,
+                "pod8_agg2": 0.0078125,
+                "pod8_agg3": 0.9921875,
+                "pod8_edge2": 1.0,
+                "pod8_edge3": 1.0,
+                "pod8_edge4": 1.0
+            },
+            "aggregation_switches": {
+                "pod8_edge3": 0.0078125
+            }
+        },
+        {
+            "id": 7,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "core1",
+                    "target": "pod7_agg1",
+                    "prob": 8.390904366411617e-05
+                },
+                {
+                    "source": "core10",
+                    "target": "pod7_agg3",
+                    "prob": 6.103515625e-05
+                },
+                {
+                    "source": "core13",
+                    "target": "pod7_agg4",
+                    "prob": 5.341052711196127e-05
+                },
+                {
+                    "source": "core2",
+                    "target": "pod7_agg1",
+                    "prob": 5.341052711196127e-05
+                },
+                {
+                    "source": "core4",
+                    "target": "pod7_agg1",
+                    "prob": 7.633476369920201e-06
+                },
+                {
+                    "source": "core5",
+                    "target": "pod7_agg2",
+                    "prob": 9.92029453235829e-05
+                },
+                {
+                    "source": "core6",
+                    "target": "pod7_agg2",
+                    "prob": 7.624629138038731e-06
+                },
+                {
+                    "source": "pod1_agg1",
+                    "target": "core2",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod1_agg2",
+                    "target": "core6",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "pod1_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod1_edge2",
+                    "target": "pod1_agg2",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod1_edge3",
+                    "target": "server9",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "core5",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod3_edge4",
+                    "target": "pod3_agg2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "core4",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod4_agg3",
+                    "target": "core10",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod4_agg4",
+                    "target": "core13",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "pod4_agg1",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod4_edge2",
+                    "target": "pod4_agg4",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod4_edge4",
+                    "target": "pod4_agg3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "core1",
+                    "prob": 0.002927857589006871
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "core5",
+                    "prob": 0.004884642410993129
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg1",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg2",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "core1",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod6_edge2",
+                    "target": "pod6_agg1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod7_agg1",
+                    "target": "core4",
+                    "prob": 1.1324456808281067e-06
+                },
+                {
+                    "source": "server10",
+                    "target": "pod1_edge3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server47",
+                    "target": "pod3_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server5",
+                    "target": "pod1_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server53",
+                    "target": "pod4_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server62",
+                    "target": "pod4_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server72",
+                    "target": "pod5_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server86",
+                    "target": "pod6_edge2",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "core1": 8.390904366411617e-05,
+                "core10": 6.103515625e-05,
+                "core13": 5.341052711196127e-05,
+                "core2": 5.341052711196127e-05,
+                "core4": 7.633476369920201e-06,
+                "core5": 9.92029453235829e-05,
+                "core6": 7.624629138038731e-06,
+                "pod1_agg1": 0.0068365474703310425,
+                "pod1_agg2": 0.0009759525296689575,
+                "pod1_edge2": 1.0,
+                "pod1_edge3": 1.0,
+                "pod3_agg2": 0.0078125,
+                "pod3_edge4": 1.0,
+                "pod4_agg1": 0.0009759525296689575,
+                "pod4_agg3": 0.0078125,
+                "pod4_agg4": 0.0068365474703310425,
+                "pod4_edge2": 1.0,
+                "pod4_edge4": 1.0,
+                "pod5_agg1": 0.002927857589006871,
+                "pod5_agg2": 0.004884642410993129,
+                "pod5_edge2": 1.0,
+                "pod6_agg1": 0.0078125,
+                "pod6_edge2": 1.0,
+                "pod7_agg1": 1.1324456808281067e-06
+            },
+            "aggregation_switches": {}
+        },
+        {
+            "id": 8,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "core1",
+                    "target": "pod4_agg1",
+                    "prob": 0.00016023158133588383
+                },
+                {
+                    "source": "core10",
+                    "target": "pod4_agg3",
+                    "prob": 8.390904366411617e-05
+                },
+                {
+                    "source": "core5",
+                    "target": "pod4_agg2",
+                    "prob": 5.3410527111961276e-05
+                },
+                {
+                    "source": "core6",
+                    "target": "pod4_agg2",
+                    "prob": 7.628354655724747e-06
+                },
+                {
+                    "source": "pod3_agg1",
+                    "target": "core1",
+                    "prob": 0.0068365474703310425
+                },
+                {
+                    "source": "pod3_agg2",
+                    "target": "core6",
+                    "prob": 0.0009759525296689575
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "pod3_agg1",
+                    "prob": 0.8750780762023735
+                },
+                {
+                    "source": "pod3_edge2",
+                    "target": "pod3_agg2",
+                    "prob": 0.12492192379762657
+                },
+                {
+                    "source": "pod4_agg1",
+                    "target": "core2",
+                    "prob": 1.2518856382221285e-06
+                },
+                {
+                    "source": "pod5_agg1",
+                    "target": "core1",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod5_agg2",
+                    "target": "core5",
+                    "prob": 0.004884642410993129
+                },
+                {
+                    "source": "pod5_agg3",
+                    "target": "core10",
+                    "prob": 0.002927857589006871
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "pod5_agg1",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod5_edge1",
+                    "target": "pod5_agg3",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg1",
+                    "prob": 0.3747657713928795
+                },
+                {
+                    "source": "pod5_edge2",
+                    "target": "pod5_agg2",
+                    "prob": 0.6252342286071205
+                },
+                {
+                    "source": "pod6_agg1",
+                    "target": "core1",
+                    "prob": 0.005860594940662086
+                },
+                {
+                    "source": "pod6_agg2",
+                    "target": "core5",
+                    "prob": 0.0019519050593379142
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg1",
+                    "prob": 0.750156152404747
+                },
+                {
+                    "source": "pod6_edge3",
+                    "target": "pod6_agg2",
+                    "prob": 0.24984384759525302
+                },
+                {
+                    "source": "pod7_agg3",
+                    "target": "pod7_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod7_edge1",
+                    "target": "server97",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod7_edge2",
+                    "target": "pod7_agg3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "pod8_agg3",
+                    "target": "core10",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "pod8_edge4",
+                    "target": "pod8_agg3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server102",
+                    "target": "pod7_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server126",
+                    "target": "pod8_edge4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server38",
+                    "target": "pod3_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server39",
+                    "target": "pod3_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server67",
+                    "target": "pod5_edge1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server69",
+                    "target": "pod5_edge2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server90",
+                    "target": "pod6_edge3",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "core1": 0.00016023158133588383,
+                "core10": 8.390904366411617e-05,
+                "core5": 5.3410527111961276e-05,
+                "core6": 7.628354655724747e-06,
+                "pod3_agg1": 0.0068365474703310425,
+                "pod3_agg2": 0.0009759525296689575,
+                "pod3_edge2": 1.0,
+                "pod4_agg1": 1.2518856382221285e-06,
+                "pod5_agg1": 0.0078125,
+                "pod5_agg2": 0.004884642410993129,
+                "pod5_agg3": 0.002927857589006871,
+                "pod5_edge1": 1.0,
+                "pod5_edge2": 1.0,
+                "pod6_agg1": 0.005860594940662086,
+                "pod6_agg2": 0.0019519050593379142,
+                "pod6_edge3": 1.0,
+                "pod7_agg3": 1.0,
+                "pod7_edge1": 1.0,
+                "pod7_edge2": 1.0,
+                "pod8_agg3": 0.0078125,
+                "pod8_edge4": 1.0
+            },
+            "aggregation_switches": {
+                "pod3_edge2": 0.0078125
+            }
+        }
+    ]
+}

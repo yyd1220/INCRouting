@@ -1,0 +1,3391 @@
+{
+    "model_status": 2,
+    "solve_time": 0.706589937210083,
+    "maximum_sum_throughput": 2400.0,
+    "job_routing_result": [
+        {
+            "id": 1,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf3",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server124",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf1",
+                    "prob": 0.0001668232402870706
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine8",
+                    "prob": 0.08541349902698014
+                },
+                {
+                    "source": "server47",
+                    "target": "leaf3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "server4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server104",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server35",
+                    "target": "leaf3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf1",
+                    "prob": 0.00725466351303106
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server15",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine3",
+                    "prob": 0.07140307033202431
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine4",
+                    "prob": 0.978646625243255
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server122",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf1",
+                    "prob": 0.007645676759712929
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server119",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine6",
+                    "prob": 0.9285969296679757
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf1",
+                    "prob": 0.0005578364869689399
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf1",
+                    "prob": 0.0006672929611482824
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine1",
+                    "prob": 0.9145865009730199
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf1",
+                    "prob": 0.007145207038851718
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine5",
+                    "prob": 0.021353374756745036
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf1",
+                    "prob": 0.0
+                }
+            ],
+            "active_switches": {
+                "leaf1": 1.0,
+                "leaf2": 0.0,
+                "leaf3": 1.0,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 0.0,
+                "leaf7": 1.0,
+                "leaf8": 1.0,
+                "spine1": 0.007145207038851718,
+                "spine2": 0.0,
+                "spine3": 0.0005578364869689399,
+                "spine4": 0.007645676759712929,
+                "spine5": 0.0001668232402870706,
+                "spine6": 0.00725466351303106,
+                "spine7": 0.0,
+                "spine8": 0.0006672929611482824
+            },
+            "aggregation_switches": {
+                "leaf1": 0.00018310546875,
+                "leaf2": 0.0,
+                "leaf3": 0.0078125,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 0.015625,
+                "spine1": 0.0,
+                "spine2": 0.0,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.0,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 2,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf5",
+                    "target": "spine8",
+                    "prob": 0.8667110963012329
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server55",
+                    "target": "leaf4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine3",
+                    "prob": 0.1332889036987671
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine6",
+                    "prob": 0.2619526072154059
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine6",
+                    "prob": 0.7222993612885311
+                },
+                {
+                    "source": "server128",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf3",
+                    "prob": 0.0021695362399333507
+                },
+                {
+                    "source": "server125",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server66",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "server37",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server53",
+                    "target": "leaf4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf3",
+                    "prob": 0.006771180439853382
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf3",
+                    "prob": 0.001041319560146618
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine4",
+                    "prob": 0.2777006387114689
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server71",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf3",
+                    "prob": 0.005765995256129641
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server73",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf3",
+                    "prob": 0.984251968503937
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine5",
+                    "prob": 0.7380473927845941
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine7",
+                    "prob": 0.0
+                }
+            ],
+            "active_switches": {
+                "leaf1": 0.0,
+                "leaf2": 0.0,
+                "leaf3": 1.0,
+                "leaf4": 1.0,
+                "leaf5": 1.0,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 1.0,
+                "spine1": 0.0,
+                "spine2": 0.0,
+                "spine3": 0.001041319560146618,
+                "spine4": 0.0021695362399333507,
+                "spine5": 0.005765995256129641,
+                "spine6": 0.984251968503937,
+                "spine7": 0.0,
+                "spine8": 0.006771180439853382
+            },
+            "aggregation_switches": {
+                "leaf1": 0.0,
+                "leaf2": 0.0,
+                "leaf3": 0.0,
+                "leaf4": 0.0078125,
+                "leaf5": 0.015625,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 0.0078125,
+                "spine1": 0.0,
+                "spine2": 0.0,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.0,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 3,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf3",
+                    "target": "spine2",
+                    "prob": 0.7605761205332536
+                },
+                {
+                    "source": "server117",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf1",
+                    "prob": 0.007645676759712929
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine7",
+                    "prob": 0.7222993612885311
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine2",
+                    "prob": 0.8116536952794304
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine1",
+                    "prob": 0.23942387946674637
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine6",
+                    "prob": 0.7222993612885309
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine4",
+                    "prob": 0.18834630472056957
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf1",
+                    "prob": 0.005642963760066648
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine4",
+                    "prob": 0.021353374756745036
+                },
+                {
+                    "source": "server11",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine2",
+                    "prob": 0.2777006387114691
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server86",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf1",
+                    "prob": 0.014452581675969947
+                },
+                {
+                    "source": "server111",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server21",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf1",
+                    "prob": 0.0016382787459165203
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "server13",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine1",
+                    "prob": 0.2777006387114689
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine5",
+                    "prob": 0.978646625243255
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server29",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf1",
+                    "prob": 0.004040035298267307
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf1",
+                    "prob": 0.005642963760066649
+                },
+                {
+                    "source": "server33",
+                    "target": "leaf3",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "leaf1": 1.0,
+                "leaf2": 1.0,
+                "leaf3": 1.0,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 1.0,
+                "leaf7": 1.0,
+                "leaf8": 1.0,
+                "spine1": 0.004040035298267307,
+                "spine2": 0.014452581675969947,
+                "spine3": 0.0,
+                "spine4": 0.0016382787459165203,
+                "spine5": 0.007645676759712929,
+                "spine6": 0.005642963760066648,
+                "spine7": 0.005642963760066649,
+                "spine8": 0.0
+            },
+            "aggregation_switches": {
+                "leaf1": 0.00030517578125,
+                "leaf2": 0.0078125,
+                "leaf3": 0.0,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.006640081675969947,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.0,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 4,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf3",
+                    "target": "spine2",
+                    "prob": 0.07140307033202431
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine6",
+                    "prob": 0.7222993612885311
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine7",
+                    "prob": 0.7222993612885309
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf5",
+                    "prob": 0.009734792778745092
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine6",
+                    "prob": 0.031647163032097476
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf5",
+                    "prob": 0.0021695362399333524
+                },
+                {
+                    "source": "leaf5",
+                    "target": "server76",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine6",
+                    "prob": 0.7222993612885309
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf5",
+                    "prob": 0.0005578364869689399
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf5",
+                    "prob": 0.005642963760066648
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server28",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server77",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server42",
+                    "target": "leaf3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server115",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf5",
+                    "prob": 0.0021695362399333507
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf5",
+                    "prob": 0.018787834494352618
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine3",
+                    "prob": 0.2777006387114691
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server63",
+                    "target": "leaf4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server109",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine6",
+                    "prob": 0.9285969296679757
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server65",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine1",
+                    "prob": 0.2777006387114691
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine5",
+                    "prob": 0.2777006387114689
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine3",
+                    "prob": 0.9683528369679025
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine5",
+                    "prob": 0.0
+                }
+            ],
+            "active_switches": {
+                "leaf1": 0.0,
+                "leaf2": 1.0,
+                "leaf3": 1.0,
+                "leaf4": 1.0,
+                "leaf5": 1.0,
+                "leaf6": 0.0,
+                "leaf7": 1.0,
+                "leaf8": 1.0,
+                "spine1": 0.0021695362399333524,
+                "spine2": 0.0005578364869689399,
+                "spine3": 0.009734792778745092,
+                "spine4": 0.0,
+                "spine5": 0.0021695362399333507,
+                "spine6": 0.018787834494352618,
+                "spine7": 0.005642963760066648,
+                "spine8": 0.0
+            },
+            "aggregation_switches": {
+                "leaf1": 0.0,
+                "leaf2": 0.0,
+                "leaf3": 0.0,
+                "leaf4": 0.0,
+                "leaf5": 0.00811767578125,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.0,
+                "spine3": 0.001922292778745091,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.010975334494352618,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 5,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf1",
+                    "target": "spine4",
+                    "prob": 0.8107400360498633
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine2",
+                    "prob": 0.7605761205332535
+                },
+                {
+                    "source": "server113",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf2",
+                    "prob": 0.011847763153689976
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine7",
+                    "prob": 0.7222993612885309
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server3",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine6",
+                    "prob": 0.7942143223837861
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine2",
+                    "prob": 0.8116536952794305
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine6",
+                    "prob": 0.7222993612885309
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server110",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server46",
+                    "target": "leaf3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine3",
+                    "prob": 0.2777006387114691
+                },
+                {
+                    "source": "server22",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine3",
+                    "prob": 0.23942387946674648
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf2",
+                    "prob": 0.006333906531639557
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf2",
+                    "prob": 0.007119191410273429
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine3",
+                    "prob": 0.18834630472056946
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf2",
+                    "prob": 0.0021695362399333524
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf2",
+                    "prob": 0.005642963760066648
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine1",
+                    "prob": 0.2777006387114691
+                },
+                {
+                    "source": "server58",
+                    "target": "leaf4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf2",
+                    "prob": 0.013761638904397038
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine2",
+                    "prob": 0.18925996395013667
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server85",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine3",
+                    "prob": 0.2057856776162139
+                },
+                {
+                    "source": "leaf2",
+                    "target": "server31",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf2",
+                    "prob": 0.0
+                }
+            ],
+            "active_switches": {
+                "leaf1": 1.0,
+                "leaf2": 1.0,
+                "leaf3": 1.0,
+                "leaf4": 1.0,
+                "leaf5": 0.0,
+                "leaf6": 1.0,
+                "leaf7": 1.0,
+                "leaf8": 1.0,
+                "spine1": 0.0021695362399333524,
+                "spine2": 0.013761638904397038,
+                "spine3": 0.007119191410273429,
+                "spine4": 0.006333906531639557,
+                "spine5": 0.0,
+                "spine6": 0.011847763153689976,
+                "spine7": 0.005642963760066648,
+                "spine8": 0.0
+            },
+            "aggregation_switches": {
+                "leaf1": 0.0,
+                "leaf2": 0.0003662109375,
+                "leaf3": 0.0,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.005949138904397037,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.004035263153689976,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 6,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf1",
+                    "target": "spine4",
+                    "prob": 0.029105723021935658
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine6",
+                    "prob": 0.7222993612885309
+                },
+                {
+                    "source": "server8",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine2",
+                    "prob": 0.8116536952794305
+                },
+                {
+                    "source": "server108",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf7",
+                    "prob": 0.00022738846110887233
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf7",
+                    "prob": 0.0021695362399333524
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server16",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf7",
+                    "prob": 0.013926156033261678
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf7",
+                    "prob": 0.0014714555056294489
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "server99",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine7",
+                    "prob": 0.18834630472056946
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server9",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server93",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf7",
+                    "prob": 0.005642963760066648
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine3",
+                    "prob": 0.2777006387114691
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine2",
+                    "prob": 0.9708942769780643
+                },
+                {
+                    "source": "server27",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server94",
+                    "target": "leaf6",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "leaf1": 1.0,
+                "leaf2": 1.0,
+                "leaf3": 0.0,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 1.0,
+                "leaf7": 1.0,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.013926156033261678,
+                "spine3": 0.0021695362399333524,
+                "spine4": 0.00022738846110887233,
+                "spine5": 0.0,
+                "spine6": 0.005642963760066648,
+                "spine7": 0.0014714555056294489,
+                "spine8": 0.0
+            },
+            "aggregation_switches": {
+                "leaf1": 0.015625,
+                "leaf2": 0.0,
+                "leaf3": 0.0,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 0.0078125,
+                "leaf7": 0.00018310546875,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.006113656033261678,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.0,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 7,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf3",
+                    "target": "spine2",
+                    "prob": 0.7605761205332535
+                },
+                {
+                    "source": "server60",
+                    "target": "leaf4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server102",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine6",
+                    "prob": 0.7222993612885309
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine6",
+                    "prob": 0.7942143223837861
+                },
+                {
+                    "source": "server30",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server39",
+                    "target": "leaf3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine2",
+                    "prob": 0.2777006387114691
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf7",
+                    "prob": 0.003478199664710628
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server48",
+                    "target": "leaf3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf7",
+                    "prob": 0.008111537181599396
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine3",
+                    "prob": 0.23942387946674648
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "server106",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server107",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf7",
+                    "prob": 0.011847763153689976
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server25",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine3",
+                    "prob": 0.2057856776162139
+                }
+            ],
+            "active_switches": {
+                "leaf1": 0.0,
+                "leaf2": 1.0,
+                "leaf3": 1.0,
+                "leaf4": 1.0,
+                "leaf5": 0.0,
+                "leaf6": 0.0,
+                "leaf7": 1.0,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.008111537181599396,
+                "spine3": 0.003478199664710628,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.011847763153689976,
+                "spine7": 0.0,
+                "spine8": 0.0
+            },
+            "aggregation_switches": {
+                "leaf1": 0.0,
+                "leaf2": 0.0078125,
+                "leaf3": 0.0078125,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 0.0,
+                "leaf7": 0.00799560546875,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.0002990371815993955,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.004035263153689976,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 8,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf3",
+                    "target": "spine2",
+                    "prob": 0.7605761205332535
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine6",
+                    "prob": 0.7222993612885309
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine7",
+                    "prob": 0.7222993612885309
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server64",
+                    "target": "leaf4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf5",
+                    "prob": 0.0018704990583339569
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine6",
+                    "prob": 0.7942143223837862
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf5",
+                    "prob": 0.004339072479866705
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf5",
+                    "prob": 0.005942000941666043
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf5",
+                    "prob": 0.005642963760066648
+                },
+                {
+                    "source": "server75",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server17",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server18",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server45",
+                    "target": "leaf3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf5",
+                    "prob": 0.0016077006063766703
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server97",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf5",
+                    "prob": 0.011847763153689978
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine3",
+                    "prob": 0.23942387946674648
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine1",
+                    "prob": 0.2777006387114691
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server43",
+                    "target": "leaf3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine1",
+                    "prob": 0.2777006387114691
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine5",
+                    "prob": 0.2057856776162138
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "server70",
+                    "prob": 1.0
+                }
+            ],
+            "active_switches": {
+                "leaf1": 0.0,
+                "leaf2": 1.0,
+                "leaf3": 1.0,
+                "leaf4": 1.0,
+                "leaf5": 1.0,
+                "leaf6": 0.0,
+                "leaf7": 1.0,
+                "leaf8": 0.0,
+                "spine1": 0.004339072479866705,
+                "spine2": 0.005942000941666043,
+                "spine3": 0.0018704990583339569,
+                "spine4": 0.0,
+                "spine5": 0.0016077006063766703,
+                "spine6": 0.011847763153689978,
+                "spine7": 0.005642963760066648,
+                "spine8": 0.0
+            },
+            "aggregation_switches": {
+                "leaf1": 0.0,
+                "leaf2": 0.0078125,
+                "leaf3": 0.0078125,
+                "leaf4": 0.0,
+                "leaf5": 0.000244140625,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.0,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.004035263153689977,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 9,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf1",
+                    "target": "spine4",
+                    "prob": 0.8107400360498633
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine2",
+                    "prob": 0.7605761205332535
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine8",
+                    "prob": 0.8667110963012329
+                },
+                {
+                    "source": "server20",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf4",
+                    "prob": 0.0018704990583339569
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf4",
+                    "prob": 0.006771180439853382
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine6",
+                    "prob": 0.722299361288531
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine4",
+                    "prob": 0.18925996395013667
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine7",
+                    "prob": 0.722299361288531
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server12",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server40",
+                    "target": "leaf3",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf4",
+                    "prob": 0.008853819560146619
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf4",
+                    "prob": 0.005942000941666043
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "server61",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine3",
+                    "prob": 0.18925996395013667
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf4",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine6",
+                    "prob": 0.277700638711469
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine3",
+                    "prob": 0.050163915516609814
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf4",
+                    "prob": 0.0078125
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine7",
+                    "prob": 0.277700638711469
+                },
+                {
+                    "source": "leaf3",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server59",
+                    "target": "leaf4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server80",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server103",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server68",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine7",
+                    "prob": 0.1332889036987671
+                }
+            ],
+            "active_switches": {
+                "leaf1": 1.0,
+                "leaf2": 1.0,
+                "leaf3": 1.0,
+                "leaf4": 1.0,
+                "leaf5": 1.0,
+                "leaf6": 0.0,
+                "leaf7": 1.0,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.005942000941666043,
+                "spine3": 0.0018704990583339569,
+                "spine4": 0.0078125,
+                "spine5": 0.0,
+                "spine6": 0.0078125,
+                "spine7": 0.008853819560146619,
+                "spine8": 0.006771180439853382
+            },
+            "aggregation_switches": {
+                "leaf1": 0.0,
+                "leaf2": 0.0,
+                "leaf3": 0.0,
+                "leaf4": 0.00030517578125000005,
+                "leaf5": 0.0078125,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.0,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.0,
+                "spine7": 0.001041319560146618,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 10,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf1",
+                    "target": "spine4",
+                    "prob": 0.8107400360498634
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf5",
+                    "prob": 0.8107400360498634
+                },
+                {
+                    "source": "server116",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine6",
+                    "prob": 0.7222993612885311
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine7",
+                    "prob": 0.7222993612885311
+                },
+                {
+                    "source": "server88",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf5",
+                    "prob": 0.00017965086353098278
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf5",
+                    "prob": 0.0021695362399333507
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine2",
+                    "prob": 0.014482607052715835
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server23",
+                    "target": "leaf2",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf5",
+                    "prob": 0.0015917388359597843
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf5",
+                    "prob": 0.005642963760066649
+                },
+                {
+                    "source": "server6",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "server78",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf5",
+                    "prob": 0.16416421961824515
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine6",
+                    "prob": 0.2777006387114689
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf5",
+                    "prob": 0.015511854632400658
+                },
+                {
+                    "source": "server84",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server81",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server98",
+                    "target": "leaf7",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf7",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine3",
+                    "prob": 0.2777006387114689
+                },
+                {
+                    "source": "leaf2",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine2",
+                    "prob": 0.18925996395013656
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine8",
+                    "prob": 0.022995310531965796
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine6",
+                    "prob": 0.9855173929472841
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine5",
+                    "prob": 0.9770046894680342
+                }
+            ],
+            "active_switches": {
+                "leaf1": 1.0,
+                "leaf2": 1.0,
+                "leaf3": 0.0,
+                "leaf4": 0.0,
+                "leaf5": 1.0,
+                "leaf6": 1.0,
+                "leaf7": 1.0,
+                "leaf8": 1.0,
+                "spine1": 0.0,
+                "spine2": 0.0015917388359597843,
+                "spine3": 0.0021695362399333507,
+                "spine4": 0.8107400360498634,
+                "spine5": 0.16416421961824515,
+                "spine6": 0.015511854632400658,
+                "spine7": 0.005642963760066649,
+                "spine8": 0.00017965086353098278
+            },
+            "aggregation_switches": {
+                "leaf1": 0.0,
+                "leaf2": 0.0,
+                "leaf3": 0.0,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 0.015625,
+                "leaf7": 0.0,
+                "leaf8": 0.0,
+                "spine1": 0.0,
+                "spine2": 0.0,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.007699354632400657,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 11,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "server114",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf2",
+                    "prob": 0.9898817186593194
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine6",
+                    "prob": 0.7942143223837864
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine2",
+                    "prob": 0.8116536952794305
+                },
+                {
+                    "source": "server126",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine6",
+                    "prob": 0.722299361288531
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf2",
+                    "target": "server24",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server96",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine2",
+                    "prob": 0.277700638711469
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server83",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server62",
+                    "target": "leaf4",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server95",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server91",
+                    "target": "leaf6",
+                    "prob": 1.0
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf2",
+                    "prob": 0.008510580734303903
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine5",
+                    "prob": 0.20578567761621358
+                },
+                {
+                    "source": "leaf6",
+                    "target": "spine6",
+                    "prob": 0.18834630472056946
+                },
+                {
+                    "source": "leaf4",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf2",
+                    "prob": 0.0016077006063766686
+                }
+            ],
+            "active_switches": {
+                "leaf1": 0.0,
+                "leaf2": 1.0,
+                "leaf3": 0.0,
+                "leaf4": 1.0,
+                "leaf5": 0.0,
+                "leaf6": 1.0,
+                "leaf7": 0.0,
+                "leaf8": 1.0,
+                "spine1": 0.0,
+                "spine2": 0.008510580734303903,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0016077006063766686,
+                "spine6": 0.9898817186593194,
+                "spine7": 0.0,
+                "spine8": 0.0
+            },
+            "aggregation_switches": {
+                "leaf1": 0.0,
+                "leaf2": 0.0,
+                "leaf3": 0.0,
+                "leaf4": 0.0,
+                "leaf5": 0.0,
+                "leaf6": 0.0234375,
+                "leaf7": 0.0,
+                "leaf8": 0.0078125,
+                "spine1": 0.0,
+                "spine2": 0.0006980807343039026,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.005506718659319429,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        },
+        {
+            "id": 12,
+            "throughput": 200.0,
+            "links": [
+                {
+                    "source": "leaf1",
+                    "target": "spine4",
+                    "prob": 0.8107400360498636
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine8",
+                    "prob": 0.8667110963012329
+                },
+                {
+                    "source": "server7",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server127",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "server120",
+                    "target": "leaf8",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine6",
+                    "prob": 0.7222993612885311
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine6",
+                    "prob": 0.1332889036987671
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine4",
+                    "target": "leaf3",
+                    "prob": 0.8107400360498636
+                },
+                {
+                    "source": "server10",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine3",
+                    "prob": 0.18925996395013645
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine5",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine8",
+                    "target": "leaf3",
+                    "prob": 0.1789275509216294
+                },
+                {
+                    "source": "spine3",
+                    "target": "leaf3",
+                    "prob": 0.001478593468360441
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine1",
+                    "target": "leaf3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server1",
+                    "target": "leaf1",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine2",
+                    "target": "leaf3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine4",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine7",
+                    "target": "leaf3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server74",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine6",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine1",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine5",
+                    "target": "leaf3",
+                    "prob": 0.0021695362399333507
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine7",
+                    "prob": 0.0
+                },
+                {
+                    "source": "spine6",
+                    "target": "leaf3",
+                    "prob": 0.006684283320213267
+                },
+                {
+                    "source": "leaf1",
+                    "target": "spine2",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine8",
+                    "prob": 0.0
+                },
+                {
+                    "source": "server79",
+                    "target": "leaf5",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf3",
+                    "target": "server44",
+                    "prob": 1.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine3",
+                    "prob": 0.0
+                },
+                {
+                    "source": "leaf8",
+                    "target": "spine5",
+                    "prob": 0.2777006387114689
+                },
+                {
+                    "source": "leaf5",
+                    "target": "spine7",
+                    "prob": 0.0
+                }
+            ],
+            "active_switches": {
+                "leaf1": 1.0,
+                "leaf2": 0.0,
+                "leaf3": 1.0,
+                "leaf4": 0.0,
+                "leaf5": 1.0,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 1.0,
+                "spine1": 0.0,
+                "spine2": 0.0,
+                "spine3": 0.001478593468360441,
+                "spine4": 0.8107400360498636,
+                "spine5": 0.0021695362399333507,
+                "spine6": 0.006684283320213267,
+                "spine7": 0.0,
+                "spine8": 0.1789275509216294
+            },
+            "aggregation_switches": {
+                "leaf1": 0.015625,
+                "leaf2": 0.0,
+                "leaf3": 0.0,
+                "leaf4": 0.0,
+                "leaf5": 0.0078125,
+                "leaf6": 0.0,
+                "leaf7": 0.0,
+                "leaf8": 0.0078125,
+                "spine1": 0.0,
+                "spine2": 0.0,
+                "spine3": 0.0,
+                "spine4": 0.0,
+                "spine5": 0.0,
+                "spine6": 0.0,
+                "spine7": 0.0,
+                "spine8": 0.0
+            }
+        }
+    ]
+}
